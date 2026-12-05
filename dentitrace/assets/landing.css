@@ -1,0 +1,100 @@
+/* DentiTrace commercial landing: scoped visual composition, existing institutional foundation. */
+.dentitrace-landing{--accent:#76b6ff;--green:#76b6ff;--max:1280px;--copy:#c5d0df;--proof-line:#3c536d}
+.dentitrace-landing .shell{width:min(var(--max),calc(100% - clamp(1.5rem,5vw,4rem)))}
+.dentitrace-landing .hero{padding:clamp(2.25rem,4.5vw,4.5rem) 0 2.3rem;background:radial-gradient(ellipse at 80% 25%,rgba(73,140,226,.17),transparent 57%),var(--bg)}
+.dentitrace-landing .hero-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(1.5rem,3.3vw,3rem);align-items:center}
+.dentitrace-landing .hero-message{min-width:0}
+.dentitrace-landing .eyebrow{display:flex;align-items:center;gap:.65rem;letter-spacing:.1em;line-height:1.4;margin:0 0 .75rem}
+.dentitrace-landing .eyebrow img{border-radius:8px;flex:none;object-fit:contain}
+.dentitrace-landing .hero h1{font-size:clamp(2.45rem,4.1vw,3.75rem);line-height:1.04;letter-spacing:-.045em;max-width:22ch;margin:.6rem 0 1.1rem}
+.dentitrace-landing .hero-deck{font-size:clamp(1.15rem,1.7vw,1.45rem);font-weight:650;color:#dce8f7;line-height:1.45;max-width:35ch;margin:0}
+.dentitrace-landing .hero .conversion-action{margin-top:1.4rem}
+.dentitrace-landing .sales-prose{max-width:72ch;font-size:clamp(1rem,1.25vw,1.125rem);line-height:1.75;color:var(--copy)}
+.dentitrace-landing .sales-prose p{margin:0 0 1.05em}
+.dentitrace-landing .sales-prose p:last-child{margin-bottom:0}
+.dentitrace-landing .hero-story{margin:clamp(1.8rem,3vw,2.75rem) 0 1.8rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+.dentitrace-landing .prose-columns{max-width:none;column-count:2;column-gap:clamp(2rem,4vw,4rem);column-fill:balance}
+.dentitrace-landing .prose-columns p{break-inside:avoid}
+.dentitrace-landing .benefit-strip{display:flex;align-items:center;justify-content:space-around;gap:.75rem;flex-wrap:wrap;padding:1.05rem 1.2rem;border:1px solid #334c67;border-radius:12px;background:#122337;color:#d5e7fb;font-size:.95rem;font-weight:700;text-align:center}
+.dentitrace-landing .benefit-separator{color:#8dbbff}
+.dentitrace-landing .section{padding:clamp(2.5rem,4.8vw,4.25rem) 0;scroll-margin-top:95px}
+.dentitrace-landing .section h2{max-width:30ch;font-size:clamp(1.85rem,2.9vw,2.65rem);line-height:1.15;letter-spacing:-.028em;margin:0 0 1.3rem;text-wrap:balance}
+.dentitrace-landing .feature-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(1.7rem,4vw,4rem);align-items:center}
+.dentitrace-landing .feature-text,.dentitrace-landing .feature-visual{min-width:0}
+.dentitrace-landing .feature-reverse .feature-text{grid-column:2;grid-row:1}
+.dentitrace-landing .feature-reverse > .feature-visual{grid-column:1;grid-row:1}
+.dentitrace-landing .feature-visual{display:flex;justify-content:center;align-items:center}
+.dentitrace-landing .specialty-layout{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(1.5rem,4vw,3.5rem)}
+.dentitrace-landing .product-proof{min-width:0;width:100%;margin:0;border:1px solid var(--proof-line);border-radius:15px;background:linear-gradient(145deg,#172a40,#0d192b);padding:clamp(.65rem,1vw,1rem);box-shadow:0 15px 35px rgba(0,0,0,.18)}
+.dentitrace-landing .product-proof img{width:100%;height:auto;display:block;border-radius:9px;background:#eff6fb}
+.dentitrace-landing .product-proof figcaption,.dentitrace-landing .concept-panel figcaption{font-size:.85rem;line-height:1.55;color:#aabdd0;margin:.7rem 0 0}
+.dentitrace-landing .proof-origin{color:#9cb5ce}
+.dentitrace-landing .form-proof{max-width:500px}
+.dentitrace-landing .selector-proof{max-width:335px}
+.dentitrace-landing .feature-panorama,.dentitrace-landing .feature-band{max-width:1150px;margin-inline:auto}
+.dentitrace-landing .feature-panorama h2,.dentitrace-landing .feature-band h2{max-width:40ch}
+.dentitrace-landing .panorama-lead{max-width:70ch;margin:0 0 1.35rem}
+.dentitrace-landing .wide-proof{max-width:1070px;margin:0 auto 1.7rem}
+.dentitrace-landing .concept-panel{display:block;width:100%;border:1px solid #3c536d;border-radius:15px;background:linear-gradient(145deg,#172a40,#0d192b);padding:1.35rem;margin:0}
+.dentitrace-landing .concept-label{color:#9cc6ff;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;margin-bottom:1rem}
+.dentitrace-landing .concept-root{max-width:15rem;margin:auto;border:1px solid #739bce;background:#233d5e;border-radius:10px;text-align:center;padding:.8rem;font-weight:750}
+.dentitrace-landing .concept-connector{height:1.1rem;width:1px;background:#739bce;margin:auto}
+.dentitrace-landing .concept-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+.dentitrace-landing .concept-node{display:flex;flex-direction:column;gap:.35rem;justify-content:center;min-width:0;padding:.85rem;border:1px solid #425b78;background:#14253a;border-radius:9px;line-height:1.35;overflow-wrap:anywhere}
+.dentitrace-landing .concept-node strong{font-size:1rem;color:#e7f0ff}
+.dentitrace-landing .concept-node span{font-size:.8rem;color:#aebfd1}
+.dentitrace-landing .document-flow{margin:0 0 1.6rem}
+.dentitrace-landing .document-nodes{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:.65rem;align-items:center}
+.dentitrace-landing .document-nodes .concept-node{min-height:6rem}
+.dentitrace-landing .flow-arrow{font-size:1.3rem;color:#8dbbff}
+.dentitrace-landing .conversion-action{margin-top:1.6rem}
+.dentitrace-landing .conversion-action .cta{margin:0;min-height:48px;min-width:180px;max-width:100%;background:#76b6ff;color:#07101c;box-shadow:0 12px 28px rgba(99,164,255,.16);text-align:center}
+.dentitrace-landing .conversion-close{background:radial-gradient(ellipse at 50% 15%,rgba(99,164,255,.12),transparent 75%),var(--panel)}
+.dentitrace-landing .close-layout{max-width:1100px;margin:auto}
+.dentitrace-landing .close-layout h2{max-width:32ch;text-align:center;margin:0 auto 1.8rem}
+.dentitrace-landing .close-layout .conversion-action{text-align:center;margin-top:2rem}
+.dentitrace-landing .foot-grid{display:flex;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.dentitrace-landing .foot-brand{gap:.65rem;color:var(--text);font-weight:800;font-size:1.15rem}
+.dentitrace-landing .foot-brand img{width:42px;height:42px}
+.dentitrace-landing .foot-links{display:flex;gap:.85rem;flex-wrap:wrap;align-content:flex-start;max-width:30rem}
+.dentitrace-landing .skip{position:absolute;left:-100vw;top:.5rem;padding:.5rem;background:var(--panel);z-index:100}
+.dentitrace-landing .skip:focus{left:.5rem}
+.dentitrace-landing a:focus-visible{outline:2px solid #76b6ff;outline-offset:4px}
+@media(max-width:900px){
+ .dentitrace-landing .hero-grid,.dentitrace-landing .feature-split,.dentitrace-landing .specialty-layout{grid-template-columns:minmax(0,1fr);gap:1.5rem}
+ .dentitrace-landing .feature-reverse .feature-text,.dentitrace-landing .feature-reverse > .feature-visual{grid-column:auto;grid-row:auto}
+ .dentitrace-landing .hero h1{max-width:24ch}
+ .dentitrace-landing .hero-proof{max-width:720px}
+ .dentitrace-landing .sales-prose{max-width:72ch}
+ .dentitrace-landing .prose-columns{column-count:1;max-width:72ch}
+ .dentitrace-landing .feature-visual{justify-content:flex-start}
+ .dentitrace-landing .product-proof:not(.form-proof):not(.selector-proof){max-width:760px}
+}
+@media(max-width:640px){
+ .dentitrace-landing{padding-bottom:0}
+ .dentitrace-landing .footer{padding-bottom:2rem}
+ .dentitrace-landing .hero{padding:1.65rem 0 1.8rem}
+ .dentitrace-landing .hero h1{font-size:clamp(2.05rem,9vw,2.8rem);max-width:none}
+ .dentitrace-landing .hero-deck{font-size:1.12rem}
+ .dentitrace-landing .hero .conversion-action{margin-top:1.15rem}
+ .dentitrace-landing .navlinks{flex-wrap:wrap;justify-content:flex-end;gap:.45rem .7rem}
+ .dentitrace-landing .navlinks>a{display:inline-flex;font-size:.82rem}
+ .dentitrace-landing .benefit-strip{display:grid;gap:.55rem;text-align:left}
+ .dentitrace-landing .benefit-separator{display:none}
+ .dentitrace-landing .section h2{font-size:clamp(1.75rem,7.4vw,2.35rem);text-wrap:pretty}
+ .dentitrace-landing .document-nodes{grid-template-columns:minmax(0,1fr)}
+ .dentitrace-landing .flow-arrow{text-align:center;transform:rotate(90deg)}
+ .dentitrace-landing .concept-panel{padding:1rem}
+ .dentitrace-landing .concept-node{padding:.7rem}
+ .dentitrace-landing .close-layout h2{text-align:left}
+}
+@media(prefers-reduced-motion:reduce){html:has(.dentitrace-landing){scroll-behavior:auto}.dentitrace-landing *{animation:none!important;transition:none!important}}
+
+.dentitrace-landing main:focus{outline:none}
+.dentitrace-landing .product-proof img[src$="encounter-history.webp"]{max-width:580px;margin-inline:auto}
+.dentitrace-landing .product-proof img[src$="treatment-finances.webp"]{max-width:595px;margin-inline:auto}
+.dentitrace-landing .product-proof img[src$="specialty-selector.webp"]{max-width:303px;margin-inline:auto}
+@media(min-width:1150px){
+ .dentitrace-landing .hero-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;column-count:auto}
+ .dentitrace-landing .hero-story p{margin:0}
+}

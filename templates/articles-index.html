@@ -39,7 +39,7 @@
       <p class="text-lg text-gray-400 mt-5">{{INTRO}}</p>
     </div>
     <section class="article-toolbar mt-9" aria-label="Article filters">
-      <input id="article-search" class="article-search" type="search" placeholder="{{SEARCH_PLACEHOLDER}}" autocomplete="off">
+      <input id="article-search" class="article-search" type="search" placeholder="{{SEARCH_PLACEHOLDER}}" aria-label="{{SEARCH_PLACEHOLDER}}" autocomplete="off">
       <select id="topic-filter" class="topic-select topic-select-native" aria-label="{{ALL_TOPICS_LABEL}}">{{TOPIC_OPTIONS}}</select>
       <div id="topic-picker" class="topic-picker">
         <button id="topic-picker-button" class="topic-picker-button" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="topic-picker-menu">
@@ -56,9 +56,9 @@
     <div id="article-list" class="article-list mt-5">{{ARTICLE_CARDS}}</div>
     <p id="empty-state" class="text-gray-500 mt-10 hidden">{{EMPTY_STATE}}</p>
     <nav id="article-pagination" class="article-pagination mt-7 hidden" aria-label="Article pages">
-      <button id="page-prev" class="article-page-button" type="button"></button>
+      <button id="page-prev" class="article-page-button" type="button" aria-label="{{PREVIOUS_PAGE_LABEL}}"></button>
       <span id="page-status" class="article-page-status" aria-live="polite"></span>
-      <button id="page-next" class="article-page-button" type="button"></button>
+      <button id="page-next" class="article-page-button" type="button" aria-label="{{NEXT_PAGE_LABEL}}"></button>
     </nav>
   </main>
   <script>

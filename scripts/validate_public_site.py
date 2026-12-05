@@ -20,6 +20,9 @@ parser.add_argument(
     action="store_true",
     help="Require .nojekyll for an explicitly built, non-Jekyll Pages artifact.",
 )
+wiki_mode = parser.add_mutually_exclusive_group()
+wiki_mode.add_argument("--publish-wiki", action="store_true", help="Validate the approved Wiki publication artifact.")
+wiki_mode.add_argument("--wiki-candidate", action="store_true", help="Validate explicit offline candidate only.")
 args = parser.parse_args()
 
 root = Path(args.root).resolve()
@@ -48,6 +51,8 @@ required_files = {
     "diffdocs/index.html",
     "diffdocs/es/index.html",
     "dentitrace/index.html",
+    "dentitrace/es/index.html",
+    "dentitrace/details.html",
     "dentitrace/faq.html",
     "dentitrace/pricing.html",
     "dentitrace/privacy.html",
@@ -72,6 +77,13 @@ required_files = {
     "assets/visual-quality-lab/handoff.js",
     "assets/visual-quality-lab/rules.js",
     "assets/visual-quality-lab/lab.css",
+    "favicon.ico",
+    "site.webmanifest",
+    "assets/identity/favicon-32.png",
+    "assets/identity/favicon-48.png",
+    "assets/identity/apple-touch-icon.png",
+    "assets/identity/icon-192.png",
+    "assets/css/site-identity.css",
     "robots.txt",
     "sitemap.xml",
     "CNAME",
@@ -92,6 +104,9 @@ else:
 allowed_top_level = set(config.get("root_files") or [])
 allowed_top_level.update(config.get("directories") or [])
 allowed_top_level.update(config.get("generated_files") or [])
+if args.wiki_candidate or args.publish_wiki:
+    allowed_top_level.add("wiki")
+    required_files.update({"wiki/index.html","wiki/dentitrace/index.html","wiki/assets/wiki.css","wiki/assets/wiki.js"})
 excluded_names = set(config.get("excluded_names") or [])
 excluded_suffixes = tuple(config.get("excluded_suffixes") or [])
 
@@ -111,11 +126,14 @@ else:
         if not (root / name).exists():
             errors.append(f"{name} is required in the public Pages artifact")
 
+    from agent_context import validate
+    approved_markdown, agent_errors = validate(REPO_ROOT, root, args.wiki_candidate or args.publish_wiki)
+    errors.extend(agent_errors)
     for path in sorted(p for p in root.rglob("*") if p.is_file()):
         rel = path.relative_to(root)
         if path.name in excluded_names:
             errors.append(f"excluded file leaked into public artifact: {rel}")
-        if excluded_suffixes and path.name.endswith(excluded_suffixes):
+        if excluded_suffixes and path.name.endswith(excluded_suffixes) and rel.as_posix() not in approved_markdown:
             errors.append(f"excluded file type leaked into public artifact: {rel}")
         if path.is_symlink():
             errors.append(f"symlink must not be present in public artifact: {rel}")

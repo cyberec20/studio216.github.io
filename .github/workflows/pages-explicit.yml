@@ -58,10 +58,10 @@ jobs:
           node scripts/qa_visual_quality_handoff.mjs
 
       - name: Build explicit public artifact
-        run: python scripts/build_public_site.py --destination _site
+        run: python scripts/build_public_site.py --destination _site --publish-wiki
 
       - name: Validate publication boundary
-        run: python scripts/validate_public_site.py --root _site --require-nojekyll
+        run: python scripts/validate_public_site.py --root _site --require-nojekyll --publish-wiki
 
       - name: Validate DentiTrace public pages in built artifact
         run: python scripts/validate_dentitrace_site.py --root _site

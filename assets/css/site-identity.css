@@ -1,0 +1,18 @@
+/* Shared institutional header; existing brand and active-link rules remain in force. */
+[data-studios216-nav="true"]{column-gap:clamp(.65rem,1.65vw,1.5rem);row-gap:.5rem;align-items:center;justify-content:flex-end;flex-wrap:wrap;min-width:0}
+[data-studios216-nav="true"]>a,[data-studios216-nav="true"]>div{margin-inline:0!important;white-space:nowrap}
+[data-studios216-nav="true"]>a[href^="mailto:"]{background:#2563eb;color:#fff;padding:.55rem .85rem;border-radius:.5rem;text-decoration:none;font-weight:650}
+[data-studios216-nav="true"]>a[href^="mailto:"]:hover{background:#1d4ed8;color:#fff}
+[data-studios216-nav="true"]>a:focus-visible{outline:2px solid #60a5fa;outline-offset:3px}
+@media(max-width:767px){
+ [data-studios216-nav="true"]{column-gap:.6rem;row-gap:.4rem;font-size:.8rem;justify-content:flex-end}
+ [data-studios216-nav="true"]:not(.hidden)>a{display:inline-flex!important;align-items:center;font-size:.8rem}
+ [data-studios216-nav="true"]>a[href^="mailto:"]{padding:.4rem .6rem}
+ header:has([data-studios216-nav="true"]) .top-inner,header:has([data-studios216-nav="true"]) .nav{gap:.65rem}
+}
+
+/* A sole institutional navigation remains available on mobile. */
+@media(max-width:767px){
+ header nav[data-studios216-nav="true"]:not(.hidden){display:flex!important}
+ header:has(nav[data-studios216-nav="true"]:not(.hidden)):not(:has(div[data-studios216-nav="true"])) > div{flex-wrap:wrap;gap:.65rem}
+}

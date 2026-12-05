@@ -48,10 +48,10 @@ jobs:
           node scripts/qa_visual_quality_handoff.mjs
 
       - name: Build explicit public artifact
-        run: python scripts/build_public_site.py --destination _site
+        run: python scripts/build_public_site.py --destination _site --publish-wiki
 
       - name: Validate explicit publication boundary
-        run: python scripts/validate_public_site.py --root _site --require-nojekyll
+        run: python scripts/validate_public_site.py --root _site --require-nojekyll --publish-wiki
 
       - name: Validate institutional brand (published artifact)
         run: python scripts/validate_institutional_brand.py --root _site

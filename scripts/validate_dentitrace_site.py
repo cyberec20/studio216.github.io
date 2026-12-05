@@ -12,7 +12,7 @@ EXPECTED={
 }
 # Exact SHA-256 checks retain the full current FAQ content and order.
 # Updated to the current DentalChart v1.0 general 51 / pricing 16 entries.
-PAGES=("index.html","faq.html","pricing.html","terms.html","privacy.html","refund-policy.html")
+PAGES=("index.html","es/index.html","faq.html","pricing.html","terms.html","privacy.html","refund-policy.html")
 LEGAL_COUNTS={"terms.html":23,"privacy.html":16,"refund-policy.html":8}
 CONTACT="dentitrace@studios216.com"
 def tidy(text:str)->str:
@@ -78,7 +78,7 @@ def assert_site(root:Path):
         check(p.is_file(),f"Missing required page: {file}")
         if not p.is_file():continue
         content=p.read_text(encoding="utf-8")
-        check('name="robots" content="noindex,follow"' in content,f"{file}: prelaunch noindex/follow marker missing")
+        check(('name="robots" content="index,follow"' if file in ("index.html","es/index.html") else 'name="robots" content="noindex,follow"') in content,f"{file}: indexation policy mismatch")
         check(CONTACT in content,f"{file}: wrong or missing contact address")
         check(not re.search(r"(?i)\b(?:fastspring|lemon\s*squeezy|paddle)\b",content),f"{file}: named Merchant of Record must not appear in pre-launch copy")
         check("contact@studios216.com" not in content,f"{file}: old generic contact email present")
@@ -87,7 +87,7 @@ def assert_site(root:Path):
         if file!="terms.html":
             check(not re.search(r"(?i)\b(?:three\s*\(\s*3\s*\)|three|3)[\s-]+years?\b",content),
                   f"{file}: numerical Lifetime guarantee must remain in Terms only")
-        check('href="/dentitrace/faq.html"' in content or file=="faq.html",f"{file}: general FAQ link missing")
+        check('href="/dentitrace/faq.html"' in content or file in ("faq.html","index.html","es/index.html"),f"{file}: general FAQ link missing")
         for url in re.findall(r'\b(?:href|src)="([^"]+)"',content):
             if not url.startswith("/dentitrace/"):continue
             uri=urlsplit(url)
@@ -111,9 +111,33 @@ def assert_site(root:Path):
     main=(site/"index.html")
     if main.is_file():
         t=main.read_text("utf-8")
-        check(t.count('<details class="faq"')==4,"index.html: expected 4 general highlights")
-        check('Browse all 51 product FAQs' in t,"index.html: link to full general FAQ absent")
-        check("Treatment budgets" in t and "Clinical notes and diagnoses" in t,"index.html: clinical capabilities absent")
+        check(not re.search(r'<details\b|id="faq"',t),"index.html: redundant FAQ section must remain off the conversion landing")
+        check(not re.search(r'href="(?:/dentitrace/(?:faq|pricing|details)\.html|https://youtu\.be/)',t),"index.html: competing product destinations")
+        check(len(re.findall(r'data-analytics-event="product_cta_click"',t))==4,"index.html: expected four tracked application CTAs")
+        check(all(x in t for x in ("/dentitrace/terms.html","/dentitrace/privacy.html","/dentitrace/refund-policy.html")),"index.html: required legal links missing")
+        check(all(x in t for x in ("interactive odontograms","treatment estimates","clinical forms","fictional demonstration cases")),"index.html: clinical capabilities absent")
+        check(t.count('href="https://dentitrace.studios216.com/"') == 4,"index.html: primary and contextual application CTAs missing")
+        check('href="/assets/css/course-landing.css"' in t,"index.html: shared landing visual system missing")
+    spanish=site/"es/index.html"
+    if main.is_file() and spanish.is_file():
+        en=main.read_text("utf-8")
+        es=spanish.read_text("utf-8")
+        base="https://studios216.com/dentitrace/"
+        for lang,t,url,other in (("en",en,base,"/dentitrace/es/"),("es",es,base+"es/","/dentitrace/")):
+            check(f'<html lang="{lang}">' in t,f"{lang}: incorrect language")
+            check(f'<link rel="canonical" href="{url}">' in t,f"{lang}: incorrect canonical")
+            for code,target in (("en",base),("es",base+"es/"),("x-default",base)):
+                check(f'<link rel="alternate" hreflang="{code}" href="{target}">' in t,f"{lang}: missing hreflang {code}")
+            check(re.search(r'<a[^>]+href="'+re.escape(other)+r'"[^>]+hreflang=',t) is not None,f"{lang}: no visible language switch")
+            check(t.count('href="https://dentitrace.studios216.com/"')==4,f"{lang}: CTA destination/count mismatch")
+            check(len(re.findall(r'data-analytics-event="product_cta_click"',t))==4,f"{lang}: CTA event count mismatch")
+            check(len(set(re.findall(r'data-analytics-placement="(dentitrace_'+lang+r'_[^"]+)"',t)))==4,f"{lang}: CTA placement mismatch")
+        check(re.findall(r'<section\b[^>]*id="([^"]+)"',en)==re.findall(r'<section\b[^>]*id="([^"]+)"',es),"Spanish landing: section IDs differ")
+        check(re.findall(r'<img\b[^>]*src="([^"]+)"',en)==re.findall(r'<img\b[^>]*src="([^"]+)"',es),"Spanish landing: image inventory differs")
+        check(not re.search(r'<details\b|id="faq"|href="/dentitrace/(?:faq|pricing|details)\.html',es),"Spanish landing: competing product destinations")
+        check(all(x in es for x in ("odontogramas interactivos","presupuestos de tratamiento","formularios cl\u00ednicos","casos ficticios de demostraci\u00f3n","hasta tres integrantes","no de edici\u00f3n simult\u00e1nea")),"Spanish landing: clinical capability or collaboration boundary missing")
+        check(all(x in es for x in ("/dentitrace/terms.html","/dentitrace/privacy.html","/dentitrace/refund-policy.html")),"Spanish landing: legal links missing")
+        check(base+"es/" in (root/"sitemap.xml").read_text("utf-8"),"Spanish landing: sitemap entry missing")
     pricing=(site/"pricing.html")
     if pricing.is_file():
         t=pricing.read_text("utf-8")

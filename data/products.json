@@ -7,6 +7,21 @@
   },
   "products": [
     {
+      "id": "dentitrace",
+      "name": "DentiTrace",
+      "category": "SaaS",
+      "language": "Both",
+      "slug": "dentitrace",
+      "image": "/dentitrace/assets/logo.webp",
+      "short_copy_es": "Gestión clínica dental con odontogramas interactivos, pacientes, colaboración, agenda y finanzas de tratamientos.",
+      "short_copy_en": "Dental practice management with interactive odontograms, patient records, clinical collaboration, scheduling and treatment finances.",
+      "featured_home": true,
+      "show_in_catalog": true,
+      "sort_priority": 5,
+      "detail_mode": "owned_landing",
+      "primary_url": "/dentitrace/"
+    },
+    {
       "id": "wattswise",
       "name": "WattsWise: Electric Calculator",
       "category": "App",
@@ -17,7 +32,7 @@
       "short_copy_en": "An electrical calculator for professionals that brings voltage drop, power, and diagnostics together in one tool.",
       "featured_home": true,
       "show_in_catalog": true,
-      "sort_priority": 10,
+      "sort_priority": 20,
       "detail_mode": "owned_landing",
       "primary_url": "/wattswise/"
     },
@@ -32,7 +47,7 @@
       "short_copy_en": "Compare document versions and spot additions, deletions, edits, and moved content through visual results that are easy to review.",
       "featured_home": true,
       "show_in_catalog": true,
-      "sort_priority": 20,
+      "sort_priority": 10,
       "detail_mode": "owned_landing",
       "primary_url": "/diffdocs/"
     },

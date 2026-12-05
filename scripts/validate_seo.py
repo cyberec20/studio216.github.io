@@ -21,10 +21,17 @@ parser.add_argument(
 args = parser.parse_args()
 
 ROOT = Path(args.root).resolve()
-HTML_FILES = sorted(
-    p for p in ROOT.rglob("*.html")
-    if "templates" not in p.relative_to(ROOT).parts
-)
+if ROOT == REPO_ROOT:
+    # The source scan follows the same public allowlist as the builder.
+    # Private authoring templates, local dependencies and ignored build outputs
+    # are not public pages. The built artifact is still scanned exhaustively.
+    manifest = json.loads((ROOT / "data/public_site.json").read_text(encoding="utf8"))
+    HTML_FILES = sorted(
+        [ROOT / rel for rel in manifest["root_files"] if rel.endswith(".html")]
+        + [p for rel in manifest["directories"] for p in (ROOT / rel).rglob("*.html")]
+    )
+else:
+    HTML_FILES = sorted(p for p in ROOT.rglob("*.html"))
 SITEMAP = ROOT / "sitemap.xml"
 POSTS_JSON = ROOT / "articles" / "posts.json"
 

@@ -1,5 +1,31 @@
+# Public search and user-directed retrieval
 User-agent: *
 Allow: /
 
-# Mapa del sitio para los bots
+# Opt out of foundation-model training where separately supported.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Applebot-Extended
+Disallow: /
+
+# Exclude bulk public dataset collection (which may feed training).
+User-agent: CCBot
+Disallow: /
+
+# Google-Extended also controls grounding outside Google Search.
+# Owner preference: prioritize the training opt-out.
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+Allow: /
+
 Sitemap: https://studios216.com/sitemap.xml

@@ -1,0 +1,172 @@
+{
+  "site_name": "Studios 216",
+  "canonical_host": "https://studios216.com",
+  "html_globs": [
+    "**/*.html"
+  ],
+  "exclude_globs": [
+    "templates/**",
+    "partials/**",
+    "tests/**"
+  ],
+  "indexable_globs": [
+    "about.html",
+    "index.html",
+    "articles/index.html",
+    "dentitrace/index.html",
+    "dentitrace/es/index.html",
+    "diffdocs/index.html",
+    "email-hypnotic-motivation/index.html",
+    "email-motivacion-hipnotica/index.html",
+    "impulsador-confianza-hipnotica/index.html",
+    "lenny-the-little-sea-lion-learns-kindness/index.html",
+    "maxima-relajacion/index.html",
+    "products/index.html",
+    "storytelling-con-datos/index.html",
+    "storytelling-tactics-exciting-speeches/index.html",
+    "tecnicas-visualizacion-datos/index.html",
+    "tools/index.html",
+    "wattswise/index.html",
+    "wiki/index.html",
+    "about/founder/index.html",
+    "articles/en/index.html",
+    "articles/es/index.html",
+    "articles/en/after-8901-commands/index.html",
+    "articles/en/ai-does-not-eliminate-engineering/index.html",
+    "articles/en/ai-said-done/index.html",
+    "articles/en/bidirectional-power-triangle/index.html",
+    "articles/en/delegating-too-much-to-ai-black-screen/index.html",
+    "articles/en/diffdocs-3-5-months-ai-engineering/index.html",
+    "articles/en/do-we-really-need-another-agent/index.html",
+    "articles/en/from-idea-to-functional-product/index.html",
+    "articles/en/from-spreadsheets-to-wattswise-in-216-hours/index.html",
+    "articles/en/local-ai-engineering-lab/index.html",
+    "articles/en/more-agents-or-better-specifications/index.html",
+    "articles/en/working-with-ai/index.html",
+    "articles/es/de-excel-a-wattswise-en-216-horas/index.html",
+    "articles/es/de-una-idea-a-un-producto-funcional/index.html",
+    "articles/es/delegando-demasiado-a-la-ia-pantalla-negra/index.html",
+    "articles/es/despues-de-8901-comandos/index.html",
+    "articles/es/diffdocs-35-meses-ia-ingenieria/index.html",
+    "articles/es/interactuando-con-la-ia/index.html",
+    "articles/es/la-ia-dijo-terminado/index.html",
+    "articles/es/la-ia-no-elimina-la-ingenieria/index.html",
+    "articles/es/laboratorio-local-ingenieria-ia/index.html",
+    "articles/es/mas-agentes-o-mejores-especificaciones/index.html",
+    "articles/es/realmente-necesitamos-otro-agente/index.html",
+    "articles/es/triangulo-de-potencia-bidireccional/index.html",
+    "diffdocs/es/index.html",
+    "es/herramientas/index.html",
+    "es/herramientas/visualizacion-datos/index.html",
+    "impulsador-confianza-hipnotica/es/index.html",
+    "lenny-the-little-sea-lion-learns-kindness/es/index.html",
+    "maxima-relajacion/es/index.html",
+    "storytelling-con-datos/es/index.html",
+    "storytelling-tactics-exciting-speeches/es/index.html",
+    "tecnicas-visualizacion-datos/es/index.html",
+    "tools/data-visualization/checklist/index.html",
+    "wattswise/es/index.html",
+    "wiki/dentitrace/index.html",
+    "wiki/dentitrace/decisions/architecture-decisions.html",
+    "wiki/dentitrace/decisions/clinical-design-decisions.html",
+    "wiki/dentitrace/decisions/commercial-design-decisions.html",
+    "wiki/dentitrace/decisions/evolution-and-tradeoffs.html",
+    "wiki/dentitrace/decisions/index.html",
+    "wiki/dentitrace/decisions/product-vision-and-scope.html",
+    "wiki/dentitrace/docs/architecture.html",
+    "wiki/dentitrace/docs/clinic-and-account.html",
+    "wiki/dentitrace/docs/clinical-care.html",
+    "wiki/dentitrace/docs/clinical-finances.html",
+    "wiki/dentitrace/docs/collaboration.html",
+    "wiki/dentitrace/docs/dental-chart.html",
+    "wiki/dentitrace/docs/documents-and-history.html",
+    "wiki/dentitrace/docs/faq.html",
+    "wiki/dentitrace/docs/getting-started.html",
+    "wiki/dentitrace/docs/product-overview.html",
+    "wiki/dentitrace/docs/quality-and-evolution.html",
+    "wiki/dentitrace/docs/scheduling.html",
+    "wiki/dentitrace/docs/trust-and-responsibilities.html",
+    "wiki/dentitrace/engineering/case-studies.html",
+    "wiki/dentitrace/engineering/human-led-ai-development.html",
+    "wiki/dentitrace/engineering/implementation-governance.html",
+    "wiki/dentitrace/engineering/index.html",
+    "wiki/dentitrace/engineering/knowledge-and-context-management.html",
+    "wiki/dentitrace/engineering/production-readiness.html",
+    "wiki/dentitrace/engineering/specification-driven-engineering.html",
+    "wiki/dentitrace/engineering/structured-thinking-and-decision-making.html",
+    "wiki/dentitrace/engineering/verification-and-regression.html"
+  ],
+  "robots_path": "robots.txt",
+  "sitemap_paths": [
+    "sitemap.xml"
+  ],
+  "goals": {
+    "google_search": true,
+    "google_ai": true,
+    "bing_search": true,
+    "bing_ai": true,
+    "openai_search": true,
+    "multilingual": true,
+    "agent_readiness": true
+  },
+  "checks": {
+    "sitemap_membership": true,
+    "sitemap_lastmod": true,
+    "internal_links": true,
+    "hreflang_reciprocity": true,
+    "article_jsonld": false
+  },
+  "article_url_markers": [
+    "/articles/",
+    "/blog/"
+  ],
+  "expected_languages": [],
+  "expected_author": null,
+  "severity_overrides": {},
+  "live": {
+    "base_url": "https://studios216.com",
+    "urls": [
+      "https://studios216.com/",
+      "https://studios216.com/products/",
+      "https://studios216.com/dentitrace/"
+    ],
+    "timeout_seconds": 12,
+    "expect_html": true
+  },
+  "indexnow": {
+    "enabled": false
+  },
+  "site_architecture": {
+    "enabled": true,
+    "home_url": "https://studios216.com/",
+    "roles": {
+      "home": [
+        "index.html"
+      ],
+      "content_hub": [
+        "articles/index.html",
+        "wiki/index.html"
+      ],
+      "article": [
+        "articles/**/index.html"
+      ],
+      "product_hub": [
+        "products/index.html"
+      ],
+      "profile": [
+        "about/**/index.html"
+      ],
+      "documentation": [
+        "wiki/**/*.html"
+      ]
+    },
+    "legacy_routes": [],
+    "hub_membership": [],
+    "expected_entities": [],
+    "visual_discoverability": {
+      "enabled": true,
+      "upscale_warn_ratio": 1.5,
+      "asset_roles": []
+    }
+  }
+}

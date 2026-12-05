@@ -35,6 +35,9 @@
     ".md"
   ],
   "generated_files": [
-    ".nojekyll"
+    ".nojekyll",
+    "favicon.ico",
+    "site.webmanifest",
+    "llms.txt"
   ]
 }

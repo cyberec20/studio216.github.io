@@ -9,3 +9,7 @@
 /edge/paddle-pay/.env
 /edge/paddle-pay/.env.*
 !/edge/paddle-pay/.dev.vars.example
+
+# Python bytecode (local only)
+__pycache__/
+*.pyc

@@ -501,6 +501,7 @@ def render_indexes(posts: list[dict], site: dict) -> None:
             "JSON_LD":json.dumps(json_ld, ensure_ascii=False, separators=(",", ":")),
             "HEADING":html.escape(heading),"INTRO":html.escape(intro),"FILTER_LANG_JSON":json.dumps(filter_lang),
             "LANGUAGE_FILTERS":language_filters,"SEARCH_PLACEHOLDER":html.escape(search_label,quote=True),
+            "PREVIOUS_PAGE_LABEL":"Página anterior" if lang=="es" else "Previous page","NEXT_PAGE_LABEL":"Página siguiente" if lang=="es" else "Next page",
             "ALL_TOPICS_LABEL":html.escape(topics_label),"ALL_TOPICS_LABEL_JSON":json.dumps(topics_label, ensure_ascii=False),
             "TOPIC_OPTIONS":render_topic_options(page_posts, topics_label),
             "ARTICLE_CARDS":render_index_cards(page_posts),"EMPTY_STATE":html.escape("No se encontraron artículos." if lang=="es" else "No articles found."),
