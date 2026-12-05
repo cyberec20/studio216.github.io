@@ -126,6 +126,38 @@ else:
         if not (root / name).exists():
             errors.append(f"{name} is required in the public Pages artifact")
 
+    if args.wiki_candidate or args.publish_wiki:
+        from html.parser import HTMLParser
+        class WikiLinks(HTMLParser):
+            def __init__(self):
+                super().__init__(convert_charrefs=True)
+                self.links = []
+                self.footer_links = []
+                self.footer_text = []
+                self.in_footer = False
+            def handle_starttag(self, tag, attrs):
+                if tag == "footer": self.in_footer = True
+                if tag == "a":
+                    href = dict(attrs).get("href", "")
+                    self.links.append(href)
+                    if self.in_footer: self.footer_links.append(href)
+            def handle_endtag(self, tag):
+                if tag == "footer": self.in_footer = False
+            def handle_data(self, data):
+                if self.in_footer: self.footer_text.append(data)
+        official = "https://dentitrace.studios216.com"
+        product_routes = {official + p for p in ("/", "/faq", "/pricing", "/terms", "/privacy", "/refund-policy")}
+        copyright_text = "\u00a9 2025-2026 Studios 216. All rights reserved."
+        for page in sorted((root / "wiki").rglob("*.html")):
+            parsed = WikiLinks()
+            parsed.feed(page.read_text(encoding="utf8"))
+            if copyright_text not in "".join(parsed.footer_text):
+                errors.append(f"Missing canonical Wiki footer: {page.relative_to(root)}")
+            if any(h.startswith(("/dentitrace/", "https://studios216.com/dentitrace/")) for h in parsed.links):
+                errors.append(f"Stale institutional product link in Wiki: {page.relative_to(root)}")
+            if page.is_relative_to(root / "wiki/dentitrace") and set(parsed.footer_links) != product_routes:
+                errors.append(f"Incorrect official product footer links: {page.relative_to(root)}")
+
     from agent_context import validate
     approved_markdown, agent_errors = validate(REPO_ROOT, root, args.wiki_candidate or args.publish_wiki)
     errors.extend(agent_errors)

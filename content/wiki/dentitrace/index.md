@@ -23,4 +23,4 @@ DentiTrace brings clinical documentation and practice operations together in a b
 | [Product & Architecture Decisions](decisions/index.md) | Historical choices, rationale and trade-offs |
 | [Engineering & AI Orchestration](engineering/index.md) | Human-led development, verification and case studies |
 
-Available actions depend on clinic context, permissions, record state and applicable access terms. For current commercial and legal information, use the [official product pages](https://studios216.com/dentitrace/).
+Available actions depend on clinic context, permissions, record state and applicable access terms. For current commercial and legal information, use the [official product pages](https://dentitrace.studios216.com/).
