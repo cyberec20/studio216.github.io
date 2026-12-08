@@ -76,7 +76,8 @@
           "title": "Pon el cálculo conectado a trabajar",
           "body": "WattsWise te permite cambiar el dato que conoces, revisar valores relacionados de potencia y corriente y llevar ese contexto a la comprobación de caída de tensión sin reconstruir el mismo planteamiento."
         }
-      ]
+      ],
+      "seo_title": "Triángulo de potencia bidireccional: cálculo trifásico"
     },
     "en": {
       "slug": "bidirectional-power-triangle",
@@ -131,7 +132,8 @@
           "title": "Put the connected calculation to work",
           "body": "WattsWise lets you change the value you know, review related power and current values, and carry that context into voltage-drop checks without rebuilding the same setup."
         }
-      ]
+      ],
+      "seo_title": "Bidirectional Power Triangle: Three-Phase Calculations"
     }
   }
 }

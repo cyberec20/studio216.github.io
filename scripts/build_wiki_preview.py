@@ -16,11 +16,10 @@ from string import Template
 from urllib.parse import urlsplit, unquote
 
 import markdown
+from wiki_projects import PROJECTS, APPROVED_PROJECTS, WATTSWISE_CANDIDATE, check_projects
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "content/wiki/dentitrace"
 ASSETS = ROOT / "content/wiki/assets"
-PREFIX = "/wiki/dentitrace/"
 GROUPS = {"docs": "The Product", "decisions": "Product & Architecture Decisions",
           "engineering": "Engineering & AI Orchestration"}
 ORDER = {"docs": ["product-overview", "getting-started", "clinical-care", "dental-chart",
@@ -32,10 +31,16 @@ ORDER = {"docs": ["product-overview", "getting-started", "clinical-care", "denta
          "engineering": ["index", "structured-thinking-and-decision-making", "human-led-ai-development", "specification-driven-engineering",
                          "knowledge-and-context-management", "implementation-governance",
                          "verification-and-regression", "production-readiness", "case-studies"]}
+WATTSWISE_ORDER = {'docs': ['product-overview', 'getting-started', 'power-and-current', 'voltage-drop', 'power-factor-correction', 'short-circuit', 'conductors', 'conduit-fill', 'energy-consumption', 'insulation-diagnostics', 'three-phase-imbalance', 'presets-and-units', 'projects-and-access', 'architecture', 'trust-and-responsibilities', 'quality-and-evolution', 'faq'], 'decisions': ['index', 'calculation-architecture', 'product-vision-and-scope', 'commercial-design-decisions', 'electrical-design-decisions', 'evolution-and-tradeoffs'], 'engineering': ['index', 'case-studies', 'human-led-ai-development', 'specification-and-scope', 'verification-and-regression']}
+
+def project_source(project): return ROOT / "content/wiki" / project
+
+def project_order(project): return ORDER if project=="dentitrace" else WATTSWISE_ORDER
+
 def esc(s): return html.escape(str(s), quote=True)
 def sha(b): return hashlib.sha256(b).hexdigest()
-def url(key):
-    return PREFIX + (key[:-len("index.md")] if key.endswith("index.md") else key[:-3] + ".html")
+def url(key, project="dentitrace"):
+    return "/wiki/"+project+"/" + (key[:-len("index.md")] if key.endswith("index.md") else key[:-3] + ".html")
 
 def headings(tokens):
     for tok in tokens:
@@ -52,8 +57,10 @@ def rows(text, header):
     if not result: raise ValueError("Expected source table rows")
     return result
 
-def load_documents():
-    keys = ["index.md"] + [f"{g}/{n}.md" for g, names in ORDER.items() for n in names]
+def load_documents(project="dentitrace"):
+    if project not in PROJECTS: raise ValueError("Unknown project")
+    SOURCE=project_source(project)
+    keys = ["index.md"] + [f"{g}/{n}.md" for g, names in project_order(project).items() for n in names]
     if set(keys) != {p.relative_to(SOURCE).as_posix() for p in SOURCE.rglob("*.md")}:
         raise ValueError("Wiki navigation and source inventory differ")
     docs = {}
@@ -72,16 +79,18 @@ def load_documents():
         hs = list(headings(md.toc_tokens))
         if not hs or hs[0]["level"] != 1:
             raise ValueError(f"Missing page title: {key}")
-        docs[key] = {"key": key, "url": url(key), "title": hs[0]["title"], "headings": hs,
+        docs[key] = {"key": key, "project": project, "url": url(key,project), "title": hs[0]["title"], "headings": hs,
                      "text": text, "body": body, "sha256": sha(raw), "group": key.split("/")[0] if "/" in key else "home"}
     return docs
 
 def rewrite_links(doc, docs):
+    SOURCE=project_source(doc["project"])
     def replace(m):
         href = html.unescape(m.group(1))
         parsed = urlsplit(href)
         if parsed.scheme:
-            if parsed.scheme != "https" or parsed.hostname not in {"studios216.com", "dentitrace.studios216.com"}:
+            allowed_install = doc["project"]=="wattswise" and href==PROJECTS["wattswise"]["install_url"]
+            if parsed.scheme != "https" or (parsed.hostname not in {"studios216.com", "dentitrace.studios216.com"} and not allowed_install):
                 raise ValueError("Unapproved external link")
             return m.group(0)
         if parsed.netloc or parsed.query: raise ValueError("Unexpected link")
@@ -113,8 +122,8 @@ def nav(docs, key):
                 out.append(a(doc, "Section overview" if k.endswith("/index.md") else None, key==k))
     return "".join(out)
 
-def record_priority():
-    return json.loads((SOURCE/"data/editorial-priority.json").read_text(encoding="utf8"))
+def record_priority(docs):
+    return json.loads((project_source(docs["index.md"]["project"])/"data/editorial-priority.json").read_text(encoding="utf8"))
 
 def record_links(docs, kind):
     result = {}
@@ -124,14 +133,14 @@ def record_links(docs, kind):
                 ident=h["title"].split()[0]
                 if ident in result: raise ValueError("Duplicate record "+ident)
                 result[ident]=(doc["group"],key,h)
-    priority=record_priority()
+    priority=record_priority(docs)
     order=[i for ids in priority["decision_tiers"].values() for i in ids] if kind=="D" else priority["case_order"]
     if len(order)!=len(set(order)) or set(order)!=set(result):raise ValueError("Record priority inventory mismatch")
     return [result[i] for i in order]
 
 def record_index(docs, kind):
     records = record_links(docs, kind)
-    tiers=record_priority()["decision_tiers"] if kind=="D" else {"Case studies in priority order":record_priority()["case_order"]}
+    tiers=record_priority(docs)["decision_tiers"] if kind=="D" else {"Case studies in priority order":record_priority(docs)["case_order"]}
     byid={h["title"].split()[0]:(k,h) for _,k,h in records}
     btns='<button type="button" data-filter="all" aria-pressed="true">All</button>'
     sections=[]
@@ -194,27 +203,16 @@ def chart(doc):
     return '<section class="panel" data-chart><h2>Controlled browser comparison</h2><p>Mixed-dentition fallback · 300 ms simulated latency per request.</p><div class="chart-controls">'+controls+'</div>'+''.join(blocks)+'<p class="qualifier">One sample per scenario; synthetic records and compiled bundles. Each bar pair uses its own scale. Not a statistical production benchmark.</p></section>'
 
 def hero(docs):
-    cards = [("01","The Product","Capabilities and clinical workflows","docs/product-overview.md"),
+    info=PROJECTS[docs["index.md"]["project"]]
+    cards = [("01","The Product",info["perspective"],"docs/product-overview.md"),
              ("02","The Decisions","Design rationale and trade-offs","decisions/index.md"),
              ("03","The Engineering","Human direction, verification and evidence","engineering/index.md")]
-    return '<section class="hero"><p class="kicker">Project portfolio / DentiTrace</p><p class="lead">Explore the released product, the choices behind it, and the human-led engineering process.</p><div class="perspectives">'+''.join(f'<a class="perspective" href="{esc(docs[k]["url"])}"><span class="number">{n}</span><strong>{esc(t)}</strong><small>{esc(s)}</small></a>' for n,t,s,k in cards)+'</div><div class="stats">'+''.join(f'<div><strong>{n}</strong><span>{esc(t)}</span></div>' for n,t in [(len(docs),"Documents"),(len(record_links(docs,"D")),"Design decisions"),(len(record_links(docs,"C")),"Case studies")])+'</div></section>'
+    return '<section class="hero"><p class="kicker">Project portfolio / '+esc(info["name"])+'</p><p class="lead">'+("Explore the released product, the choices behind it, and the human-led engineering process." if docs["index.md"]["project"]=="dentitrace" else "Explore the electrical calculation tools, the choices behind them, and the human-led engineering process.")+'</p><div class="perspectives">'+''.join(f'<a class="perspective" href="{esc(docs[k]["url"])}"><span class="number">{n}</span><strong>{esc(t)}</strong><small>{esc(s)}</small></a>' for n,t,s,k in cards)+'</div><div class="stats">'+''.join(f'<div><strong>{n}</strong><span>{esc(t)}</span></div>' for n,t in [(len(docs),"Documents"),(len(record_links(docs,"D")),"Design decisions"),(len(record_links(docs,"C")),"Case studies")])+'</div></section>'
 
-def generate(destination, review_manifest=None):
-    dest = destination.resolve()
-    if dest==ROOT or dest.is_relative_to(ROOT) or ROOT.is_relative_to(dest):
-        raise ValueError("Preview destination must be outside the repository")
-    if dest.exists() and any(dest.iterdir()): raise ValueError("Destination must be empty")
-    if review_manifest and (review_manifest.resolve().is_relative_to(dest) or review_manifest.resolve().is_relative_to(ROOT)):
-        raise ValueError("Private review manifest must stay outside preview and repository")
-    docs=load_documents()
-    template=Template((ASSETS/"page.html").read_text(encoding="utf8"))
-    (dest/"wiki/assets").mkdir(parents=True)
-    for src, name in [(ASSETS/"wiki.css","wiki.css"),(ASSETS/"wiki.js","wiki.js"),
-                      (ROOT/"assets/css/institutional-brand.css","institutional-brand.css"),
-                      (ROOT/"assets/studio_logo.jpeg","studio_logo.jpeg"),
-                      (ROOT/"dentitrace/assets/logo.webp","dentitrace-logo.webp")]:
-        if src.is_symlink():raise ValueError("Unsafe asset")
-        shutil.copyfile(src,dest/"wiki/assets"/name)
+def generate_project(dest, project, template):
+    info=PROJECTS[project]
+    docs=load_documents(project)
+    footer_links="".join('<a href="'+esc(info["product_url"]+suffix)+'">'+esc(label)+'</a>' for label,suffix in info["footer"])
     search = []
     keys = list(docs)
     for i,(key,doc) in enumerate(docs.items()):
@@ -227,21 +225,21 @@ def generate(destination, review_manifest=None):
         elif key=="docs/architecture.md":feature=architecture(doc)
         elif key=="engineering/human-led-ai-development.md":feature=methodology(doc)
         elif key=="decisions/evolution-and-tradeoffs.md":feature=timeline(doc)
-        elif key=="engineering/case-studies.md":
+        elif key=="engineering/case-studies.md" and project=="dentitrace":
             # The comparison belongs to C06, not to the first case on the page.
             anchor=next(h["id"] for h in hs if h["title"].startswith("C06 "))
             body,n=re.subn(r'(<h2 id="'+re.escape(anchor)+r'">.*?</h2>)',lambda m:m[1]+chart(doc),body,count=1)
             if n!=1:raise ValueError("Missing C06 chart anchor")
         # Insert after first H1, keeping a single page title.
         if feature:body=re.sub(r"(</h1>)",lambda m:m[1]+feature,body,count=1)
-        breadcrumb=a(docs["index.md"],"DentiTrace Wiki")
+        breadcrumb=a(docs["index.md"],info["name"]+" Wiki")
         if doc["group"] in GROUPS:
             group=doc["group"]
             breadcrumb+=' <span aria-hidden="true">/</span> '
             breadcrumb+=a(docs[group+"/index.md"],GROUPS[group]) if group!="docs" and key!=group+"/index.md" else esc(GROUPS[group])
         toc="".join(f'<a class="{"sub" if h["level"]>2 else ""}" href="#{esc(h["id"])}">{esc(h["title"])}</a>' for h in hs[1:])
         pager='<nav class="pager" aria-label="Adjacent documents">'+(a(docs[keys[i-1]],"← "+docs[keys[i-1]]["title"]) if i else "<span></span>")+(a(docs[keys[i+1]],docs[keys[i+1]]["title"]+" →") if i+1<len(keys) else "")+"</nav>"
-        page=template.substitute(title=esc(doc["title"]),description=esc("DentiTrace project wiki: "+doc["title"]),navigation=nav(docs,key),breadcrumbs=breadcrumb,hero="",body=body,toc=toc,pager=pager)
+        page=template.substitute(title=esc(doc["title"]),description=esc(info["name"]+" project wiki: "+doc["title"]),project=project,project_name=esc(info["name"]),version=esc(info["version"]),preview_logo=esc(info["preview_logo"]),header_url=esc(info.get("install_url",info["product_url"])),header_label=esc(info.get("install_label","Open "+info["name"])),footer_links=footer_links,navigation=nav(docs,key),breadcrumbs=breadcrumb,hero="",body=body,toc=toc,pager=pager)
         relative=doc["url"].lstrip("/")
         target=dest/relative
         if relative.endswith("/"):target=target/"index.html"
@@ -254,21 +252,41 @@ def generate(destination, review_manifest=None):
             search.append({"title":h["title"],"page":doc["title"],"text":h["title"]+" "+chunk,
                            "url":doc["url"]+"#"+h["id"]})
     js=json.dumps(search,ensure_ascii=True,separators=(",",":"))
-    (dest/"wiki/dentitrace/search-index.js").write_text("window.WIKI_SEARCH="+js+";\n",encoding="utf8",newline="\n")
-    (dest/"wiki/index.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studios 216 Wiki</title><link rel="stylesheet" href="/wiki/assets/wiki.css"><main style="padding:24px"><h1>Studios 216 Project Wiki</h1><p><a href="/wiki/dentitrace/">DentiTrace — product and engineering</a></p></main></html>',encoding="utf8",newline="\n")
+    (dest/"wiki"/project/"search-index.js").write_text("window.WIKI_SEARCH="+js+";\n",encoding="utf8",newline="\n")
+    print(f"Generated {info['name']}: {len(docs)} documents, {len(search)} searchable sections, {len(record_links(docs,'D'))} decisions and {len(record_links(docs,'C'))} cases.")
+    return docs
+
+def generate(destination, review_manifest=None, projects=APPROVED_PROJECTS):
+    projects=check_projects(projects)
+    dest=destination.resolve()
+    if dest==ROOT or dest.is_relative_to(ROOT) or ROOT.is_relative_to(dest):
+        raise ValueError("Preview destination must be outside the repository")
+    if dest.exists() and any(dest.iterdir()): raise ValueError("Destination must be empty")
+    if review_manifest and (review_manifest.resolve().is_relative_to(dest) or review_manifest.resolve().is_relative_to(ROOT)):
+        raise ValueError("Private review manifest must stay outside preview and repository")
+    template=Template((ASSETS/"page.html").read_text(encoding="utf8"))
+    (dest/"wiki/assets").mkdir(parents=True)
+    assets=[(ASSETS/"wiki.css","wiki.css"),(ASSETS/"wiki.js","wiki.js"),(ROOT/"assets/css/institutional-brand.css","institutional-brand.css"),(ROOT/"assets/studio_logo.jpeg","studio_logo.jpeg")]
+    assets += [(ROOT/PROJECTS[p]["logo"],PROJECTS[p]["preview_logo"]) for p in projects]
+    for src,name in assets:
+        if src.is_symlink(): raise ValueError("Unsafe asset")
+        shutil.copyfile(src,dest/"wiki/assets"/name)
+    rendered=[generate_project(dest,p,template) for p in projects]
+    links="".join('<p><a href="/wiki/'+p+'/">'+esc(PROJECTS[p]["name"])+' \u2014 product and engineering</a></p>' for p in projects)
+    (dest/"wiki/index.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studios 216 Wiki</title><link rel="stylesheet" href="/wiki/assets/wiki.css"><main style="padding:24px"><h1>Studios 216 Project Wiki</h1>'+links+'</main></html>',encoding="utf8",newline="\n")
     (dest/"robots.txt").write_text("User-agent: *\nDisallow: /\n",encoding="utf8",newline="\n")
     if review_manifest:
-        manifest={"documents":[{k:d[k] for k in ("key","title","url","headings","sha256","render_sha256")} for d in docs.values()]}
+        manifest={"documents":[{k:d[k] for k in ("key","title","url","headings","sha256","render_sha256")} for docs in rendered for d in docs.values()]}
         manifest["revision"]=sha(json.dumps(manifest,sort_keys=True,separators=(",",":")).encode())
         review_manifest.parent.mkdir(parents=True,exist_ok=True)
         review_manifest.write_text("window.REVIEW_MANIFEST="+json.dumps(manifest,ensure_ascii=True,separators=(",",":"))+";\n",encoding="utf8",newline="\n")
-    print(f"Generated {len(docs)} documents, {len(search)} searchable sections, {len(record_links(docs,'D'))} decisions and {len(record_links(docs,'C'))} cases.")
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--destination",type=Path,required=True)
     p.add_argument("--review-manifest",type=Path)
+    p.add_argument("--with-wattswise",action="store_true",help="Isolated noindex WattsWise review")
     args=p.parse_args()
-    generate(args.destination,args.review_manifest)
+    generate(args.destination,args.review_manifest,WATTSWISE_CANDIDATE if args.with_wattswise else APPROVED_PROJECTS)
 
 if __name__=="__main__":main()

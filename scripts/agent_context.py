@@ -7,11 +7,12 @@ from urllib.robotparser import RobotFileParser
 import re
 import json
 import xml.etree.ElementTree as ET
+from wiki_projects import PROJECTS, APPROVED_PROJECTS, check_projects
 
 HOST = "https://studios216.com"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-ALLOW = ("Googlebot","Bingbot","OAI-SearchBot","ChatGPT-User","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Applebot")
-DENY = ("GPTBot","ClaudeBot","Applebot-Extended","Google-Extended","CCBot")
+ALLOW = ("Googlebot","Google-Extended","Bingbot","OAI-SearchBot","ChatGPT-User","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Applebot")
+DENY = ("GPTBot","ClaudeBot","Applebot-Extended","CCBot")
 PRODUCTS = ("dentitrace","diffdocs","wattswise")
 
 class Head(HTMLParser):
@@ -57,7 +58,8 @@ def read_source(root, rel):
         raise ValueError("Invalid approved Markdown source: "+str(rel))
     return p.read_text(encoding="utf-8-sig").rstrip()+"\n"
 
-def inventory(source, dest, wiki):
+def inventory(source, dest, wiki, *, projects=APPROVED_PROJECTS):
+    projects=check_projects(projects)
     urls=[n.text for n in ET.parse(dest/"sitemap.xml").getroot().findall(NS+"url/"+NS+"loc")]
     if len(urls)!=len(set(urls)): raise ValueError("Duplicate sitemap routes")
     pages={}
@@ -86,16 +88,20 @@ def inventory(source, dest, wiki):
         md[rel]=(rel.removesuffix(".html")+".md",read_source(source,src))
     if wiki:
         from build_wiki_preview import load_documents
-        for key,d in load_documents().items():
-            rel=route(HOST+d["url"])
-            if rel not in pages: raise ValueError("Wiki page not in sitemap: "+rel)
-            md[rel]=("wiki/dentitrace/"+key,read_source(source,"content/wiki/dentitrace/"+key))
+        for project in projects:
+            for key,d in load_documents(project).items():
+                rel=route(HOST+d["url"])
+                if rel not in pages: raise ValueError("Wiki page not in sitemap: "+rel)
+                md[rel]=("wiki/"+project+"/"+key,read_source(source,"content/wiki/"+project+"/"+key))
+        if any(rel.startswith("wiki/") and rel!="wiki/index.html" and rel not in md for rel in pages): raise ValueError("Unexpected Wiki route")
     elif any(x.startswith("wiki/") for x in pages):
         raise ValueError("Wiki publication boundary violated")
     def group(rel):
-        if rel.startswith("wiki/dentitrace/"):
-            part=rel.split("/")[2]
-            return "wiki/dentitrace/"+part+"/" if part in ("docs","decisions","engineering") else "wiki/dentitrace/"
+        for project in projects if wiki else ():
+            prefix="wiki/"+project+"/"
+            if rel.startswith(prefix):
+                part=rel.split("/")[2]
+                return prefix+part+"/" if part in ("docs","decisions","engineering") else prefix
         if rel.startswith("wiki/"): return "wiki/"
         if rel.startswith("articles/"):
             part=rel.split("/")[1]
@@ -109,31 +115,42 @@ def inventory(source, dest, wiki):
     for rel in pages: groups.setdefault(group(rel),[]).append(rel)
     names={"":"Studios 216","products/":"Product catalog","dentitrace/":"DentiTrace","diffdocs/":"DiffDocs","wattswise/":"WattsWise","articles/":"Articles","articles/en/":"Articles in English","articles/es/":"Articulos en espanol","tools/":"Public tools","wiki/":"Product and engineering wiki","wiki/dentitrace/":"DentiTrace project wiki","wiki/dentitrace/docs/":"DentiTrace product documentation","wiki/dentitrace/decisions/":"DentiTrace decisions","wiki/dentitrace/engineering/":"DentiTrace engineering"}
     parents={"products/":"","dentitrace/":"products/","diffdocs/":"products/","wattswise/":"products/","articles/":"","articles/en/":"articles/","articles/es/":"articles/","tools/":"","wiki/":"","wiki/dentitrace/":"wiki/","wiki/dentitrace/docs/":"wiki/dentitrace/","wiki/dentitrace/decisions/":"wiki/dentitrace/","wiki/dentitrace/engineering/":"wiki/dentitrace/"}
+    if wiki and "wattswise" in projects:
+        names["wiki/wattswise/"]="WattsWise project wiki";parents["wiki/wattswise/"]="wiki/"
+        for group_name,label in [("docs","product documentation"),("decisions","decisions"),("engineering","engineering")]:
+            k="wiki/wattswise/"+group_name+"/";names[k]="WattsWise "+label;parents[k]="wiki/wattswise/"
     generated={path:body for path,body in md.values()}
     def consolidated(path, body):
         # Links in the concatenated corpus must retain their original document context.
         return re.sub(r"(\]\()([^)\s]+)(\))",lambda m:m[1]+urljoin(HOST+"/"+path,m[2])+m[3],body)
     if wiki:
-        generated["wiki/dentitrace/llms-full.txt"]="# DentiTrace public project wiki\n\n"+"\n\n---\n\n".join("Canonical source: "+pages[rel][0]+"\n\n"+consolidated(path,body) for rel,(path,body) in md.items() if path.startswith("wiki/"))
+        for project in projects:
+            prefix="wiki/"+project+"/"
+            generated[prefix+"llms-full.txt"]="# "+PROJECTS[project]["name"]+" public project wiki\n\n"+"\n\n---\n\n".join("Canonical source: "+pages[rel][0]+"\n\n"+consolidated(path,body) for rel,(path,body) in md.items() if path.startswith(prefix))
     for g,rels in groups.items():
         lines=["# "+names[g],"","> Public, publisher-curated context for search and user-directed retrieval. Cite canonical HTML for current information.",""]
-        if g=="": lines.extend(["Studios 216 publishes software, educational products, articles and public tools. Content may be in English or Spanish. This index does not grant training permission; see robots.txt.",""])
+        if g=="": lines.extend(["Studios 216 publishes software, educational products, articles and public tools. Content may be in English or Spanish. Crawler and AI-use preferences, including the Google-Extended exception, are specified in robots.txt; this index grants no additional rights.",""])
         if g in parents: lines.extend(["## Parent index","",entry("Parent index",parents[g]+"llms.txt"),""])
         children=[c for c,p in parents.items() if p==g and c in groups]
         if children:
             lines+=["## Sections",""]+[entry(names[c],c+"llms.txt") for c in children]+[""]
         if g=="":
             lines+=["## Software products",""]+[entry(names[c],c+"llms.txt") for c in ("dentitrace/","diffdocs/","wattswise/") if c in groups]+[""]
-        if wiki and g in ("dentitrace/","wiki/dentitrace/"):
-            other="wiki/dentitrace/" if g=="dentitrace/" else "dentitrace/"
-            lines+=["## Related documentation","",entry(names[other],other+"llms.txt"),""]
+        if wiki:
+            for project in projects:
+                product=project+"/";prefix="wiki/"+product
+                if g in (product,prefix):
+                    other=prefix if g==product else product
+                    lines+=["## Related documentation","",entry(names[other],other+"llms.txt"),""]
         lines+=["## Public pages",""]
         for rel in rels:
             url,h=pages[rel]
             lines.append(entry(h.title or rel,url.removeprefix(HOST+"/"),h.description))
             if rel in md: lines.append(entry((h.title or rel)+" (Markdown)",md[rel][0]))
-        if g=="wiki/dentitrace/":
-            lines+=["","## Consolidated documentation","",entry("Complete public DentiTrace wiki","wiki/dentitrace/llms-full.txt")]
+        if wiki:
+            for project in projects:
+                prefix="wiki/"+project+"/"
+                if g==prefix: lines+=["","## Consolidated documentation","",entry("Complete public "+PROJECTS[project]["name"]+" wiki",prefix+"llms-full.txt")]
         if g=="":
             lines+=["","## Discovery controls","",entry("Sitemap","sitemap.xml"),entry("Crawler preferences","robots.txt")]
         generated[g+"llms.txt"]="\n".join(lines).rstrip()+"\n"
@@ -145,8 +162,8 @@ def markup(index,md):
     if md: result+=f'\n  <link rel="alternate" type="text/markdown" href="/{escape(md,quote=True)}">'
     return result
 
-def generate(source,dest,wiki):
-    generated,assoc=inventory(source,dest,wiki)
+def generate(source,dest,wiki,*,projects=APPROVED_PROJECTS):
+    generated,assoc=inventory(source,dest,wiki,projects=projects)
     for rel,body in generated.items():
         p=dest/rel
         p.parent.mkdir(parents=True,exist_ok=True)
@@ -160,10 +177,10 @@ def generate(source,dest,wiki):
         p.write_text(text,encoding="utf8",newline="\n")
     return {"indexes":sum(p.endswith("llms.txt") for p in generated),"markdown":sum(p.endswith(".md") for p in generated),"corpora":sum(p.endswith("llms-full.txt") for p in generated),"html_associations":len(assoc)}
 
-def validate(source,dest,wiki):
+def validate(source,dest,wiki,*,projects=APPROVED_PROJECTS):
     errors=[]
     try:
-        expected,assoc=inventory(source,dest,wiki)
+        expected,assoc=inventory(source,dest,wiki,projects=projects)
         approved={p for p in expected if p.endswith(".md")}
         actual={p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file() and (p.name in ("llms.txt","llms-full.txt") or p.suffix==".md")}
         if actual!=set(expected): errors.append("Agent asset inventory mismatch: "+str(sorted(actual^set(expected))))
@@ -180,11 +197,15 @@ def validate(source,dest,wiki):
         rp=RobotFileParser()
         rp.parse((dest/"robots.txt").read_text(encoding="utf8").splitlines())
         # Specific opt-outs precede the general Applebot group for prefix-based parsers.
+        # Check the same policy over every canonical page and generated agent resource.
+        public_urls = {HOST+"/"+rel.removesuffix("index.html") if rel.endswith("/index.html") or rel=="index.html" else HOST+"/"+rel for rel in assoc}
+        public_urls.update(HOST+"/"+rel for rel in expected)
         for bot in ALLOW:
-            for url in (HOST+"/",HOST+"/llms.txt",HOST+"/articles/llms.txt"):
-                if not rp.can_fetch(bot,url): errors.append("Search crawler blocked: "+bot)
+            for url in sorted(public_urls):
+                if not rp.can_fetch(bot,url): errors.append("Allowed crawler blocked: "+bot+" "+url)
         for bot in DENY:
-            if rp.can_fetch(bot,HOST+"/llms.txt"): errors.append("Training opt-out missing: "+bot)
+            for url in sorted(public_urls):
+                if rp.can_fetch(bot,url): errors.append("Training opt-out missing: "+bot+" "+url)
         if not wiki and (dest/"wiki").exists(): errors.append("Unexpected wiki in ordinary artifact")
         return approved,errors
     except Exception as exc:

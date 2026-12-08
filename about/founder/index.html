@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
   <!-- Meta Pixel + Google Analytics (GA4) -->
-  
-  
-  
+
+
+
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -56,10 +56,86 @@
   <style>
     body { font-family: 'Inter', sans-serif; background:#050505; }
     .panel { background:rgba(255,255,255,.025); border:1px solid rgba(255,255,255,.08); }
-  </style>
+
+/* Founder profile: local editorial layout, no portrait or global styles. */
+.founder-profile{margin:0;background:#0b131f;color:#c5d2e1;font-family:Inter,system-ui,sans-serif}
+.founder-profile *{box-sizing:border-box}
+.founder-profile .founder-skip{position:fixed;top:8px;left:8px;z-index:200;padding:12px 18px;background:white;color:#101827;transform:translateY(-160%)}
+.founder-profile .founder-skip:focus{transform:none}
+.founder-profile a:focus-visible{outline:2px solid #93c5fd;outline-offset:4px}
+.founder-profile .founder-main{padding:clamp(36px,6vw,88px) clamp(18px,4vw,48px) 72px}
+.founder-profile .founder-shell{max-width:1120px;margin:auto}
+.founder-profile .founder-hero{padding:0 0 clamp(32px,6vw,64px);border-bottom:1px solid #31435a}
+.founder-profile .founder-eyebrow{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#93c5fd;font-weight:700;margin:0}
+.founder-profile h1{font-size:clamp(2.65rem,6vw,4.8rem);font-weight:800;letter-spacing:-.045em;line-height:1.05;color:#f8fafc;margin:14px 0 24px}
+.founder-profile h2{font-size:clamp(1.65rem,3.5vw,2.6rem);font-weight:800;letter-spacing:-.025em;color:#f8fafc;line-height:1.15;margin:0 0 24px;text-wrap:balance}
+.founder-profile .founder-intro,.founder-profile .founder-prose{max-width:74ch;margin:0 auto}
+.founder-profile .founder-intro{margin-inline:0}
+.founder-profile .founder-main p:not(.founder-eyebrow){font-size:clamp(1rem,1.35vw,1.12rem);line-height:1.76;margin:0 0 1.2em}
+.founder-profile .founder-intro .founder-lead{font-size:clamp(1.2rem,2.1vw,1.48rem);line-height:1.53;color:#e6edf6;font-weight:600}
+.founder-profile .founder-section{padding:clamp(32px,6vw,66px) 0;border-bottom:1px solid #25374a;scroll-margin-top:100px}
+.founder-profile .founder-section h2{max-width:34ch}
+.founder-profile .founder-main p a{color:#9bc9ff;text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.founder-profile .founder-emphasis{padding:clamp(16px,3vw,25px);background:#162a40;border-inline-start:3px solid #7cb8fb;border-radius:0 12px 12px 0}
+.founder-profile .founder-product{padding:20px 23px;border:1px solid #344c66;border-radius:13px;background:#111e2d}
+.founder-profile .founder-product a{font-size:1.12em}
+.founder-profile .founder-section.education{background:#122133;border:1px solid #334b65;border-radius:18px;padding:clamp(24px,4vw,42px);margin-block:clamp(24px,4vw,48px)}
+.founder-profile .founder-section.education h2{margin-inline:auto;text-align:center}
+.founder-profile .founder-section.close{margin-top:clamp(24px,4vw,44px);padding:clamp(24px,5vw,52px);border:1px solid #405e80;border-radius:18px;background:linear-gradient(135deg,#152a42,#101c2c)}
+.founder-profile .close h2{margin-inline:auto;text-align:center}
+.founder-profile .founder-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.founder-profile .founder-button{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 20px;border-radius:9px;font-size:.95rem;font-weight:700;text-align:center;text-decoration:none;line-height:1.4}
+.founder-profile .founder-button.primary{background:#2563eb;color:white;border:1px solid #2563eb}
+.founder-profile .founder-button.secondary{background:#122337;border:1px solid #527093;color:#d9eaff}
+.founder-profile .founder-button:hover{filter:brightness(1.13)}
+.founder-profile .close .founder-actions{justify-content:center}
+@media(min-width:1000px){
+ .founder-profile .founder-section:not(.education):not(.close){display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.6fr);gap:clamp(24px,4vw,48px);align-items:start}
+ .founder-profile .founder-section:not(.education):not(.close) h2{margin-top:6px}
+}
+@media(max-width:640px){.founder-profile .founder-actions .founder-button{flex:1 1 100%}.founder-profile .founder-product{padding:17px}.founder-profile .founder-emphasis{padding:15px}.founder-profile .founder-section.education,.founder-profile .founder-section.close{padding:20px 15px}}
+
+
+.founder-profile>header{padding:16px clamp(16px,4vw,40px);border-bottom:1px solid #31435a;background:#0b1523}
+.founder-profile>header>div{display:flex;justify-content:space-between;align-items:center;gap:16px;max-width:1120px;margin:auto;flex-wrap:wrap}
+.founder-profile>header .studio-brand-lockup{display:inline-flex;align-items:center;gap:10px;max-width:100%;flex-shrink:0}
+.founder-profile>header .studio-brand-lockup img{height:56px;width:auto;max-width:64px;object-fit:contain;border-radius:6px}
+.founder-profile>header nav[data-studios216-nav]{display:flex!important;flex-wrap:wrap;align-items:center;gap:12px 18px;max-width:100%}
+.founder-profile>header nav a{font-size:.88rem;text-decoration:none;color:#c5d2e1;line-height:1.5}
+.founder-profile>header nav a:hover{color:white}
+@media(max-width:640px){.founder-profile>header{padding:12px 16px}.founder-profile>header>div{gap:10px}.founder-profile>header .studio-brand-lockup img{height:44px}.founder-profile>header nav[data-studios216-nav]{gap:8px 14px}.founder-profile>header nav a{font-size:.82rem}}
+
+
+/* FOUNDER-NLP78: visible chapter guide; evidence grouped instead of long repeated split panels. */
+.founder-profile .founder-guide{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;padding:12px;border:1px solid #344c66;border-radius:12px;background:#111e2d}
+.founder-profile .founder-guide a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;flex:1 1 auto;padding:8px 12px;border-radius:7px;color:#cde3fa;text-decoration:none;font-size:.9rem;font-weight:650}
+.founder-profile .founder-guide a:hover{background:#203953;color:#fff}
+.founder-profile .founder-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:24px 0}
+.founder-profile .founder-product-grid .founder-product{margin:0;padding:22px;min-width:0}
+.founder-profile .founder-product-grid .founder-product>a:first-child{font-weight:800;font-size:1.12rem}
+.founder-profile .founder-section.products:not(.education):not(.close),.founder-profile .founder-section.governance:not(.education):not(.close){display:block}
+.founder-profile .founder-section.products .founder-prose{max-width:none}
+.founder-profile .founder-section.products .founder-prose>p{max-width:74ch;margin-inline:auto}
+.founder-profile .founder-section.governance .founder-prose{max-width:78ch}
+.founder-profile .founder-section.governance h2,.founder-profile .founder-section.products h2{max-width:none;text-align:center;margin-inline:auto}
+.founder-profile .founder-section.transition .founder-prose{max-width:74ch}
+@media(max-width:900px){.founder-profile .founder-product-grid{grid-template-columns:minmax(0,1fr)}.founder-profile .founder-section.governance h2,.founder-profile .founder-section.products h2{text-align:left}}
+@media(max-width:640px){.founder-profile .founder-guide a{flex:1 1 130px}.founder-profile .founder-product-grid .founder-product{padding:17px}}
+
+
+@media(min-width:1000px){
+ .founder-profile .founder-hero{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:0 42px;align-items:start}
+ .founder-profile .founder-hero>.founder-eyebrow,.founder-profile .founder-hero>h1{grid-column:1/-1}
+ .founder-profile .founder-guide{margin-top:0;display:flex;flex-direction:column;align-items:stretch;padding:16px;gap:4px}
+ .founder-profile .founder-guide a{justify-content:flex-start;border-bottom:1px solid #25374a}
+ .founder-profile .founder-guide a:last-child{border-bottom:0}
+}
+
+</style>
   <link rel="stylesheet" href="/assets/css/institutional-brand.css">
 </head>
-<body class="text-gray-300 min-h-screen">
+<body class="text-gray-300 min-h-screen founder-profile">
+  <a class="founder-skip" href="#founder-main">Skip to main content</a>
   <header class="p-6 border-b border-gray-900">
     <div class="max-w-5xl mx-auto flex justify-between items-center">
       <a href="/" class="studio-brand-lockup"><img src="/assets/studio_logo.jpeg" alt="Studios 216 Logo" class="h-14 w-auto rounded-md">
@@ -67,30 +143,81 @@
       <nav class="flex gap-6 text-sm"><a href="/products/" class="text-gray-400 hover:text-white">Products</a><a href="/about.html" class="text-gray-400 hover:text-white">About Studios216</a><a href="/articles/" class="text-gray-400 hover:text-white">Articles</a></nav>
     </div>
   </header>
-  <main class="px-6 py-16">
-    <div class="max-w-4xl mx-auto">
-      <p class="text-xs uppercase tracking-[.2em] text-blue-400">Founder & CEO · Studios216</p>
-      <h1 class="text-5xl sm:text-6xl font-black text-white mt-4">Franklin Rodriguez</h1>
-      <p class="text-xl text-gray-400 mt-5 max-w-3xl">Engineer, author and instructor focused on turning complex systems into clear, useful products, knowledge and communication.</p>
-
-      <div class="grid md:grid-cols-[1.4fr_.8fr] gap-8 mt-12">
-        <section class="panel rounded-2xl p-8 space-y-5 leading-relaxed">
-          <p>My professional foundation is electrical engineering and more than fourteen years of work across EPC environments in energy, oil and gas, and renewables. That background shaped how I approach software and AI today: define the system, make the rules explicit, validate what matters and keep humans responsible for consequential decisions.</p>
-          <p>Through Studios216, I build and document software products, applied AI systems and knowledge workflows. I also write and teach about data visualization, storytelling, engineering thinking and the practical use of AI.</p>
-          <p>The common thread is simple: <strong class="text-white">turn complexity into systems, knowledge and communication that people can actually use.</strong></p>
-        </section>
-        <aside class="panel rounded-2xl p-8">
-          <h2 class="text-white font-bold text-lg">Current roles</h2>
-          <ul class="mt-4 space-y-3 text-sm text-gray-400">
-            <li><span class="text-gray-500">Studios216</span><br><span class="text-white">Founder & CEO</span></li>
-            <li><span class="text-gray-500">Background</span><br>Electrical Engineer</li>
-            <li><span class="text-gray-500">Work</span><br>Software products · AI systems</li>
-            <li><span class="text-gray-500">Publishing</span><br>Author · Instructor</li>
-          </ul>
-          <p class="text-xs text-gray-600 mt-8">Social profiles, courses, books and selected projects will be connected here as the ecosystem is assembled.</p>
-        </aside>
-      </div>
-    </div>
-  </main>
+  <main id="founder-main" class="founder-main"><div class="founder-shell">
+<section class="founder-hero" aria-labelledby="founder-name">
+<p class="founder-eyebrow">Founder &amp; CEO · Studios216</p>
+<h1 id="founder-name">Franklin Rodriguez</h1>
+<div class="founder-intro">
+<p class="founder-lead">Deep roots. New horizons. I founded Studios216 to turn knowledge into useful things: software for practical work, education for understanding, and publications that carry ideas beyond their original context.</p>
+<p>What makes a familiar task worth redesigning? It might be a calculation with recurring decisions, a document whose revisions take longer to review than to make, or a presentation that leaves its audience searching for the point.</p>
+<p>Rather than accept a cumbersome process as inevitable, I ask what a better system would look like and what we can actually solve. Studios216 is where questions become prototypes, prototypes become testable work, and useful results become something I can share.</p>
+<p>I am an electrical engineer by background, an author and instructor by choice, and a founder bringing these interests together. Artificial intelligence has opened a new horizon for that work; its roots reach much further back.</p>
+<div class="founder-actions"><a class="founder-button primary" href="/products/">Explore Studios216 products</a><a class="founder-button secondary" href="/articles/en/">Read the engineering articles</a><a class="founder-button secondary" href="https://www.linkedin.com/in/franklinrodriguezacosta/?locale=en-US" target="_blank" rel="noopener noreferrer">LinkedIn</a></div></div>
+<nav class="founder-guide" aria-label="Explore the founder profile"><a href="#founder-section-1">The roots</a><a href="#founder-section-3">The products</a><a href="#founder-section-4">The approach</a><a href="#founder-section-5">Teaching &amp; publishing</a><a href="#founder-section-6">The next horizon</a></nav></section>
+<section class="founder-section roots" aria-labelledby="founder-section-1">
+<h2 id="founder-section-1">The roots beneath the work</h2>
+<div class="founder-prose">
+<p>More than fourteen years in EPC engineering across energy, oil and gas, and renewables taught me to look beyond an individual calculation. A number can be correct in isolation yet inadequate for a decision about the larger system. A cable belongs to a circuit, the circuit belongs to an installation, and the installation must operate within a larger set of requirements.</p>
+<p>Engineering is also the work of making decisions visible. A result becomes more useful when someone can trace its inputs, assumptions and reasoning. A drawing shows what to build; the calculation explains why that design was chosen.</p>
+<p class="founder-emphasis">I often think of knowledge as the roots of bamboo: much of its growth is hidden from view before the stem appears. Years of learning and connecting disciplines can support work that looks very different on the surface.</p>
+<p>My spreadsheets and macros for electrical calculations were early expressions of the impulse that guides my software work today. The medium has changed, from calculation sheets to applications, but the question remains: how can I make a useful process more dependable and easier to repeat?</p>
+<p>Before execution, I define the intended change; afterward, I examine whether it achieved its purpose. A plan, however, must become a working object that can be examined and improved. I want the roots to support growth, not postpone it.</p>
+</div></section>
+<section class="founder-section transition" aria-labelledby="founder-section-2">
+<h2 id="founder-section-2">When artificial intelligence opened a new horizon</h2>
+<div class="founder-prose">
+<p>Artificial intelligence changed the distance between what I could envision and what I could attempt to build. Ideas that seemed to require several specialties became possible to explore in smaller, testable steps.</p>
+<p>Beyond task automation, AI brought engineering judgment, creative exploration and implementation into a closer conversation. I can describe a desired behavior, examine a proposed architecture and turn a specification into something I can test.</p>
+<p>Each iteration tests two things: the proposed implementation and my understanding of what the problem requires. What is the difference between generating code and engineering a product? A model can propose an implementation; the person directing the work must decide whether it addresses the problem.</p>
+<p class="founder-emphasis">When a test contradicts a promising explanation, I want the evidence to guide the next decision. I use AI as an amplifier of human capability: it expands what I can explore, while responsibility for what I accept remains mine.</p>
+<p>The freedom I value is choosing a problem, investigating it deeply and giving the solution a form of its own. Studios216 is more than the name on a product; it gives learning, experimentation and creation a place to develop together.</p>
+</div></section>
+<section class="founder-section products" aria-labelledby="founder-section-3">
+<h2 id="founder-section-3">From familiar problems to working products</h2>
+<div class="founder-prose">
+<p>I begin on the user&#x27;s side of the screen: what are they trying to decide, and what information would help? A feature earns its place by addressing a recognizable need, rather than existing simply because the technology makes it possible.</p>
+<div class="founder-product-grid">
+<p class="founder-product"><a href="/wattswise/">WattsWise</a> grew from my experience with electrical calculations and the spreadsheets I used to organize them. Consider the same calculation in two forms: a workbook where you trace cell references, and an application designed to present inputs and results together. The task is unchanged; the way you inspect it is different. My design goal is to keep inputs, logic and results connected so the reasoning behind a result can be traced.</p>
+<p class="founder-product"><a href="/diffdocs/">DiffDocs</a> began with reviewing changes between document versions. To the author, a revised paragraph may be a finished edit; to the reviewer, it may begin a decision about what that edit means. When a technical document evolves, a reviewer needs to distinguish a meaningful modification from material that has merely moved. Finding a difference is one step; presenting it in a way that supports the next review decision is another.</p>
+<p class="founder-product"><a href="/dentitrace/">DentiTrace</a> takes the design question into dental care. From the software side, a record is structured information; from the clinical side, it belongs to a patient and a history of care. Patient records accumulate across appointments; the relationship between those records matters as much as their individual content. The application is intended to help dental professionals organize that information; clinical decisions remain theirs.</p>
+</div>
+<p>Calculations, documents and clinical records demand different expertise, but each must support a specific professional decision. Understanding the workflow, tracing relationships and building around the work itself is how I approach each domain. Which of these workflows resembles the work you need to do?</p>
+</div></section>
+<section class="founder-section governance" aria-labelledby="founder-section-4">
+<h2 id="founder-section-4">Engineering with AI means making the work accountable</h2>
+<div class="founder-prose">
+<p>With AI, I ask not only what a system can produce, but how I can know that it produced what was needed. A vague request leaves room for different interpretations; a clear specification gives implementation and review a common reference.</p>
+<p>I define the intended behavior and its boundaries, then look for evidence that the implementation respects them. An application may appear to work in one scenario while failing under another combination of conditions. If conditions produce different results, which requirement explains the difference and what evidence would settle it?</p>
+<p>When a feature changes a system, I ask whether the feature works and whether surrounding behavior remains intact. A feature test addresses the first question; regression tests exercise behavior that should remain unchanged.</p>
+<p class="founder-emphasis">Documentation preserves decisions and their reasons, so future investigations have more to begin with than a collection of files. I treat specifications, tests and decision records as parts of engineering, rather than paperwork added at the end.</p>
+<p>Proposing a change, authorizing it and accepting its result are different responsibilities. AI collaboration needs explicit boundaries between them. The objective is not to make every decision automatic; it is to make automation useful within boundaries that can be understood. I share lessons from that work in the <a href="/articles/en/">engineering articles</a> and <a href="/wiki/">product wiki</a>, where you can examine the methods behind the interfaces.</p>
+</div></section>
+<section class="founder-section education" aria-labelledby="founder-section-5">
+<h2 id="founder-section-5">Build. Teach. Publish.</h2>
+<div class="founder-prose">
+<p>Software expresses an idea through use, teaching helps others apply its principle, and writing gives it a form they can return to.</p>
+<p>A graph can display every number accurately and still leave its audience unsure what to notice. Choosing the right chart, using color with purpose and arranging information around a clear question can change the usefulness of the same data.</p>
+<p class="founder-emphasis">I teach data visualization and storytelling to help people move from presenting information to communicating something meaningful with it. My Spanish-language Udemy course, <a href="/tecnicas-visualizacion-datos/">Técnicas de Visualización de Datos</a>, had reached 3,567 students and received a 4.1/5 rating from 205 ratings in the October 5, 2026 snapshot. For me, that is evidence of knowledge reaching beyond my own work, rather than staying within a single project.</p>
+<p>A lesson can help someone recognize a useful principle in their own work; a story can let a reader encounter an idea in a different world. I enjoy creating both technical material and stories for younger readers, in forms that can be explored at their own pace. The form may change considerably, but the effort to make an idea accessible remains.</p>
+<p>Build, teach and publish are three ways of turning accumulated knowledge into something other people can use: an application, a lesson or a work to read.</p>
+</div></section>
+<section class="founder-section future" aria-labelledby="founder-section-6">
+<h2 id="founder-section-6">What I want to build next</h2>
+<div class="founder-prose">
+<p>I see Studios216 as an evolving ecosystem rather than a finished collection of products. Each project can reveal questions that deserve further study, and that study may become another tool, article or lesson.</p>
+<p>My ambition is to deepen the strategic use of AI, moving from individual tasks to systems that coordinate them toward a useful purpose. That includes understanding how to coordinate agents, specify their responsibilities and evaluate the results they produce.</p>
+<p>The most exciting possibility is not simply doing the same work faster, but gaining the capacity to investigate problems and develop solutions that would otherwise remain out of reach.</p>
+<p class="founder-emphasis">Independence gives me a choice of problems; responsibility asks whether the problem is worth solving. A product does not have to address every market to deserve careful engineering; solving a meaningful problem for the people who have it is already a worthwhile direction.</p>
+<p>I measure progress by the work that can be used, examined and improved, and by the knowledge that can be shared along the way.</p>
+</div></section>
+<section class="founder-section close" aria-labelledby="founder-section-7">
+<h2 id="founder-section-7">The work is the invitation</h2>
+<div class="founder-prose">
+<p>The roots of Studios216 are in years of engineering, learning and creative exploration. Its horizon is the possibility of bringing those disciplines together in new and useful forms.</p>
+<p>If you came here to understand the person behind the products, the best way to discover what connects them is to explore the work itself. Whether you seek a tool, a course, a book or an engineering perspective, you are welcome to explore the part of Studios216 that interests you.</p>
+<p>That is the direction I have chosen as its founder: to keep learning, keep building and make what I learn available to others.</p>
+<div class="founder-actions"><a class="founder-button primary" href="/products/">Explore Studios216 products</a><a class="founder-button secondary" href="/wiki/">Explore the wiki</a><a class="founder-button secondary" href="https://www.linkedin.com/in/franklinrodriguezacosta/?locale=en-US" target="_blank" rel="noopener noreferrer">LinkedIn</a></div>
+</div></section>
+</div></main>
 </body>
 </html>

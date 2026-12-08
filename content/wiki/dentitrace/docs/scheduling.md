@@ -14,6 +14,6 @@ Cancellation releases the appointment's active calendar slot. It can be booked a
 
 ## Coordination
 
-Agenda updates let authorized team members see relevant appointment and availability changes. Calendar export is available for supported scheduling workflows. The clinic can review its schedule and notification settings; reminder configuration is subject to applicable settings and consent requirements.
+Agenda updates let authorized team members see relevant appointment and availability changes. Calendar export (.ics) is available for supported scheduling workflows.
 
 See [collaboration](collaboration.md) and [getting started](getting-started.md).

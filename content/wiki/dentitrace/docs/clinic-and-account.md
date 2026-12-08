@@ -10,7 +10,7 @@ Team management supports membership invitations and administration. Roles and pe
 
 ## Storage
 
-The storage area presents the clinic's allowance and usage. Supported assets include clinic logos, patient or profile photos in relevant forms, professional signature images and stamps. File validation applies when uploading these assets.
+The storage area presents the clinic's allowance and usage. Supported assets include clinic logos, patient or profile photos in relevant forms, professional signature images and stamps. File validation applies when uploading these assets. This is not a general-purpose repository for patient PDFs, X-rays, diagnostic studies or arbitrary files.
 
 If an allowance is reached, actions requiring additional space may be restricted. Existing clinical records are not automatically deleted because the quota has been reached.
 
@@ -26,6 +26,6 @@ When a clinic has no valid access, clinical and administrative features may be r
 
 ## Referral program
 
-Eligible clinics can share referral links, earn qualifying rewards and redeem available referral days under the program conditions. Rewards that cannot extend an active trial may remain in the referral balance for later eligible redemption.
+When the referral program is enabled, eligible clinics can share referral links, earn qualifying rewards and redeem available referral days under the program conditions. Rewards that cannot extend an active trial may remain in the referral balance for later eligible redemption.
 
 For current terms, see the [official pricing page](https://dentitrace.studios216.com/pricing) and [product FAQ](https://dentitrace.studios216.com/faq).

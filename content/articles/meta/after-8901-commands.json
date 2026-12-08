@@ -61,7 +61,8 @@
         "idiomatic_spanish_review": "passed",
         "human_read_aloud_review": "passed",
         "human_approval": "approved"
-      }
+      },
+      "seo_title": "Agentes de IA: lecciones de 8.901 comandos"
     },
     "en": {
       "slug": "after-8901-commands",
@@ -104,7 +105,8 @@
         "redundancy_review": "passed",
         "human_read_aloud_review": "passed",
         "human_approval": "approved"
-      }
+      },
+      "seo_title": "AI Agent Workflows: Lessons from 8,901 Commands"
     }
   }
 }

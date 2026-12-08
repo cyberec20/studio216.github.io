@@ -98,3 +98,26 @@
  .dentitrace-landing .hero-story{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem;column-count:auto}
  .dentitrace-landing .hero-story p{margin:0}
 }
+
+/* Bilingual architecture R2: concise billboard, separate story, purposeful visual rhythm. */
+.dentitrace-landing .hero{padding:clamp(1.8rem,3vw,3.2rem) 0 1.9rem}
+.dentitrace-landing .hero-deck{max-width:42ch}
+.dentitrace-landing .demo-note{margin:.8rem 0 0;color:#b8c9db;line-height:1.45;font-size:.93rem;max-width:45ch}
+.dentitrace-landing .benefit-strip{margin-top:1.7rem;display:grid;grid-template-columns:1fr auto 1fr auto 1fr}
+.dentitrace-landing .story-intro{padding:clamp(1.8rem,3vw,3rem) 0;background:#101c2b}
+.dentitrace-landing .intro-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);align-items:center;gap:clamp(1.3rem,3vw,2.5rem)}
+.dentitrace-landing .intro-part:first-child{font-size:clamp(1.08rem,1.45vw,1.24rem);border-left:3px solid #76b6ff;padding:.5rem 0 .5rem 1.2rem;color:#e2eaf5}
+.dentitrace-landing .intro-part:last-child{background:#132338;border:1px solid var(--proof-line);border-radius:12px;padding:1.25rem}
+.dentitrace-landing .feature-split{align-items:center}
+.dentitrace-landing .context-note{border-left:3px solid #76b6ff;background:#14253a;padding:.85rem 1rem;border-radius:0 .65rem .65rem 0}
+.dentitrace-landing .demo-path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.dentitrace-landing .demo-path>div{max-width:none;padding:1.3rem;border:1px solid var(--proof-line);border-radius:12px;background:#142338}
+.dentitrace-landing .demo-callback{max-width:72ch;margin:1.5rem auto 0;text-align:center;color:#e3edf9}
+.dentitrace-landing .close-layout{border:1px solid var(--proof-line);border-radius:18px;padding:clamp(1.15rem,3vw,2.4rem);background:linear-gradient(145deg,#122338,#0e1b2b)}
+@media(max-width:900px){.dentitrace-landing .intro-layout,.dentitrace-landing .demo-path{grid-template-columns:1fr}.dentitrace-landing .hero-proof{max-width:720px}.dentitrace-landing .demo-callback{text-align:left}}
+@media(max-width:640px){.dentitrace-landing .benefit-strip{grid-template-columns:1fr;gap:.65rem;text-align:center;padding:.65rem}.dentitrace-landing .benefit-strip span:not(.benefit-separator)+span:not(.benefit-separator){border-top:1px solid var(--proof-line)}.dentitrace-landing .hero .conversion-action .cta{width:100%}.dentitrace-landing .demo-note{font-size:.9rem}.dentitrace-landing .intro-part:last-child{padding:1rem}.dentitrace-landing .demo-path>div{padding:1rem}}
+
+/* Independent product header, aligned with WattsWise. Keep the native logo proportions. */
+.dentitrace-landing .site-header .brand{gap:.75rem;color:#fff;font-weight:800;flex-shrink:0}
+.dentitrace-landing .site-header .brand img{width:40px;height:40px;object-fit:contain}
+@media(max-width:640px){.dentitrace-landing .site-header .brand span{display:none}}

@@ -5,6 +5,7 @@ import argparse
 import json
 import re
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -116,10 +117,57 @@ for path in html_files:
     if "/assets/js/site-analytics.js" not in text:
         errors.append(f"{rel}: centralized analytics runtime missing")
         continue
-    for provider_name, field_name in fields.items():
-        value = str((providers.get(provider_name) or {}).get(field_name) or "")
-        if value not in text:
-            errors.append(f"{rel}: centralized config missing {provider_name} identifier")
+    # Parse the actual executable configuration, not a lexical identifier elsewhere in HTML.
+    match = re.search(r'<script data-studios216-analytics="v1">window\.Studios216AnalyticsConfig=(.*?);</script>', text, re.S)
+    try:
+        actual = json.loads(match.group(1)) if match else None
+    except ValueError:
+        actual = None
+    if actual != {"consent": consent, "providers": providers, "events": events}:
+        errors.append(f"{rel}: centralized analytics configuration does not match site policy")
+    class Links(HTMLParser):
+        def __init__(self):
+            super().__init__(convert_charrefs=True)
+            self.links = []
+        def handle_starttag(self, tag, attrs):
+            if tag == "a":
+                self.links.append(dict(attrs))
+    links = Links()
+    links.feed(text)
+    app = "https://dentitrace.studios216.com/"
+    relname = rel.as_posix()
+    if relname.startswith("wiki/") or relname in ("dentitrace/index.html", "dentitrace/es/index.html"):
+        actual_actions = []
+        from wiki_projects import PROJECTS
+        watts_app=PROJECTS["wattswise"]["product_url"];watts_install=PROJECTS["wattswise"]["install_url"]
+        for link in links.links:
+            event = link.get("data-analytics-event")
+            if not event:
+                continue
+            href = link.get("href")
+            is_watts=(relname.startswith("wiki/wattswise/") or (relname=="wiki/index.html" and link.get("data-product-id")=="wattswise"))
+            expected_id,expected_name=("wattswise","WattsWise") if is_watts else ("dentitrace","DentiTrace")
+            if (link.get("data-product-id") != expected_id or link.get("data-product-name") != expected_name
+                    or link.get("data-analytics-destination") != href):
+                errors.append(f"{rel}: malformed Wiki/product action")
+            actual_actions.append((event, link.get("data-analytics-placement") or "", href or ""))
+        if relname == "wiki/index.html":
+            expected_actions = [("product_click", "dentitrace_wiki_hub", app)]
+            if (root/"wiki/wattswise/index.html").is_file(): expected_actions.extend([("product_click","wattswise_wiki_hub",watts_app),("product_cta_click","wattswise_wiki_hub_install",watts_install)])
+        elif relname.startswith("wiki/dentitrace/"):
+            expected_actions = [
+                ("product_cta_click", "dentitrace_wiki_header", app),
+                ("product_click", "dentitrace_wiki_footer", app),
+                ("product_click", "dentitrace_wiki_pricing", app+"pricing"),
+            ]
+        elif relname.startswith("wiki/wattswise/"):
+            expected_actions=[("product_cta_click","wattswise_wiki_header",watts_install),("product_click","wattswise_wiki_footer",watts_app)]
+        else:
+            lang = "es" if "/es/" in relname else "en"
+            expected_actions = [("product_cta_click", f"dentitrace_{lang}_{place}", app)
+                                for place in ("hero", "section_3", "section_7", "final")]
+        if sorted(actual_actions) != sorted(expected_actions):
+            errors.append(f"{rel}: DentiTrace action inventory differs from approved contract")
     for signature in legacy_signatures:
         if signature in text:
             errors.append(f"{rel}: legacy/direct provider loader leaked into public HTML: {signature}")

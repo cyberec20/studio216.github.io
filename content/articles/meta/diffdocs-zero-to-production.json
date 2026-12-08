@@ -76,7 +76,8 @@
           "title": "Explore the product behind this engineering story",
           "body": "DiffDocs compares versions of DOCX, PDF, XLSX and CSV documents and displays changes for review. Explore the SaaS discussed here."
         }
-      ]
+      ],
+      "seo_title": "DiffDocs in 3.5 Months: AI-Assisted SaaS Engineering"
     },
     "es": {
       "slug": "diffdocs-35-meses-ia-ingenieria",
@@ -131,7 +132,8 @@
           "title": "Explora el producto detrás de esta historia",
           "body": "DiffDocs permite comparar versiones de DOCX, PDF, XLSX y CSV y revisar diferencias visuales. Conoce el SaaS descrito en este artículo."
         }
-      ]
+      ],
+      "seo_title": "DiffDocs en 3,5 meses: desarrollo SaaS con IA"
     }
   }
 }

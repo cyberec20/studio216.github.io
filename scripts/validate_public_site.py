@@ -23,7 +23,11 @@ parser.add_argument(
 wiki_mode = parser.add_mutually_exclusive_group()
 wiki_mode.add_argument("--publish-wiki", action="store_true", help="Validate the approved Wiki publication artifact.")
 wiki_mode.add_argument("--wiki-candidate", action="store_true", help="Validate explicit offline candidate only.")
+wiki_mode.add_argument("--wiki-wattswise-candidate", action="store_true", help="Validate isolated combined review candidate.")
 args = parser.parse_args()
+from wiki_projects import PROJECTS, selected_projects
+projects=selected_projects(args.wiki_wattswise_candidate)
+include_wiki=args.wiki_candidate or args.publish_wiki or args.wiki_wattswise_candidate
 
 root = Path(args.root).resolve()
 config_path = Path(args.config).resolve()
@@ -104,9 +108,10 @@ else:
 allowed_top_level = set(config.get("root_files") or [])
 allowed_top_level.update(config.get("directories") or [])
 allowed_top_level.update(config.get("generated_files") or [])
-if args.wiki_candidate or args.publish_wiki:
+if include_wiki:
     allowed_top_level.add("wiki")
-    required_files.update({"wiki/index.html","wiki/dentitrace/index.html","wiki/assets/wiki.css","wiki/assets/wiki.js"})
+    required_files.update({"wiki/index.html","wiki/assets/wiki.css","wiki/assets/wiki.js"})
+    required_files.update("wiki/"+p+"/index.html" for p in projects)
 excluded_names = set(config.get("excluded_names") or [])
 excluded_suffixes = tuple(config.get("excluded_suffixes") or [])
 
@@ -126,7 +131,7 @@ else:
         if not (root / name).exists():
             errors.append(f"{name} is required in the public Pages artifact")
 
-    if args.wiki_candidate or args.publish_wiki:
+    if include_wiki:
         from html.parser import HTMLParser
         class WikiLinks(HTMLParser):
             def __init__(self):
@@ -145,6 +150,21 @@ else:
                 if tag == "footer": self.in_footer = False
             def handle_data(self, data):
                 if self.in_footer: self.footer_text.append(data)
+        actual_projects={p.name for p in (root/"wiki").iterdir() if p.is_dir() and p.name!="assets"}
+        if actual_projects!=set(projects): errors.append("Wiki project inventory differs from approved selection")
+        from build_wiki_preview import load_documents
+        expected_wiki={"wiki/index.html","wiki/llms.txt","wiki/assets/wiki.css","wiki/assets/wiki.js"}
+        for project in projects:
+            prefix="wiki/"+project+"/"
+            expected_wiki.update(prefix+x for x in ("search-index.js","llms.txt","llms-full.txt","docs/llms.txt","decisions/llms.txt","engineering/llms.txt"))
+            for key,doc in load_documents(project).items():
+                rel=doc["url"].lstrip("/")
+                expected_wiki.add(rel+"index.html" if rel.endswith("/") else rel)
+                expected_wiki.add(prefix+key)
+        actual_wiki={p.relative_to(root).as_posix() for p in (root/"wiki").rglob("*") if p.is_file()}
+        if actual_wiki!=expected_wiki:
+            errors.append("Wiki file allowlist mismatch: "+str(sorted(actual_wiki^expected_wiki)))
+
         official = "https://dentitrace.studios216.com"
         product_routes = {official + p for p in ("/", "/faq", "/pricing", "/terms", "/privacy", "/refund-policy")}
         copyright_text = "\u00a9 2025-2026 Studios 216. All rights reserved."
@@ -157,9 +177,12 @@ else:
                 errors.append(f"Stale institutional product link in Wiki: {page.relative_to(root)}")
             if page.is_relative_to(root / "wiki/dentitrace") and set(parsed.footer_links) != product_routes:
                 errors.append(f"Incorrect official product footer links: {page.relative_to(root)}")
+            if page.is_relative_to(root/"wiki/wattswise"):
+                info=PROJECTS["wattswise"];expected={info["product_url"]+suffix for _,suffix in info["footer"]}
+                if set(parsed.footer_links)!=expected: errors.append(f"Incorrect WattsWise footer links: {page.relative_to(root)}")
 
     from agent_context import validate
-    approved_markdown, agent_errors = validate(REPO_ROOT, root, args.wiki_candidate or args.publish_wiki)
+    approved_markdown, agent_errors = validate(REPO_ROOT, root, include_wiki, projects=projects)
     errors.extend(agent_errors)
     for path in sorted(p for p in root.rglob("*") if p.is_file()):
         rel = path.relative_to(root)

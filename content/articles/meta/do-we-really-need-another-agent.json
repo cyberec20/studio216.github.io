@@ -48,7 +48,8 @@
           "title": "Cuando comparar versiones deja de exigir un agente",
           "body": "DiffDocs presenta adiciones, eliminaciones, modificaciones y contenido movido entre documentos. Un ejemplo de software especializado para una tarea repetible."
         }
-      ]
+      ],
+      "seo_title": "Agentes de IA o software determinístico: cuándo elegir"
     },
     "en": {
       "slug": "do-we-really-need-another-agent",
@@ -95,7 +96,9 @@
           "title": "When document comparison becomes a repeatable tool",
           "body": "DiffDocs highlights additions, deletions, edits and moved content across document versions. A concrete example of specialized software for recurring work."
         }
-      ]
+      ],
+      "seo_title": "AI Agents or Deterministic Software: When to Choose",
+      "seo_description": "When should AI agents reason, and when should deterministic software take over? A practical framework for rules, tests and reusable system knowledge."
     }
   }
 }

@@ -70,7 +70,8 @@
           "title": "Una necesidad técnica convertida en aplicación",
           "body": "WattsWise reúne cálculos eléctricos relacionados y mantiene las entradas visibles para revisar las hipótesis."
         }
-      ]
+      ],
+      "seo_title": "De una idea a un producto funcional con IA"
     },
     "en": {
       "slug": "from-idea-to-functional-product",
@@ -124,7 +125,8 @@
           "title": "An engineering need turned into an app",
           "body": "WattsWise connects related electrical calculations while keeping inputs visible for engineering review."
         }
-      ]
+      ],
+      "seo_title": "From an Idea to a Functional Product with AI"
     }
   }
 }

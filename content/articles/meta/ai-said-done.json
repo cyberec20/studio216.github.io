@@ -60,7 +60,9 @@
         "idiomatic_spanish_review": "passed",
         "human_read_aloud_review": "passed",
         "human_approval": "approved"
-      }
+      },
+      "seo_title": "La IA dijo terminado: cómo validar el trabajo de agentes",
+      "seo_description": "Cómo validar el trabajo de agentes de código cuando las pruebas pasan, pero el producto sigue incompleto: autonomía, evidencia y aceptación técnica."
     },
     "en": {
       "slug": "ai-said-done",
@@ -103,7 +105,9 @@
         "redundancy_review": "passed",
         "human_read_aloud_review": "passed",
         "human_approval": "approved"
-      }
+      },
+      "seo_title": "AI Said Done: How to Validate Coding Agent Work",
+      "seo_description": "How to validate coding agent work when tests pass but a feature is incomplete: autonomy, evidence and technical acceptance."
     }
   }
 }

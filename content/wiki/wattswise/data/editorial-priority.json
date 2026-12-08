@@ -1,0 +1,29 @@
+{
+  "decision_tiers": {
+    "Strategic Decisions": [
+      "D03",
+      "D04",
+      "D05",
+      "D01",
+      "D02"
+    ],
+    "Product Design Decisions": [
+      "D09",
+      "D08",
+      "D07",
+      "D10",
+      "D06"
+    ],
+    "Supporting Decisions": [
+      "D11"
+    ]
+  },
+  "case_order": [
+    "C03",
+    "C02",
+    "C04",
+    "C05",
+    "C01",
+    "C06"
+  ]
+}

@@ -45,6 +45,9 @@ def validate_version(meta_path: Path, lang: str, version: dict, published: bool,
     for key in ("slug", "title", "description", "source", "topics"):
         if not version.get(key):
             raise BuildError(f"{meta_path}: {lang}.{key} is required")
+    for key in ("seo_title", "seo_description"):
+        if key in version and (not isinstance(version[key], str) or not version[key].strip()):
+            raise BuildError(f"{meta_path}: {lang}.{key} must be nonempty text")
     source = ROOT / version["source"]
     if not source.exists():
         raise BuildError(f"{meta_path}: source not found: {version['source']}")
@@ -336,11 +339,16 @@ def render_article(meta: dict, lang: str, version: dict, site: dict, promotion_c
     }[lang]
     url = public_url(lang, version["slug"])
     founder = site["founder"]
+    seo_title = version.get("seo_title", version["title"])
+    seo_description = version.get("seo_description", version["description"])
     json_ld = {
         "@context": "https://schema.org",
         "@type": "BlogPosting",
+        "@id": url + "#article",
+        "url": url,
+        "isPartOf": {"@id": str(site["site"]["url"]).rstrip("/") + "/#website"},
         "headline": version["title"],
-        "description": version["description"],
+        "description": seo_description,
         "image": version["og_image"],
         "datePublished": version["published"],
         "dateModified": version["updated"],
@@ -362,12 +370,14 @@ def render_article(meta: dict, lang: str, version: dict, site: dict, promotion_c
     rail_promo = render_product_promos(version, lang, promotion_catalog)
     rendered = replace_tokens(template, {
         "HTML_LANG": lang,
-        "PAGE_TITLE": html.escape(version["title"] + " | Studios 216"),
-        "META_DESCRIPTION": html.escape(version["description"], quote=True),
+        "PAGE_TITLE": html.escape(seo_title + " | Studios 216"),
+        "META_DESCRIPTION": html.escape(seo_description, quote=True),
         "CANONICAL": html.escape(url, quote=True),
         "HREFLANG_LINKS": "\n".join(alternates),
         "OG_TITLE": html.escape(version["title"], quote=True),
         "OG_IMAGE": html.escape(version["og_image"], quote=True),
+        "OG_IMAGE_ALT": html.escape(version["hero_alt"], quote=True),
+        "AUTHOR_URL": html.escape(founder["url"], quote=True),
         "PUBLISHED": version["published"],
         "MODIFIED": version["updated"],
         "JSON_LD": json.dumps(json_ld, ensure_ascii=False, separators=(",", ":")),
@@ -380,6 +390,7 @@ def render_article(meta: dict, lang: str, version: dict, site: dict, promotion_c
         "LANGUAGE_SWITCH": '<div class="language-switch">' + "".join(switch) + "</div>",
         "TOPICS": html.escape(" · ".join(version.get("topics") or [])),
         "ARTICLE_TITLE": html.escape(version["title"]),
+        "ARTICLE_DESCRIPTION": html.escape(version["description"], quote=True),
         "DATE_LINE": html.escape(version["updated"]),
         "READING_TIME": reading_time(source, lang),
         "HERO_BLOCK": hero_block,
@@ -458,9 +469,9 @@ def render_indexes(posts: list[dict], site: dict) -> None:
     template = INDEX_TEMPLATE.read_text(encoding="utf-8")
     hreflang_links = '<link rel="alternate" hreflang="es" href="https://studios216.com/articles/es/">\n  <link rel="alternate" hreflang="en" href="https://studios216.com/articles/en/">\n  <link rel="alternate" hreflang="x-default" href="https://studios216.com/articles/">'
     pages = [
-      (ROOT/"articles"/"index.html","en","Articles | Studios 216","Bilingual articles from Studios 216 on AI systems, engineering, data, software and communication.","https://studios216.com/articles/","Ideas worth developing in full.","Long-form thinking on AI systems, engineering, software, data and communication.","","All articles","Search articles","All topics"),
-      (ROOT/"articles"/"es"/"index.html","es","Artículos en español | Studios 216","Artículos de Studios 216 sobre sistemas de IA, ingeniería, datos, software y comunicación.","https://studios216.com/articles/es/","Artículos","Ideas sobre IA, ingeniería, software, datos y comunicación, desarrolladas en profundidad.","es","Todos los artículos","Buscar artículos","Todos los temas"),
-      (ROOT/"articles"/"en"/"index.html","en","English Articles | Studios 216","Studios 216 articles on AI systems, engineering, data, software and communication.","https://studios216.com/articles/en/","Articles","Long-form ideas on AI, engineering, software, data and communication.","en","All articles","Search articles","All topics"),
+      (ROOT/"articles"/"index.html","en","Articles on AI, Engineering & Applied Knowledge | Studios 216","Explore bilingual articles on AI agents, software engineering, electrical engineering, data and communication, grounded in practical projects.","https://studios216.com/articles/","Ideas worth developing in full.","Long-form thinking on AI systems, engineering, software, data and communication.","","All articles","Search articles","All topics"),
+      (ROOT/"articles"/"es"/"index.html","es","Artículos de IA e ingeniería en español | Studios 216","Artículos en español sobre agentes de IA, desarrollo de software, ingeniería eléctrica, datos y comunicación basados en proyectos reales.","https://studios216.com/articles/es/","Artículos","Ideas sobre IA, ingeniería, software, datos y comunicación, desarrolladas en profundidad.","es","Todos los artículos","Buscar artículos","Todos los temas"),
+      (ROOT/"articles"/"en"/"index.html","en","English Articles on AI & Engineering | Studios 216","Read English articles on AI-assisted development, engineering, electrical calculations, data and communication, grounded in project experience.","https://studios216.com/articles/en/","Articles","Long-form ideas on AI, engineering, software, data and communication.","en","All articles","Search articles","All topics"),
     ]
     for path, lang, title, desc, canonical, heading, intro, filter_lang, all_label, search_label, topics_label in pages:
         page_posts = posts if not filter_lang else [p for p in posts if p["lang"] == filter_lang]

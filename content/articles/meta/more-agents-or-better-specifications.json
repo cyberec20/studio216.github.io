@@ -32,8 +32,18 @@
       "show_hero": true,
       "listing_cover": "/assets/articles/more-agents-or-better-specifications/reference-es.webp",
       "og_image": "https://studios216.com/assets/articles/more-agents-or-better-specifications/hero-es.webp",
-      "topics": ["Sistemas de IA","Agentes","Spec-Driven Development","Gobernanza técnica"],
-      "topic_ids": ["ai-systems","agents","spec-driven-development","engineering-governance"],
+      "topics": [
+        "Sistemas de IA",
+        "Agentes",
+        "Spec-Driven Development",
+        "Gobernanza técnica"
+      ],
+      "topic_ids": [
+        "ai-systems",
+        "agents",
+        "spec-driven-development",
+        "engineering-governance"
+      ],
       "editorial": {
         "profile": "thought-leadership",
         "desire_driven_copy": {
@@ -50,7 +60,8 @@
         "idiomatic_spanish_review": "passed",
         "human_read_aloud_review": "passed",
         "human_approval": "approved"
-      }
+      },
+      "seo_title": "Más agentes o mejores especificaciones de software"
     },
     "en": {
       "slug": "more-agents-or-better-specifications",
@@ -66,8 +77,18 @@
       "show_hero": true,
       "listing_cover": "/assets/articles/more-agents-or-better-specifications/reference-en.webp",
       "og_image": "https://studios216.com/assets/articles/more-agents-or-better-specifications/hero-en.webp",
-      "topics": ["AI systems","Agents","Spec-Driven Development","Engineering governance"],
-      "topic_ids": ["ai-systems","agents","spec-driven-development","engineering-governance"],
+      "topics": [
+        "AI systems",
+        "Agents",
+        "Spec-Driven Development",
+        "Engineering governance"
+      ],
+      "topic_ids": [
+        "ai-systems",
+        "agents",
+        "spec-driven-development",
+        "engineering-governance"
+      ],
       "editorial": {
         "profile": "thought-leadership",
         "desire_driven_copy": {
@@ -83,7 +104,8 @@
         "redundancy_review": "passed",
         "human_read_aloud_review": "passed",
         "human_approval": "approved"
-      }
+      },
+      "seo_title": "More AI Agents or Better Software Specifications?"
     }
   }
 }

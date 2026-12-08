@@ -254,7 +254,10 @@ def main() -> int:
     wiki_mode = parser.add_mutually_exclusive_group()
     wiki_mode.add_argument("--publish-wiki", action="store_true", help="Build approved Wiki into the canonical _site publication artifact.")
     wiki_mode.add_argument("--wiki-candidate", action="store_true", help="Offline integrated release candidate, outside repository only; not a publication switch.")
+    wiki_mode.add_argument("--wiki-wattswise-candidate", action="store_true", help="Isolated DentiTrace + WattsWise review candidate, never publication.")
     args = parser.parse_args()
+    from wiki_projects import selected_projects
+    projects=selected_projects(args.wiki_wattswise_candidate)
 
     source_root = Path(args.source)
     destination = Path(args.destination)
@@ -272,15 +275,15 @@ def main() -> int:
     config = load_config(config_path)
     site_config = load_site_config(site_config_path)
     product_image_config = load_product_image_config(product_image_config_path)
-    if args.wiki_candidate and (destination.resolve().is_relative_to(source_root.resolve()) or source_root.resolve().is_relative_to(destination.resolve()) or source_root.resolve()!=REPO_ROOT):
+    if (args.wiki_candidate or args.wiki_wattswise_candidate) and (destination.resolve().is_relative_to(source_root.resolve()) or source_root.resolve().is_relative_to(destination.resolve()) or source_root.resolve()!=REPO_ROOT):
         raise BuildError("Wiki candidate must use the canonical source and an isolated external destination")
     if args.publish_wiki and (source_root.resolve()!=REPO_ROOT or destination.resolve()!=REPO_ROOT / "_site"):
         raise BuildError("Wiki publication requires canonical source and _site destination")
-    include_wiki = args.wiki_candidate or args.publish_wiki
+    include_wiki = args.wiki_candidate or args.wiki_wattswise_candidate or args.publish_wiki
     copied = build_public_site(source_root, destination, config, site_config, product_image_config)
     if include_wiki:
         from wiki_public_integration import integrate
-        integrate(source_root.resolve(),destination.resolve(), publication=args.publish_wiki)
+        integrate(source_root.resolve(),destination.resolve(), publication=args.publish_wiki, projects=projects)
         for page in sorted((destination/"wiki").rglob("*.html")):
             instrument_html(page,site_config)
 
@@ -288,7 +291,7 @@ def main() -> int:
     coverage=apply_identity(source_root.resolve(),destination.resolve(),wiki=include_wiki)
     print("Site identity coverage: "+json.dumps(coverage,ensure_ascii=True))
     from agent_context import generate
-    print("Agent context: "+json.dumps(generate(source_root.resolve(),destination.resolve(),include_wiki),ensure_ascii=True))
+    print("Agent context: "+json.dumps(generate(source_root.resolve(),destination.resolve(),include_wiki,projects=projects),ensure_ascii=True))
     print(f"Built explicit public site with {copied} files at {destination.resolve()}.")
     return 0
 

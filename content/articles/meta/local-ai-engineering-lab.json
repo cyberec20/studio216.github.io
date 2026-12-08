@@ -81,7 +81,8 @@
           "title": "Cuando los resultados deben convertirse en una presentación",
           "body": "Storytelling con datos amplía el recorrido desde los gráficos hacia el mensaje, las diapositivas y la exposición de resultados. Curso en español."
         }
-      ]
+      ],
+      "seo_title": "Laboratorio local de IA: repetir, medir y auditar"
     },
     "en": {
       "slug": "local-ai-engineering-lab",
@@ -141,7 +142,8 @@
           "title": "Present the findings, not just the plots",
           "body": "Storytelling con datos connects a clear message with charts, slides and delivery when findings need to be explained. Taught in Spanish."
         }
-      ]
+      ],
+      "seo_title": "Local AI Engineering Lab: Repeat, Measure, Audit"
     }
   }
 }

@@ -66,7 +66,9 @@
           "title": "De un cálculo repetido a una herramienta reutilizable",
           "body": "WattsWise reúne cálculos eléctricos en una aplicación. Un ejemplo de conservar una capacidad como software y no solo como respuesta de un agente."
         }
-      ]
+      ],
+      "seo_title": "Delegar a la IA sin perder control del proceso",
+      "seo_description": "Cómo pasar de la intimidación ante la terminal a procesos reproducibles, verificables y propios, sin delegar el criterio profesional a la IA."
     },
     "en": {
       "slug": "delegating-too-much-to-ai-black-screen",
@@ -116,7 +118,9 @@
           "title": "Turn repeated calculations into a reusable tool",
           "body": "WattsWise brings electrical calculations together in an app. A practical example of keeping a capability in software rather than in a one-off AI answer."
         }
-      ]
+      ],
+      "seo_title": "Delegating to AI Without Losing Control of the Process",
+      "seo_description": "Move beyond terminal intimidation: turn useful AI outputs into reproducible, verifiable processes without surrendering domain expertise."
     }
   }
 }

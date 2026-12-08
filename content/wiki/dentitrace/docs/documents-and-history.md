@@ -25,6 +25,6 @@ Authorized members can review prior encounters and available documents. Consent-
 
 Clinic logos, professional signature images and stamps may appear in compatible documents according to configuration and permissions. A signature image by itself does not guarantee legal validity. Professionals must use an appropriate signing method for the document and applicable requirements.
 
-Authorized users may download and manually share supported documents through appropriate clinic communication channels. Verify the recipient and observe confidentiality and consent requirements before sharing.
+Authorized users may download and manually share supported documents through appropriate clinic communication channels. These clinical PDF downloads do not constitute bulk data export or automated data migration. Verify the recipient and observe confidentiality and consent requirements before sharing.
 
 See [clinical care](clinical-care.md) and [trust and responsibilities](trust-and-responsibilities.md).

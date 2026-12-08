@@ -8,6 +8,8 @@
   const storageKey = consent.storage_key || "studios216.analytics.consent.v1";
   const allowed = new Set([...(events.ga4 || []), ...(events.meta_pixel || []), ...(events.clarity || [])]);
   let providerLoadStarted = false;
+  const visibleImpressions = new Set();
+  let impressionObserver = null;
 
   const lang = (document.documentElement.lang || "en").toLowerCase().startsWith("es") ? "es" : "en";
   const copy = {
@@ -78,11 +80,10 @@
     const ga = providers.ga4 || {};
     if (!ga.enabled || !ga.measurement_id) return;
     applyGoogleConsent(choice);
+    // Queue configuration before any interaction, including while the provider is loading.
+    window.gtag("js", new Date());
+    window.gtag("config", ga.measurement_id);
     injectScript("https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(ga.measurement_id))
-      .then(() => {
-        window.gtag("js", new Date());
-        window.gtag("config", ga.measurement_id);
-      })
       .catch(() => {});
   }
 
@@ -136,10 +137,27 @@
   }
 
   function sanitizedParams(params) {
-    const out = {};
-    Object.entries(params || {}).forEach(([key, value]) => {
-      if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") out[key] = value;
-    });
+    // Closed custom event schema. Never include arbitrary query strings, fragments or input values.
+    const out = { page_language: lang };
+    const page = document.querySelector('link[rel="canonical"]')?.getAttribute("href");
+    try {
+      const canonical = new URL(page || window.location.pathname, window.location.origin);
+      if (/^\/[a-zA-Z0-9_./-]*$/.test(canonical.pathname)) out.page_path = canonical.pathname;
+    } catch (_) {}
+    for (const key of ["product_id", "placement"]) {
+      const value = params?.[key];
+      if (typeof value === "string" && /^[a-zA-Z0-9_-]{1,100}$/.test(value)) out[key] = value;
+    }
+    if (typeof params?.product_name === "string") out.product_name = params.product_name.slice(0, 100);
+    if (typeof params?.destination === "string" && params.destination) {
+      try {
+        const url = new URL(params.destination, "https://studios216.com");
+        if (url.protocol === "https:" && !url.username && !url.password) {
+          out.destination = params.destination.startsWith("/") && !params.destination.startsWith("//")
+            ? url.pathname : url.origin + url.pathname;
+        }
+      } catch (_) {}
+    }
     return out;
   }
 
@@ -169,10 +187,13 @@
 
     if (value === "accepted") {
       loadMetaPixel();
+      flushVisibleImpressions();
       showChoicesButton();
       return;
     }
 
+    // Revoke the loaded advertising tag before navigation, not just on the next page.
+    if (typeof window.fbq === "function") window.fbq("consent", "revoke");
     showChoicesButton();
     if (previous === "accepted") window.location.reload();
   }
@@ -241,6 +262,15 @@
     };
   }
 
+  function flushVisibleImpressions() {
+    for (const el of visibleImpressions) {
+      if (track(el.dataset.analyticsImpression || "product_impression", productParams(el))) {
+        impressionObserver?.unobserve(el);
+        visibleImpressions.delete(el);
+      }
+    }
+  }
+
   function bindDeclarativeEvents() {
     document.addEventListener("click", (event) => {
       const target = event.target.closest("[data-analytics-event]");
@@ -250,15 +280,14 @@
 
     const targets = [...document.querySelectorAll("[data-analytics-impression]")];
     if (!targets.length || !("IntersectionObserver" in window)) return;
-    const observer = new IntersectionObserver((entries) => {
+    impressionObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const el = entry.target;
-        track(el.dataset.analyticsImpression || "product_impression", productParams(el));
-        observer.unobserve(el);
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.5) visibleImpressions.add(entry.target);
+        else visibleImpressions.delete(entry.target);
       });
+      flushVisibleImpressions();
     }, { threshold: 0.5 });
-    targets.forEach((el) => observer.observe(el));
+    targets.forEach((el) => impressionObserver.observe(el));
   }
 
   initConsentMode();

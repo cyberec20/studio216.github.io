@@ -76,7 +76,9 @@
           "title": "La herramienta que nació de este flujo",
           "body": "WattsWise fue creado para reducir la configuración repetida de cálculos descrita en este artículo, manteniendo las entradas visibles y ajustables manualmente."
         }
-      ]
+      ],
+      "seo_title": "WattsWise en 216 horas: ingeniería eléctrica e IA",
+      "seo_description": "De Excel al envío de WattsWise a revisión: 216 horas de trabajo activo, desarrollo con IA y decisiones que exigieron criterio de ingeniería."
     },
     "en": {
       "slug": "from-spreadsheets-to-wattswise-in-216-hours",
@@ -131,7 +133,9 @@
           "title": "The tool that grew out of this workflow",
           "body": "WattsWise was built to reduce the repeated calculation setup described in this article while keeping inputs visible and manually adjustable."
         }
-      ]
+      ],
+      "seo_title": "WattsWise in 216 Hours: Electrical Engineering and AI",
+      "seo_description": "From spreadsheets to the first WattsWise submission: 216 hours of active work, AI-assisted development and decisions that still needed an engineer."
     }
   }
 }

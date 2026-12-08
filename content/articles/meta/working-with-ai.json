@@ -49,7 +49,8 @@
         "punctuation_review": "passed",
         "human_read_aloud_review": "passed",
         "human_approval": "approved"
-      }
+      },
+      "seo_title": "Cómo trabajar mejor con la IA: más allá del prompt"
     },
     "en": {
       "slug": "working-with-ai",
@@ -90,7 +91,8 @@
         "punctuation_review": "passed",
         "human_read_aloud_review": "passed",
         "human_approval": "approved"
-      }
+      },
+      "seo_title": "How to Work Better with AI: Beyond the Perfect Prompt"
     }
   }
 }

@@ -12,10 +12,10 @@ Disallow: /
 User-agent: CCBot
 Disallow: /
 
-# Google-Extended also controls grounding outside Google Search.
-# Owner preference: prioritize the training opt-out.
+# Owner-authorized exception: Google-Extended may use public content
+# for supported Gemini grounding and model training.
 User-agent: Google-Extended
-Disallow: /
+Allow: /
 
 User-agent: Googlebot
 User-agent: Bingbot
