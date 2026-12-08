@@ -70,7 +70,7 @@
       "chatgpt_search": true
     },
     "article_x_default_language": "en",
-    "gptbot_policy": "inherit"
+    "gptbot_policy": "disallow"
   },
   "analytics": {
     "consent": {

@@ -292,6 +292,8 @@ def main() -> int:
     print("Site identity coverage: "+json.dumps(coverage,ensure_ascii=True))
     from agent_context import generate
     print("Agent context: "+json.dumps(generate(source_root.resolve(),destination.resolve(),include_wiki,projects=projects),ensure_ascii=True))
+    from crawler_policy import apply as apply_crawler_policy
+    print(f"Crawler policy: {apply_crawler_policy(source_root.resolve(), destination.resolve())} HTML pages.")
     print(f"Built explicit public site with {copied} files at {destination.resolve()}.")
     return 0
 

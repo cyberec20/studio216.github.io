@@ -3,7 +3,6 @@ from pathlib import Path
 from html.parser import HTMLParser
 from html import escape
 from urllib.parse import urlsplit, urljoin
-from urllib.robotparser import RobotFileParser
 import re
 import json
 import xml.etree.ElementTree as ET
@@ -11,8 +10,6 @@ from wiki_projects import PROJECTS, APPROVED_PROJECTS, check_projects
 
 HOST = "https://studios216.com"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
-ALLOW = ("Googlebot","Google-Extended","Bingbot","OAI-SearchBot","ChatGPT-User","Claude-SearchBot","Claude-User","PerplexityBot","Perplexity-User","Applebot")
-DENY = ("GPTBot","ClaudeBot","Applebot-Extended","CCBot")
 PRODUCTS = ("dentitrace","diffdocs","wattswise")
 
 class Head(HTMLParser):
@@ -194,18 +191,8 @@ def validate(source,dest,wiki,*,projects=APPROVED_PROJECTS):
             h=Head((dest/rel).read_text(encoding="utf8"))
             if [a.get("href") for a in h.links if a.get("rel")=="describedby"]!=["/"+index]: errors.append("Incorrect describedby: "+rel)
             if [a.get("href") for a in h.links if a.get("rel")=="alternate" and a.get("type")=="text/markdown"]!=(["/"+md] if md else []): errors.append("Incorrect Markdown alternate: "+rel)
-        rp=RobotFileParser()
-        rp.parse((dest/"robots.txt").read_text(encoding="utf8").splitlines())
-        # Specific opt-outs precede the general Applebot group for prefix-based parsers.
-        # Check the same policy over every canonical page and generated agent resource.
-        public_urls = {HOST+"/"+rel.removesuffix("index.html") if rel.endswith("/index.html") or rel=="index.html" else HOST+"/"+rel for rel in assoc}
-        public_urls.update(HOST+"/"+rel for rel in expected)
-        for bot in ALLOW:
-            for url in sorted(public_urls):
-                if not rp.can_fetch(bot,url): errors.append("Allowed crawler blocked: "+bot+" "+url)
-        for bot in DENY:
-            for url in sorted(public_urls):
-                if rp.can_fetch(bot,url): errors.append("Training opt-out missing: "+bot+" "+url)
+        from crawler_policy import validate as validate_crawler_policy
+        errors.extend(validate_crawler_policy(source, dest))
         if not wiki and (dest/"wiki").exists(): errors.append("Unexpected wiki in ordinary artifact")
         return approved,errors
     except Exception as exc:

@@ -1,0 +1,129 @@
+{
+  "version": "1.0",
+  "verified_on": "2026-12-08",
+  "sitemap": "https://studios216.com/sitemap.xml",
+  "bing_training_meta": "ai-training:disallow",
+  "groups": [
+    {
+      "role": "training",
+      "action": "Disallow",
+      "agents": [
+        "GPTBot",
+        "ClaudeBot",
+        "Applebot-Extended",
+        "MistralAI-Training"
+      ],
+      "source": "https://developers.openai.com/api/docs/bots ; https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler ; https://support.apple.com/es-es/119829 ; https://docs.mistral.ai/robots/"
+    },
+    {
+      "role": "mixed_or_bulk",
+      "action": "Disallow",
+      "agents": [
+        "Amazonbot",
+        "CCBot",
+        "Meta-ExternalAgent",
+        "Bytespider",
+        "Diffbot",
+        "FacebookBot"
+      ],
+      "source": "https://developer.amazon.com/docs/amazonbot/amazonbot ; https://commoncrawl.org/ccbot ; https://developers.cloudflare.com/ai-crawl-control/reference/bots/ ; https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers",
+      "rationale": "Known mixed or bulk collection; FacebookBot and Bytespider categorized AI crawlers by Cloudflare, not asserted exclusively training. Diffbot precautionary bulk extraction denial."
+    },
+    {
+      "role": "google_generic_nonsearch",
+      "action": "Disallow",
+      "agents": [
+        "GoogleOther-Image",
+        "GoogleOther-Video",
+        "GoogleOther"
+      ],
+      "source": "https://developers.google.com/search/docs/fundamentals/gen-ai-controls"
+    },
+    {
+      "role": "shared_training_preference_future",
+      "action": "Disallow",
+      "agents": [
+        "__usage_ai-training"
+      ],
+      "source": "https://blogs.bing.com/search/2026/10/your-content-your-choice-clearer-preferences-for-training-and-grounding/"
+    },
+    {
+      "role": "google_training_exception",
+      "action": "Allow",
+      "agents": [
+        "Google-Extended"
+      ],
+      "source": "https://developers.google.com/crawling/docs/google-extended"
+    },
+    {
+      "role": "search_specialized",
+      "action": "Allow",
+      "agents": [
+        "Googlebot-Image",
+        "Googlebot-Video",
+        "Googlebot-News",
+        "Googlebot",
+        "Google-InspectionTool",
+        "Bingbot",
+        "Applebot",
+        "DuckDuckBot",
+        "YandexBot",
+        "MojeekBot"
+      ],
+      "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/google-common-crawlers ; https://www.mojeek.com/bot.html ; https://www.yandex.com/support/webmaster/en/controlling-robot/robots-txt ; https://duckduckgo.com/duckduckgo-help-pages/results/duckduckbot"
+    },
+    {
+      "role": "ai_search",
+      "action": "Allow",
+      "agents": [
+        "OAI-SearchBot",
+        "Claude-SearchBot",
+        "PerplexityBot",
+        "DuckAssistBot",
+        "Amzn-SearchBot",
+        "MistralAI-Index",
+        "Meta-WebIndexer"
+      ],
+      "source": "https://developers.openai.com/api/docs/bots ; https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler ; https://docs.perplexity.ai/docs/resources/perplexity-crawlers ; https://duckduckgo.com/duckduckgo-help-pages/results/duckassistbot ; https://developer.amazon.com/docs/amazonbot/amazonbot ; https://docs.mistral.ai/robots/ ; https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers"
+    },
+    {
+      "role": "user_requested",
+      "action": "Allow",
+      "agents": [
+        "ChatGPT-User",
+        "Claude-User",
+        "Perplexity-User",
+        "Amzn-User",
+        "MistralAI-User",
+        "Meta-ExternalFetcher",
+        "Google-Lens"
+      ],
+      "source": "https://developers.openai.com/api/docs/bots ; https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler ; https://docs.perplexity.ai/docs/resources/perplexity-crawlers ; https://developer.amazon.com/docs/amazonbot/amazonbot ; https://docs.mistral.ai/robots/ ; https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers ; https://developers.google.com/crawling/docs/changelog"
+    },
+    {
+      "role": "social_preview",
+      "action": "Allow",
+      "agents": [
+        "FacebookExternalHit",
+        "Twitterbot",
+        "LinkedInBot"
+      ],
+      "source": "https://developers.facebook.com/documentation/sharing/webmasters/web-crawlers ; Twitterbot and LinkedInBot existing wildcard access retained, identity/use not newly authenticated."
+    },
+    {
+      "role": "unknown_crawl_default",
+      "action": "Allow",
+      "agents": [
+        "*"
+      ],
+      "source": "Owner discovery objective; preserve previous wildcard crawl access; shared preference is not universal enforcement."
+    }
+  ],
+  "notes": [
+    "Google-Extended overrides shared preference according to Google announced 2027 implementation; current separate token preserved.",
+    "Bingbot retained for search/grounding; new independent control effective on recrawl beginning 2027-02-01.",
+    "GoogleOther generic non-Search crawling excluded; Googlebot remains available.",
+    "Unknown agents retain crawl access, not permission for training. Known ambiguous identities not asserted verified; classification of Meta tokens and Bytespider is provisional where primary documentation unavailable.",
+    "Meta-WebIndexer, Meta-ExternalAgent and Meta-ExternalFetcher roles confirmed by official Meta documentation. Bytespider and FacebookBot classified AI crawlers by Cloudflare; actual use and compliance not independently verified. Unknown agents retain crawl access, not permission for training."
+  ]
+}
