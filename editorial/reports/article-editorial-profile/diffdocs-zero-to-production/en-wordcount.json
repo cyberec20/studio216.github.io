@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "findings": [],
+  "result": {
+    "before_words": 1987,
+    "after_words": 2068,
+    "delta": 81,
+    "target": null,
+    "tolerance": 0,
+    "within_tolerance": null
+  }
+}

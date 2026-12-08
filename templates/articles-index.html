@@ -25,22 +25,34 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/editorial.css">
   <link rel="stylesheet" href="/assets/css/institutional-brand.css">
+  <style>
+    .article-index-header .studio-brand-lockup img{height:48px;width:48px;object-fit:contain}
+    .article-index-header-row{max-width:72rem;margin-inline:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem}
+    .article-index-nav{display:flex;align-items:center;justify-content:flex-end;gap:1rem;flex-wrap:wrap;min-width:0}
+    .article-index-header .language-switch{display:inline-flex;align-items:center;gap:0;padding:.2rem;border:1px solid rgba(255,255,255,.16);border-radius:999px;white-space:nowrap;justify-self:end}
+    .article-index-header .language-switch a,.article-index-header .language-switch span{display:inline-flex;align-items:center;justify-content:center;padding:.32rem .65rem;border:0;border-radius:999px;font-size:.78rem;line-height:1.5;color:#b8c2cf;text-decoration:none}
+    .article-index-header .language-switch .active{background:rgba(99,164,255,.14);color:#dcecff}
+    .article-index-header .language-switch a:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+    .editorial-shell .hidden{display:none!important}
+    @media(max-width:900px){.article-index-header{padding:12px 16px}.article-index-header-row{grid-template-columns:minmax(0,1fr) auto;gap:.5rem}.article-index-nav{grid-row:2;grid-column:1/-1;justify-content:center!important;gap:.65rem}.article-index-header .language-switch{grid-row:1;grid-column:2}.article-index-header .language-switch a,.article-index-header .language-switch span{padding:.28rem .5rem}.editorial-shell .article-toolbar{position:static}}
+    @media(max-width:480px){.article-index-header .studio-brand-lockup img{width:44px;height:44px;object-fit:contain}}
+  </style>
 </head>
 <body class="min-h-screen">
-  <header class="p-6 border-b border-gray-900 sticky top-0 z-50 backdrop-blur-md bg-black/70">
-    <div class="max-w-6xl mx-auto flex justify-between items-center">
+  <header class="article-index-header p-6 border-b border-gray-900 sticky top-0 z-50 backdrop-blur-md bg-black/70">
+    <div class="article-index-header-row max-w-6xl mx-auto flex justify-between items-center">
       <a href="/" class="studio-brand-lockup"><img src="/assets/studio_logo.jpeg" alt="Studios 216 Logo" class="h-12 w-auto rounded-md">
         <span class="studio-brand-wordmark" aria-hidden="true">STUDIOS<span class="studio-brand-wordmark__number">216</span></span></a>
-      <nav class="flex gap-5 text-sm"><a href="/products/" class="text-gray-400 hover:text-white">Products</a><a href="/about.html" class="text-gray-400 hover:text-white">About</a><a href="/articles/" class="text-white">Articles</a></nav>
+      <nav class="article-index-nav flex gap-5 text-sm" aria-label="{{NAV_ARIA}}"><a href="/products/" class="text-gray-400 hover:text-white">{{NAV_PRODUCTS}}</a><a href="/about.html" class="text-gray-400 hover:text-white">{{NAV_ABOUT}}</a><a href="{{NAV_ARTICLES_URL}}" class="text-white">{{NAV_ARTICLES}}</a></nav>{{LANGUAGE_FILTERS}}
     </div>
   </header>
   <main class="editorial-shell py-14">
     <div class="max-w-3xl">
-      <p class="text-xs uppercase tracking-[.18em] text-blue-400">Studios216 Articles</p>
+      <p class="text-xs uppercase tracking-[.18em] text-blue-400">{{INDEX_EYEBROW}}</p>
       <h1 class="text-4xl sm:text-5xl font-black text-white mt-3">{{HEADING}}</h1>
       <p class="text-lg text-gray-400 mt-5">{{INTRO}}</p>
     </div>
-    <section class="article-toolbar mt-9" aria-label="Article filters">
+    <section class="article-toolbar mt-9" aria-label="{{FILTER_ARIA}}">
       <input id="article-search" class="article-search" type="search" placeholder="{{SEARCH_PLACEHOLDER}}" aria-label="{{SEARCH_PLACEHOLDER}}" autocomplete="off">
       <select id="topic-filter" class="topic-select topic-select-native" aria-label="{{ALL_TOPICS_LABEL}}">{{TOPIC_OPTIONS}}</select>
       <div id="topic-picker" class="topic-picker">
@@ -50,14 +62,13 @@
         </button>
         <div id="topic-picker-menu" class="topic-picker-menu" role="listbox" tabindex="-1" hidden></div>
       </div>
-      {{LANGUAGE_FILTERS}}
     </section>
     <div class="article-results-meta mt-5">
       <p id="article-results-summary" class="text-sm text-gray-400" aria-live="polite"></p>
     </div>
     <div id="article-list" class="article-list mt-5">{{ARTICLE_CARDS}}</div>
     <p id="empty-state" class="text-gray-500 mt-10 hidden">{{EMPTY_STATE}}</p>
-    <nav id="article-pagination" class="article-pagination mt-7 hidden" aria-label="Article pages">
+    <nav id="article-pagination" class="article-pagination mt-7 hidden" aria-label="{{PAGINATION_ARIA}}">
       <button id="page-prev" class="article-page-button" type="button" aria-label="{{PREVIOUS_PAGE_LABEL}}"></button>
       <span id="page-status" class="article-page-status" aria-live="polite"></span>
       <button id="page-next" class="article-page-button" type="button" aria-label="{{NEXT_PAGE_LABEL}}"></button>
@@ -65,9 +76,9 @@
   </main>
   <script>
     const fixedLanguage={{FILTER_LANG_JSON}};
-    let activeLanguage=fixedLanguage;
+    const activeLanguage=fixedLanguage;
     let currentPage=1;
-    const PAGE_SIZE=10;
+    const PAGE_SIZE=12;
     const search=document.getElementById("article-search");
     const topic=document.getElementById("topic-filter");
     const topicPicker=document.getElementById("topic-picker");
@@ -188,11 +199,6 @@
       render();
       list.scrollIntoView({behavior:"smooth",block:"start"});
     }
-    document.querySelectorAll("[data-lang]").forEach(btn=>btn.addEventListener("click",()=>{
-      activeLanguage=btn.dataset.lang;
-      document.querySelectorAll("[data-lang]").forEach(b=>b.classList.toggle("active",b===btn));
-      rebuildTopics(); resetAndRender();
-    }));
     search.addEventListener("input",resetAndRender);
     topic.addEventListener("change",()=>{
       activeTopic=topic.value;

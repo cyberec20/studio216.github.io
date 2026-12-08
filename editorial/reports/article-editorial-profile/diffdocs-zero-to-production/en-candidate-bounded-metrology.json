@@ -1,0 +1,3011 @@
+{
+  "summary": {
+    "language": "en",
+    "phase": "candidate",
+    "words": 2068,
+    "occurrences": 32,
+    "D_observed_lower_bound": 1.5473887814313345,
+    "T_reviewed_sample": 68.75,
+    "U_contextual_functions_covered": 12,
+    "U_contextual_functions_total": 12,
+    "original_author_U": null,
+    "global_inference": "NOT_ESTABLISHED",
+    "sample_native_inference": "DISCORDANT"
+  },
+  "diagnosis": {
+    "applications": [
+      {
+        "id": "A001",
+        "rule_id": "RULE-NLE-C01-DISTINCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 80,
+        "end": 560,
+        "quote": "I did not set out to start a software company. I wanted to solve a problem I knew firsthand: comparing documents manually. Two Word files open side by side, pages to scroll through, and, in Excel, rows to check one by one. A different date in a contract, a changed figure in a specification or a moved row can alter how a document is understood. Finding the difference is only half the work; understanding what it means is the other half. That was the starting point for DiffDocs.",
+        "reason": "The documented personal reason for starting the project is distinguished from founding a software company; the concrete review burden and later visual example sustain the opening."
+      },
+      {
+        "id": "A002",
+        "rule_id": "RULE-NLE-C01-DISTINCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 561,
+        "end": 984,
+        "quote": "From that need to a functioning SaaS, 3.5 months elapsed. Project records put incremental external cash outlay at roughly USD 140 during the sprint. One figure measures delivery time; the other, additional cash spent. That cash figure excludes the value of my professional time, existing hardware, electricity, connectivity and accumulated expertise. Total economic cost is a different question, one I will return to later.",
+        "reason": "Elapsed time and external cash are separated up front, with a promise to explain economic cost; later comparison explicitly resolves it."
+      },
+      {
+        "id": "A003",
+        "rule_id": "RULE-NLE-C01-DISTINCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 985,
+        "end": 1502,
+        "quote": "Before attributing that timeline to AI, consider two apparently contradictory findings. In a controlled Microsoft Research experiment, one specific programming task was completed 55.8% faster with GitHub Copilot. A METR randomized trial with experienced developers found that completion time increased by 19% when AI tools were allowed in mature repositories. In 2026, METR explained why its newer sample could not provide a clean estimate either: many developers would not participate if they had to work without AI.",
+        "reason": "Two apparently contradictory study findings invite interpretation by context; the later return resolves the tension without claiming general causality."
+      },
+      {
+        "id": "A004",
+        "rule_id": "RULE-NLE-C01-PERSPECTIVES",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 1503,
+        "end": 1796,
+        "quote": "A bounded task and a mature repository pose different problems. DiffDocs does not demonstrate that anyone can become ten times more productive. The interesting question is which work could be compressed when domain knowledge, architecture, testing and decisions remained under clear ownership.",
+        "reason": "Separates bounded task and mature repository contexts and frames clear ownership as a conditional case interpretation."
+      },
+      {
+        "id": "A005",
+        "rule_id": "RULE-NLE-C01-DISTINCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 1837,
+        "end": 2271,
+        "quote": "Manual comparison asks us to answer two questions at once: what changed, and what does that change mean? A list of differences might answer the first while leaving the second untouched. My aim was to reduce that noise and return differences that could be reviewed in context. The public product described in this case supports DOCX, PDF, XLSX, and CSV, with a consistent visual language for added, modified, deleted and moved content.",
+        "reason": "The two document-review questions are separated; the four colors answer the identification problem while meaning remains human."
+      },
+      {
+        "id": "A006",
+        "rule_id": "RULE-NLE-C07-ANTITHESIS",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 2272,
+        "end": 2718,
+        "quote": "A comparison engine was necessary, but it was not enough. A user needed to sign in, submit files, receive results and manage credits; the application needed tenant isolation, background processing, job queues, temporary storage, billing, webhooks and transactional email. Security, observability, testing and deployment were also part of the work. Comparison was the heart of the product; the operating SaaS was the system that had to support it.",
+        "reason": "Necessary comparison engine versus sufficient operating SaaS is made concrete with user actions and operational responsibilities; tenant access illustrates the gap."
+      },
+      {
+        "id": "A007",
+        "rule_id": "RULE-NLE-C01-DISTINCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 3432,
+        "end": 3751,
+        "quote": "One example shows why all those areas matter. Successful login establishes that the system recognizes a user; it does not establish that the user can access only their own resources. The AWS SaaS Lens treats tenant isolation, tenant-aware identity, instrumentation and repeatable onboarding as structural SaaS concerns.",
+        "reason": "Recognizing identity is contrasted with authorization to resources; later owner decisions include tenant isolation."
+      },
+      {
+        "id": "A008",
+        "rule_id": "RULE-NLE-C01-CHUNK-DOWN",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 3792,
+        "end": 4199,
+        "quote": "On the screen, the sequence looks short: upload, extraction and normalization, diff engine, results. Making those four steps work involves validating file type and size, scanning uploads, preparing text, tables and structure, routing heavy workloads, preserving history and rendering an understandable result. Part of the simplicity for the user comes from handling those responsibilities behind the screen.",
+        "reason": "Decomposes four visible steps into hidden obligations and their relevance to simplicity; returns to the actual outcome signals."
+      },
+      {
+        "id": "A009",
+        "rule_id": "RULE-NLE-C01-DISTINCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 4550,
+        "end": 4810,
+        "quote": "The phases did not unfold in a perfectly ordered sequence. As the comparison engine matured, the interface, queues, billing and security controls evolved too. To trace the work, it is more useful to distinguish seven blocks than to draw an artificial timeline:",
+        "reason": "A calendar duration is distinguished from sequential phases; two concrete dependencies explain overlapping work."
+      },
+      {
+        "id": "A010",
+        "rule_id": "RULE-NLE-C01-DETAIL",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 5313,
+        "end": 5725,
+        "quote": "Two decisions illustrate the dependencies between these blocks. A heavy XLSX should not compete on the same terms as a lightweight comparison; Celery task routing allows different workloads to be directed to different queues. And a visible checkout was only the beginning of billing: Lemon Squeezy recommends validating webhook signatures, returning reliable responses and designing recoverable event processing.",
+        "reason": "Different XLSX workloads and recoverable billing events instantiate dependencies; no maximum credited without separate extension review."
+      },
+      {
+        "id": "A011",
+        "rule_id": "RULE-NLE-C02-QUESTION-FUNCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 5763,
+        "end": 6020,
+        "quote": "How can we put the economics of this experience into perspective without turning it into a promise of savings? Rather than invent an agency quote or appeal to a universal market benchmark, we can define a staffing scenario and make its assumptions explicit.",
+        "reason": "The economic question raised near the opening is answered by a transparent staffing scenario, not a sales claim."
+      },
+      {
+        "id": "A012",
+        "rule_id": "RULE-NLE-C01-DETAIL",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 6021,
+        "end": 6454,
+        "quote": "In May 2025, the U.S. Bureau of Labor Statistics reported median annual wages of USD 135,980 for software developers and USD 104,300 for software QA analysts and testers. For two developers and one QA role over eight months, the arithmetic is straightforward: (2 × 135,980 + 104,300) × 8/12 = USD 250,840 in direct salary-equivalent cost. Product management, UX, DevOps, benefits, overhead, recruiting and vendor margin are excluded.",
+        "reason": "Adds explicit reproducible arithmetic to the existing wage scenario; the next paragraph separates scenario and quote."
+      },
+      {
+        "id": "A013",
+        "rule_id": "RULE-NLE-C01-DISTINCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 6455,
+        "end": 6837,
+        "quote": "This scenario puts one possible distribution of responsibilities into perspective. It neither estimates what an agency would charge for DiffDocs nor establishes that such a team would necessarily take eight months. The useful comparison is that the project concentrated under one technical owner responsibilities commonly distributed across several roles in another operating model.",
+        "reason": "The scenario explains distributed responsibilities, not agency price or guaranteed schedule; coordination explains why it is informative."
+      },
+      {
+        "id": "A014",
+        "rule_id": "RULE-NLE-C01-CONSEQUENCES",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 6838,
+        "end": 7142,
+        "quote": "Subtracting USD 140 from USD 250,840 and calling the result savings would therefore be misleading. The first figure is actual incremental external cash; the second is a salary-equivalent scenario. The professional time, equipment and prior experience that made the work possible also have economic value.",
+        "reason": "Makes the invalid subtraction explicit: actual external cash and hypothetical salary-equivalent cost cannot be treated as measured savings."
+      },
+      {
+        "id": "A015",
+        "rule_id": "RULE-NLE-C01-PERSPECTIVES",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 7180,
+        "end": 7488,
+        "quote": "Traditional teams offer specialization, peer review, organizational continuity and parallel work. The trade-off is that a product decision may cross several boundaries: design, backend, frontend, QA and DevOps. Each handoff carries context to communicate, questions to resolve and agreements to keep aligned.",
+        "reason": "Presents real team benefits and the transfer of context, preserving alternatives rather than declaring agents superior."
+      },
+      {
+        "id": "A016",
+        "rule_id": "RULE-NLE-C01-DISTINCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 7489,
+        "end": 7808,
+        "quote": "DiffDocs reduced many of those handoffs. I kept architecture and acceptance criteria under one technical responsibility; different models and tools acted as implementers, reviewers or accelerators. Coordination changed shape: some of the exchanges between people became specifications, instructions, tests and evidence.",
+        "reason": "Shows coordination changing from human handoffs to explicit artifacts; failure examples test what happens when those artifacts are insufficient."
+      },
+      {
+        "id": "A017",
+        "rule_id": "RULE-NLE-C05-SYNTACTIC-PARALLELISM",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 7809,
+        "end": 8141,
+        "quote": "That also changes where an error can appear. An ambiguous specification can become ambiguous code very quickly; a wrong data model can spread across many files; a shallow test can approve the very behavior that needed correction. Speed contributes value when the loop connects specification, implementation, validation and evidence.",
+        "reason": "Three parallel failure paths connect specification, model and test defects to the need for explicit owner decisions."
+      },
+      {
+        "id": "A018",
+        "rule_id": "RULE-NLE-C01-DETAIL",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 8182,
+        "end": 8481,
+        "quote": "Early work relied mainly on Codex inside the editor, copy-paste and manual execution. Then came Skills and MCP, followed by CLINE/ROO, code indexing with local embeddings and a multi-model strategy. The workflow evolved alongside the product, rather than being fully optimized before the work began.",
+        "reason": "Actual temporal sequence of tools shows the workflow evolved during work, not as a prerequisite; later interpretation focuses on capabilities."
+      },
+      {
+        "id": "A019",
+        "rule_id": "RULE-NLE-C01-DISTINCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 8482,
+        "end": 8613,
+        "quote": "Viewing that evolution as a list of tools obscures the more transferable lesson. These were the capabilities that changed the work:",
+        "reason": "Shifts attention from tool names to transferable functions; connects those to context-specific productivity."
+      },
+      {
+        "id": "A020",
+        "rule_id": "RULE-NLE-C01-DISTINCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 9403,
+        "end": 9639,
+        "quote": "During the project, the project used the label ‘Tier 3’ internally to identify an advanced set of controls and release gates. It was a working classification, not a certification or an official level from NIST, OWASP or any third party.",
+        "reason": "Separates internal work classification from certification and gives the actual control set and concrete operational examples."
+      },
+      {
+        "id": "A021",
+        "rule_id": "RULE-NLE-C01-CHUNK-DOWN",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 9640,
+        "end": 10049,
+        "quote": "The practical question was which controls could be verified before a release. NIST SSDF 1.1 recommends integrating security into the development life cycle; OWASP ASVS provides a basis for verifying technical application-security controls. In that spirit, DiffDocs incorporated secret scanning, SAST/DAST, upload antimalware, security headers, container hardening, SBOM generation and automated release gates.",
+        "reason": "Makes security verifiable through listed controls, with named source-backed examples in the next paragraph."
+      },
+      {
+        "id": "A022",
+        "rule_id": "RULE-NLE-C01-DISTINCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 10050,
+        "end": 10487,
+        "quote": "Preventing exposure and knowing which components a release contains are different jobs. GitHub Push Protection aims to block secrets before they enter repository history; CISA’s 2025 guidance on minimum SBOM elements emphasizes associating an inventory with each software version or update. No control guarantees the absence of vulnerabilities. Together, these measures help reduce blind spots and provide evidence for release decisions.",
+        "reason": "Distinguishes preventing exposure from knowing release components, preserving the no-vulnerability-guarantee condition."
+      },
+      {
+        "id": "A023",
+        "rule_id": "RULE-NLE-C01-CHUNK-DOWN",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 10542,
+        "end": 10884,
+        "quote": "AI was particularly useful for extensive tasks with verifiable results: scaffolding, refactors, test generation, codebase search and documentation, as well as configuration, exploring alternatives and repetitive execution. It also made it easier to move between implementation and audit without assembling a separate team for each transition.",
+        "reason": "Defines verifiable execution tasks in concrete categories, setting up the different owner obligations."
+      },
+      {
+        "id": "A024",
+        "rule_id": "RULE-NLE-C02-QUESTION-FUNCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 10885,
+        "end": 11258,
+        "quote": "Consider the moved row from the opening again. What should the engine recognize as a move rather than a deletion followed by an addition? The answer affects the result the user sees. The same is true of decisions about tenant isolation, potentially malicious files, heavy-queue thresholds and release-blocking conditions. These are product, architecture and risk decisions.",
+        "reason": "The moved-row question has a specific design consequence, and the thesis generalizes from that concrete case to ownership."
+      },
+      {
+        "id": "A025",
+        "rule_id": "RULE-NLE-C07-ANTITHESIS",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 11259,
+        "end": 11449,
+        "quote": "This is the distinction I find most useful in the experience: AI reduced the cost of executing decisions while increasing the value of formulating them clearly and verifying them rigorously.",
+        "reason": "Contrasts cost of executing decisions with the value of formulating and verifying them; the closing relates this to the opening problem."
+      },
+      {
+        "id": "A026",
+        "rule_id": "RULE-NLE-C01-PERSPECTIVES",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 11731,
+        "end": 12093,
+        "quote": "A functioning SaaS does not make this workflow a universal recipe. A regulated application, a strict availability contract, extremely sensitive data or a large organization may require more people, separation of duties and independent review. The experience expands what one technically accountable person can build without replacing the value of specialization.",
+        "reason": "States the bounds of the case in regulated, high-availability and organizational contexts."
+      },
+      {
+        "id": "A027",
+        "rule_id": "RULE-NLE-C01-CONSEQUENCES",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 12131,
+        "end": 12356,
+        "quote": "1. Context is as valuable as model quality. If every task begins by reconstructing repository relationships, some of the time saved generating code is lost, and the risk of duplicating logic or forgetting decisions increases.",
+        "reason": "Links reconstruction of context to lost time, logic duplication and forgotten decisions."
+      },
+      {
+        "id": "A028",
+        "rule_id": "RULE-NLE-C01-CRITERION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 12357,
+        "end": 12671,
+        "quote": "2. Speed without gates is not productivity. A quick change becomes progress only when it builds, passes tests, respects security and preserves the product contract. The distinction between completing a plan and accepting a working feature is also the subject of AI Said “Done”. The Product Had a Different Opinion.",
+        "reason": "Defines a useful change through technical acceptance conditions; contextual link offers a relevant next reading, not a purchase."
+      },
+      {
+        "id": "A029",
+        "rule_id": "RULE-NLE-C07-ANTITHESIS",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 12672,
+        "end": 12824,
+        "quote": "3. Tools change; contracts survive. Editors, models and providers can rotate without losing specifications, tests, observability or acceptance criteria.",
+        "reason": "Tool rotation is contrasted with preserving specifications, tests, observability and criteria."
+      },
+      {
+        "id": "A030",
+        "rule_id": "RULE-NLE-C01-DISTINCTION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 12825,
+        "end": 13009,
+        "quote": "4. Provider alternatives alone do not create continuity. A backup has operational value when work and its context can move, not when it merely increases the number of available models.",
+        "reason": "Backup availability is distinguished from actual continuity through movable work context."
+      },
+      {
+        "id": "A031",
+        "rule_id": "RULE-NLE-C01-CRITERION",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 13010,
+        "end": 13182,
+        "quote": "5. Human architecture remains the right bottleneck. When producing code costs less, deciding what to build, how to verify it and when not to deploy deserves more attention.",
+        "reason": "Identifies the engineering decisions whose value rises when generation gets cheaper; connects to final ownership question."
+      },
+      {
+        "id": "A032",
+        "rule_id": "RULE-NLE-C04-MOTIF-CONTINUITY",
+        "classification": "APPLIED",
+        "admissibility": "EDITORIAL",
+        "start": 13530,
+        "end": 14006,
+        "quote": "The project began with a question about documents: what changed, and what does that change mean? Building the software raised a similar question about generated code: what has changed, and how do we know the result still fulfills its purpose? Who keeps the mental model, the criteria and the accountability when code becomes cheap to produce? For me, DiffDocs was one practical answer. More than the 3.5-month headline, that is the lesson worth carrying into the next project.",
+        "reason": "The original two-question document-review motif transforms into the generated-code verification problem; closing answers the narrative with accountable ownership."
+      }
+    ],
+    "calibration": {
+      "quantitative": {
+        "depth_v2": [
+          {
+            "application_id": "A001",
+            "opportunity_id": "opening",
+            "basis": "The documented personal reason for starting the project is distinguished from founding a software company; the concrete review burden and later visual example sustain the opening.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "The documented personal reason for starting the project is distinguished from founding a software company; the concrete review burden and later visual example sustain the opening.",
+                "evidence": {
+                  "start": 80,
+                  "end": 560,
+                  "quote": "I did not set out to start a software company. I wanted to solve a problem I knew firsthand: comparing documents manually. Two Word files open side by side, pages to scroll through, and, in Excel, rows to check one by one. A different date in a contract, a changed figure in a specification or a moved row can alter how a document is understood. Finding the difference is only half the work; understanding what it means is the other half. That was the starting point for DiffDocs."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "The documented personal reason for starting the project is distinguished from founding a software company; the concrete review burden and later visual example sustain the opening.",
+                "evidence": {
+                  "start": 1837,
+                  "end": 2271,
+                  "quote": "Manual comparison asks us to answer two questions at once: what changed, and what does that change mean? A list of differences might answer the first while leaving the second untouched. My aim was to reduce that noise and return differences that could be reviewed in context. The public product described in this case supports DOCX, PDF, XLSX, and CSV, with a consistent visual language for added, modified, deleted and moved content."
+                },
+                "relation_to_application": "The documented personal reason for starting the project is distinguished from founding a software company; the concrete review burden and later visual example sustain the opening."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "The documented personal reason for starting the project is distinguished from founding a software company; the concrete review burden and later visual example sustain the opening.",
+                "evidence": {
+                  "start": 4200,
+                  "end": 4519,
+                  "quote": "Return to the date, the figure and the moved row from the beginning. In DiffDocs, green indicates added content, yellow modified content, red deleted content and blue moved content. Each color helps identify a change without reconstructing it from two documents. Deciding what the change means remains the reader’s job."
+                },
+                "relation_to_application": "The documented personal reason for starting the project is distinguished from founding a software company; the concrete review burden and later visual example sustain the opening."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A002",
+            "opportunity_id": "boundary",
+            "basis": "Elapsed time and external cash are separated up front, with a promise to explain economic cost; later comparison explicitly resolves it.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Elapsed time and external cash are separated up front, with a promise to explain economic cost; later comparison explicitly resolves it.",
+                "evidence": {
+                  "start": 561,
+                  "end": 984,
+                  "quote": "From that need to a functioning SaaS, 3.5 months elapsed. Project records put incremental external cash outlay at roughly USD 140 during the sprint. One figure measures delivery time; the other, additional cash spent. That cash figure excludes the value of my professional time, existing hardware, electricity, connectivity and accumulated expertise. Total economic cost is a different question, one I will return to later."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Elapsed time and external cash are separated up front, with a promise to explain economic cost; later comparison explicitly resolves it.",
+                "evidence": {
+                  "start": 5763,
+                  "end": 6020,
+                  "quote": "How can we put the economics of this experience into perspective without turning it into a promise of savings? Rather than invent an agency quote or appeal to a universal market benchmark, we can define a staffing scenario and make its assumptions explicit."
+                },
+                "relation_to_application": "Elapsed time and external cash are separated up front, with a promise to explain economic cost; later comparison explicitly resolves it."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Elapsed time and external cash are separated up front, with a promise to explain economic cost; later comparison explicitly resolves it.",
+                "evidence": {
+                  "start": 6838,
+                  "end": 7142,
+                  "quote": "Subtracting USD 140 from USD 250,840 and calling the result savings would therefore be misleading. The first figure is actual incremental external cash; the second is a salary-equivalent scenario. The professional time, equipment and prior experience that made the work possible also have economic value."
+                },
+                "relation_to_application": "Elapsed time and external cash are separated up front, with a promise to explain economic cost; later comparison explicitly resolves it."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A003",
+            "opportunity_id": "contrast",
+            "basis": "Two apparently contradictory study findings invite interpretation by context; the later return resolves the tension without claiming general causality.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Two apparently contradictory study findings invite interpretation by context; the later return resolves the tension without claiming general causality.",
+                "evidence": {
+                  "start": 985,
+                  "end": 1502,
+                  "quote": "Before attributing that timeline to AI, consider two apparently contradictory findings. In a controlled Microsoft Research experiment, one specific programming task was completed 55.8% faster with GitHub Copilot. A METR randomized trial with experienced developers found that completion time increased by 19% when AI tools were allowed in mature repositories. In 2026, METR explained why its newer sample could not provide a clean estimate either: many developers would not participate if they had to work without AI."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Two apparently contradictory study findings invite interpretation by context; the later return resolves the tension without claiming general causality.",
+                "evidence": {
+                  "start": 1503,
+                  "end": 1796,
+                  "quote": "A bounded task and a mature repository pose different problems. DiffDocs does not demonstrate that anyone can become ten times more productive. The interesting question is which work could be compressed when domain knowledge, architecture, testing and decisions remained under clear ownership."
+                },
+                "relation_to_application": "Two apparently contradictory study findings invite interpretation by context; the later return resolves the tension without claiming general causality."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Two apparently contradictory study findings invite interpretation by context; the later return resolves the tension without claiming general causality.",
+                "evidence": {
+                  "start": 9053,
+                  "end": 9353,
+                  "quote": "That helps explain the contrast between the studies at the beginning: a speedup on a specific task does not necessarily contradict a slowdown in a mature repository. AI does not supply a fixed productivity multiplier. Its effect depends on task type, context, expertise and how the work is organized."
+                },
+                "relation_to_application": "Two apparently contradictory study findings invite interpretation by context; the later return resolves the tension without claiming general causality."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A004",
+            "opportunity_id": "contrast",
+            "basis": "Separates bounded task and mature repository contexts and frames clear ownership as a conditional case interpretation.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Separates bounded task and mature repository contexts and frames clear ownership as a conditional case interpretation.",
+                "evidence": {
+                  "start": 1503,
+                  "end": 1796,
+                  "quote": "A bounded task and a mature repository pose different problems. DiffDocs does not demonstrate that anyone can become ten times more productive. The interesting question is which work could be compressed when domain knowledge, architecture, testing and decisions remained under clear ownership."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Separates bounded task and mature repository contexts and frames clear ownership as a conditional case interpretation.",
+                "evidence": {
+                  "start": 985,
+                  "end": 1502,
+                  "quote": "Before attributing that timeline to AI, consider two apparently contradictory findings. In a controlled Microsoft Research experiment, one specific programming task was completed 55.8% faster with GitHub Copilot. A METR randomized trial with experienced developers found that completion time increased by 19% when AI tools were allowed in mature repositories. In 2026, METR explained why its newer sample could not provide a clean estimate either: many developers would not participate if they had to work without AI."
+                },
+                "relation_to_application": "Separates bounded task and mature repository contexts and frames clear ownership as a conditional case interpretation."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Separates bounded task and mature repository contexts and frames clear ownership as a conditional case interpretation.",
+                "evidence": {
+                  "start": 7489,
+                  "end": 7808,
+                  "quote": "DiffDocs reduced many of those handoffs. I kept architecture and acceptance criteria under one technical responsibility; different models and tools acted as implementers, reviewers or accelerators. Coordination changed shape: some of the exchanges between people became specifications, instructions, tests and evidence."
+                },
+                "relation_to_application": "Separates bounded task and mature repository contexts and frames clear ownership as a conditional case interpretation."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A005",
+            "opportunity_id": "interface",
+            "basis": "The two document-review questions are separated; the four colors answer the identification problem while meaning remains human.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "The two document-review questions are separated; the four colors answer the identification problem while meaning remains human.",
+                "evidence": {
+                  "start": 1837,
+                  "end": 2271,
+                  "quote": "Manual comparison asks us to answer two questions at once: what changed, and what does that change mean? A list of differences might answer the first while leaving the second untouched. My aim was to reduce that noise and return differences that could be reviewed in context. The public product described in this case supports DOCX, PDF, XLSX, and CSV, with a consistent visual language for added, modified, deleted and moved content."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "The two document-review questions are separated; the four colors answer the identification problem while meaning remains human.",
+                "evidence": {
+                  "start": 80,
+                  "end": 560,
+                  "quote": "I did not set out to start a software company. I wanted to solve a problem I knew firsthand: comparing documents manually. Two Word files open side by side, pages to scroll through, and, in Excel, rows to check one by one. A different date in a contract, a changed figure in a specification or a moved row can alter how a document is understood. Finding the difference is only half the work; understanding what it means is the other half. That was the starting point for DiffDocs."
+                },
+                "relation_to_application": "The two document-review questions are separated; the four colors answer the identification problem while meaning remains human."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "The two document-review questions are separated; the four colors answer the identification problem while meaning remains human.",
+                "evidence": {
+                  "start": 4200,
+                  "end": 4519,
+                  "quote": "Return to the date, the figure and the moved row from the beginning. In DiffDocs, green indicates added content, yellow modified content, red deleted content and blue moved content. Each color helps identify a change without reconstructing it from two documents. Deciding what the change means remains the reader’s job."
+                },
+                "relation_to_application": "The two document-review questions are separated; the four colors answer the identification problem while meaning remains human."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A006",
+            "opportunity_id": "scope",
+            "basis": "Necessary comparison engine versus sufficient operating SaaS is made concrete with user actions and operational responsibilities; tenant access illustrates the gap.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Necessary comparison engine versus sufficient operating SaaS is made concrete with user actions and operational responsibilities; tenant access illustrates the gap.",
+                "evidence": {
+                  "start": 2272,
+                  "end": 2718,
+                  "quote": "A comparison engine was necessary, but it was not enough. A user needed to sign in, submit files, receive results and manage credits; the application needed tenant isolation, background processing, job queues, temporary storage, billing, webhooks and transactional email. Security, observability, testing and deployment were also part of the work. Comparison was the heart of the product; the operating SaaS was the system that had to support it."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Necessary comparison engine versus sufficient operating SaaS is made concrete with user actions and operational responsibilities; tenant access illustrates the gap.",
+                "evidence": {
+                  "start": 1837,
+                  "end": 2271,
+                  "quote": "Manual comparison asks us to answer two questions at once: what changed, and what does that change mean? A list of differences might answer the first while leaving the second untouched. My aim was to reduce that noise and return differences that could be reviewed in context. The public product described in this case supports DOCX, PDF, XLSX, and CSV, with a consistent visual language for added, modified, deleted and moved content."
+                },
+                "relation_to_application": "Necessary comparison engine versus sufficient operating SaaS is made concrete with user actions and operational responsibilities; tenant access illustrates the gap."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Necessary comparison engine versus sufficient operating SaaS is made concrete with user actions and operational responsibilities; tenant access illustrates the gap.",
+                "evidence": {
+                  "start": 3432,
+                  "end": 3751,
+                  "quote": "One example shows why all those areas matter. Successful login establishes that the system recognizes a user; it does not establish that the user can access only their own resources. The AWS SaaS Lens treats tenant isolation, tenant-aware identity, instrumentation and repeatable onboarding as structural SaaS concerns."
+                },
+                "relation_to_application": "Necessary comparison engine versus sufficient operating SaaS is made concrete with user actions and operational responsibilities; tenant access illustrates the gap."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A007",
+            "opportunity_id": "scope",
+            "basis": "Recognizing identity is contrasted with authorization to resources; later owner decisions include tenant isolation.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Recognizing identity is contrasted with authorization to resources; later owner decisions include tenant isolation.",
+                "evidence": {
+                  "start": 3432,
+                  "end": 3751,
+                  "quote": "One example shows why all those areas matter. Successful login establishes that the system recognizes a user; it does not establish that the user can access only their own resources. The AWS SaaS Lens treats tenant isolation, tenant-aware identity, instrumentation and repeatable onboarding as structural SaaS concerns."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Recognizing identity is contrasted with authorization to resources; later owner decisions include tenant isolation.",
+                "evidence": {
+                  "start": 2272,
+                  "end": 2718,
+                  "quote": "A comparison engine was necessary, but it was not enough. A user needed to sign in, submit files, receive results and manage credits; the application needed tenant isolation, background processing, job queues, temporary storage, billing, webhooks and transactional email. Security, observability, testing and deployment were also part of the work. Comparison was the heart of the product; the operating SaaS was the system that had to support it."
+                },
+                "relation_to_application": "Recognizing identity is contrasted with authorization to resources; later owner decisions include tenant isolation."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Recognizing identity is contrasted with authorization to resources; later owner decisions include tenant isolation.",
+                "evidence": {
+                  "start": 10885,
+                  "end": 11258,
+                  "quote": "Consider the moved row from the opening again. What should the engine recognize as a move rather than a deletion followed by an addition? The answer affects the result the user sees. The same is true of decisions about tenant isolation, potentially malicious files, heavy-queue thresholds and release-blocking conditions. These are product, architecture and risk decisions."
+                },
+                "relation_to_application": "Recognizing identity is contrasted with authorization to resources; later owner decisions include tenant isolation."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A008",
+            "opportunity_id": "interface",
+            "basis": "Decomposes four visible steps into hidden obligations and their relevance to simplicity; returns to the actual outcome signals.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Decomposes four visible steps into hidden obligations and their relevance to simplicity; returns to the actual outcome signals.",
+                "evidence": {
+                  "start": 3792,
+                  "end": 4199,
+                  "quote": "On the screen, the sequence looks short: upload, extraction and normalization, diff engine, results. Making those four steps work involves validating file type and size, scanning uploads, preparing text, tables and structure, routing heavy workloads, preserving history and rendering an understandable result. Part of the simplicity for the user comes from handling those responsibilities behind the screen."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Decomposes four visible steps into hidden obligations and their relevance to simplicity; returns to the actual outcome signals.",
+                "evidence": {
+                  "start": 2272,
+                  "end": 2718,
+                  "quote": "A comparison engine was necessary, but it was not enough. A user needed to sign in, submit files, receive results and manage credits; the application needed tenant isolation, background processing, job queues, temporary storage, billing, webhooks and transactional email. Security, observability, testing and deployment were also part of the work. Comparison was the heart of the product; the operating SaaS was the system that had to support it."
+                },
+                "relation_to_application": "Decomposes four visible steps into hidden obligations and their relevance to simplicity; returns to the actual outcome signals."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Decomposes four visible steps into hidden obligations and their relevance to simplicity; returns to the actual outcome signals.",
+                "evidence": {
+                  "start": 4200,
+                  "end": 4519,
+                  "quote": "Return to the date, the figure and the moved row from the beginning. In DiffDocs, green indicates added content, yellow modified content, red deleted content and blue moved content. Each color helps identify a change without reconstructing it from two documents. Deciding what the change means remains the reader’s job."
+                },
+                "relation_to_application": "Decomposes four visible steps into hidden obligations and their relevance to simplicity; returns to the actual outcome signals."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A009",
+            "opportunity_id": "timeline",
+            "basis": "A calendar duration is distinguished from sequential phases; two concrete dependencies explain overlapping work.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "A calendar duration is distinguished from sequential phases; two concrete dependencies explain overlapping work.",
+                "evidence": {
+                  "start": 4550,
+                  "end": 4810,
+                  "quote": "The phases did not unfold in a perfectly ordered sequence. As the comparison engine matured, the interface, queues, billing and security controls evolved too. To trace the work, it is more useful to distinguish seven blocks than to draw an artificial timeline:"
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "A calendar duration is distinguished from sequential phases; two concrete dependencies explain overlapping work.",
+                "evidence": {
+                  "start": 561,
+                  "end": 984,
+                  "quote": "From that need to a functioning SaaS, 3.5 months elapsed. Project records put incremental external cash outlay at roughly USD 140 during the sprint. One figure measures delivery time; the other, additional cash spent. That cash figure excludes the value of my professional time, existing hardware, electricity, connectivity and accumulated expertise. Total economic cost is a different question, one I will return to later."
+                },
+                "relation_to_application": "A calendar duration is distinguished from sequential phases; two concrete dependencies explain overlapping work."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "A calendar duration is distinguished from sequential phases; two concrete dependencies explain overlapping work.",
+                "evidence": {
+                  "start": 5313,
+                  "end": 5725,
+                  "quote": "Two decisions illustrate the dependencies between these blocks. A heavy XLSX should not compete on the same terms as a lightweight comparison; Celery task routing allows different workloads to be directed to different queues. And a visible checkout was only the beginning of billing: Lemon Squeezy recommends validating webhook signatures, returning reliable responses and designing recoverable event processing."
+                },
+                "relation_to_application": "A calendar duration is distinguished from sequential phases; two concrete dependencies explain overlapping work."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A010",
+            "opportunity_id": "timeline",
+            "basis": "Different XLSX workloads and recoverable billing events instantiate dependencies; no maximum credited without separate extension review.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Different XLSX workloads and recoverable billing events instantiate dependencies; no maximum credited without separate extension review.",
+                "evidence": {
+                  "start": 5313,
+                  "end": 5725,
+                  "quote": "Two decisions illustrate the dependencies between these blocks. A heavy XLSX should not compete on the same terms as a lightweight comparison; Celery task routing allows different workloads to be directed to different queues. And a visible checkout was only the beginning of billing: Lemon Squeezy recommends validating webhook signatures, returning reliable responses and designing recoverable event processing."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Different XLSX workloads and recoverable billing events instantiate dependencies; no maximum credited without separate extension review.",
+                "evidence": {
+                  "start": 4550,
+                  "end": 4810,
+                  "quote": "The phases did not unfold in a perfectly ordered sequence. As the comparison engine matured, the interface, queues, billing and security controls evolved too. To trace the work, it is more useful to distinguish seven blocks than to draw an artificial timeline:"
+                },
+                "relation_to_application": "Different XLSX workloads and recoverable billing events instantiate dependencies; no maximum credited without separate extension review."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "NOT_OBSERVED",
+                "finding": "No additional independent development credited in this bounded review."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A011",
+            "opportunity_id": "economics",
+            "basis": "The economic question raised near the opening is answered by a transparent staffing scenario, not a sales claim.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "The economic question raised near the opening is answered by a transparent staffing scenario, not a sales claim.",
+                "evidence": {
+                  "start": 5763,
+                  "end": 6020,
+                  "quote": "How can we put the economics of this experience into perspective without turning it into a promise of savings? Rather than invent an agency quote or appeal to a universal market benchmark, we can define a staffing scenario and make its assumptions explicit."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "The economic question raised near the opening is answered by a transparent staffing scenario, not a sales claim.",
+                "evidence": {
+                  "start": 561,
+                  "end": 984,
+                  "quote": "From that need to a functioning SaaS, 3.5 months elapsed. Project records put incremental external cash outlay at roughly USD 140 during the sprint. One figure measures delivery time; the other, additional cash spent. That cash figure excludes the value of my professional time, existing hardware, electricity, connectivity and accumulated expertise. Total economic cost is a different question, one I will return to later."
+                },
+                "relation_to_application": "The economic question raised near the opening is answered by a transparent staffing scenario, not a sales claim."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "The economic question raised near the opening is answered by a transparent staffing scenario, not a sales claim.",
+                "evidence": {
+                  "start": 6021,
+                  "end": 6454,
+                  "quote": "In May 2025, the U.S. Bureau of Labor Statistics reported median annual wages of USD 135,980 for software developers and USD 104,300 for software QA analysts and testers. For two developers and one QA role over eight months, the arithmetic is straightforward: (2 × 135,980 + 104,300) × 8/12 = USD 250,840 in direct salary-equivalent cost. Product management, UX, DevOps, benefits, overhead, recruiting and vendor margin are excluded."
+                },
+                "relation_to_application": "The economic question raised near the opening is answered by a transparent staffing scenario, not a sales claim."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A012",
+            "opportunity_id": "economics",
+            "basis": "Adds explicit reproducible arithmetic to the existing wage scenario; the next paragraph separates scenario and quote.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Adds explicit reproducible arithmetic to the existing wage scenario; the next paragraph separates scenario and quote.",
+                "evidence": {
+                  "start": 6021,
+                  "end": 6454,
+                  "quote": "In May 2025, the U.S. Bureau of Labor Statistics reported median annual wages of USD 135,980 for software developers and USD 104,300 for software QA analysts and testers. For two developers and one QA role over eight months, the arithmetic is straightforward: (2 × 135,980 + 104,300) × 8/12 = USD 250,840 in direct salary-equivalent cost. Product management, UX, DevOps, benefits, overhead, recruiting and vendor margin are excluded."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Adds explicit reproducible arithmetic to the existing wage scenario; the next paragraph separates scenario and quote.",
+                "evidence": {
+                  "start": 5763,
+                  "end": 6020,
+                  "quote": "How can we put the economics of this experience into perspective without turning it into a promise of savings? Rather than invent an agency quote or appeal to a universal market benchmark, we can define a staffing scenario and make its assumptions explicit."
+                },
+                "relation_to_application": "Adds explicit reproducible arithmetic to the existing wage scenario; the next paragraph separates scenario and quote."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Adds explicit reproducible arithmetic to the existing wage scenario; the next paragraph separates scenario and quote.",
+                "evidence": {
+                  "start": 6455,
+                  "end": 6837,
+                  "quote": "This scenario puts one possible distribution of responsibilities into perspective. It neither estimates what an agency would charge for DiffDocs nor establishes that such a team would necessarily take eight months. The useful comparison is that the project concentrated under one technical owner responsibilities commonly distributed across several roles in another operating model."
+                },
+                "relation_to_application": "Adds explicit reproducible arithmetic to the existing wage scenario; the next paragraph separates scenario and quote."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A013",
+            "opportunity_id": "economics",
+            "basis": "The scenario explains distributed responsibilities, not agency price or guaranteed schedule; coordination explains why it is informative.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "The scenario explains distributed responsibilities, not agency price or guaranteed schedule; coordination explains why it is informative.",
+                "evidence": {
+                  "start": 6455,
+                  "end": 6837,
+                  "quote": "This scenario puts one possible distribution of responsibilities into perspective. It neither estimates what an agency would charge for DiffDocs nor establishes that such a team would necessarily take eight months. The useful comparison is that the project concentrated under one technical owner responsibilities commonly distributed across several roles in another operating model."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "The scenario explains distributed responsibilities, not agency price or guaranteed schedule; coordination explains why it is informative.",
+                "evidence": {
+                  "start": 6021,
+                  "end": 6454,
+                  "quote": "In May 2025, the U.S. Bureau of Labor Statistics reported median annual wages of USD 135,980 for software developers and USD 104,300 for software QA analysts and testers. For two developers and one QA role over eight months, the arithmetic is straightforward: (2 × 135,980 + 104,300) × 8/12 = USD 250,840 in direct salary-equivalent cost. Product management, UX, DevOps, benefits, overhead, recruiting and vendor margin are excluded."
+                },
+                "relation_to_application": "The scenario explains distributed responsibilities, not agency price or guaranteed schedule; coordination explains why it is informative."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "The scenario explains distributed responsibilities, not agency price or guaranteed schedule; coordination explains why it is informative.",
+                "evidence": {
+                  "start": 7489,
+                  "end": 7808,
+                  "quote": "DiffDocs reduced many of those handoffs. I kept architecture and acceptance criteria under one technical responsibility; different models and tools acted as implementers, reviewers or accelerators. Coordination changed shape: some of the exchanges between people became specifications, instructions, tests and evidence."
+                },
+                "relation_to_application": "The scenario explains distributed responsibilities, not agency price or guaranteed schedule; coordination explains why it is informative."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A014",
+            "opportunity_id": "boundary",
+            "basis": "Makes the invalid subtraction explicit: actual external cash and hypothetical salary-equivalent cost cannot be treated as measured savings.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Makes the invalid subtraction explicit: actual external cash and hypothetical salary-equivalent cost cannot be treated as measured savings.",
+                "evidence": {
+                  "start": 6838,
+                  "end": 7142,
+                  "quote": "Subtracting USD 140 from USD 250,840 and calling the result savings would therefore be misleading. The first figure is actual incremental external cash; the second is a salary-equivalent scenario. The professional time, equipment and prior experience that made the work possible also have economic value."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Makes the invalid subtraction explicit: actual external cash and hypothetical salary-equivalent cost cannot be treated as measured savings.",
+                "evidence": {
+                  "start": 561,
+                  "end": 984,
+                  "quote": "From that need to a functioning SaaS, 3.5 months elapsed. Project records put incremental external cash outlay at roughly USD 140 during the sprint. One figure measures delivery time; the other, additional cash spent. That cash figure excludes the value of my professional time, existing hardware, electricity, connectivity and accumulated expertise. Total economic cost is a different question, one I will return to later."
+                },
+                "relation_to_application": "Makes the invalid subtraction explicit: actual external cash and hypothetical salary-equivalent cost cannot be treated as measured savings."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Makes the invalid subtraction explicit: actual external cash and hypothetical salary-equivalent cost cannot be treated as measured savings.",
+                "evidence": {
+                  "start": 6021,
+                  "end": 6454,
+                  "quote": "In May 2025, the U.S. Bureau of Labor Statistics reported median annual wages of USD 135,980 for software developers and USD 104,300 for software QA analysts and testers. For two developers and one QA role over eight months, the arithmetic is straightforward: (2 × 135,980 + 104,300) × 8/12 = USD 250,840 in direct salary-equivalent cost. Product management, UX, DevOps, benefits, overhead, recruiting and vendor margin are excluded."
+                },
+                "relation_to_application": "Makes the invalid subtraction explicit: actual external cash and hypothetical salary-equivalent cost cannot be treated as measured savings."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A015",
+            "opportunity_id": "coordination",
+            "basis": "Presents real team benefits and the transfer of context, preserving alternatives rather than declaring agents superior.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Presents real team benefits and the transfer of context, preserving alternatives rather than declaring agents superior.",
+                "evidence": {
+                  "start": 7180,
+                  "end": 7488,
+                  "quote": "Traditional teams offer specialization, peer review, organizational continuity and parallel work. The trade-off is that a product decision may cross several boundaries: design, backend, frontend, QA and DevOps. Each handoff carries context to communicate, questions to resolve and agreements to keep aligned."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Presents real team benefits and the transfer of context, preserving alternatives rather than declaring agents superior.",
+                "evidence": {
+                  "start": 7489,
+                  "end": 7808,
+                  "quote": "DiffDocs reduced many of those handoffs. I kept architecture and acceptance criteria under one technical responsibility; different models and tools acted as implementers, reviewers or accelerators. Coordination changed shape: some of the exchanges between people became specifications, instructions, tests and evidence."
+                },
+                "relation_to_application": "Presents real team benefits and the transfer of context, preserving alternatives rather than declaring agents superior."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "NOT_OBSERVED",
+                "finding": "No additional independent development credited in this bounded review."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A016",
+            "opportunity_id": "coordination",
+            "basis": "Shows coordination changing from human handoffs to explicit artifacts; failure examples test what happens when those artifacts are insufficient.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Shows coordination changing from human handoffs to explicit artifacts; failure examples test what happens when those artifacts are insufficient.",
+                "evidence": {
+                  "start": 7489,
+                  "end": 7808,
+                  "quote": "DiffDocs reduced many of those handoffs. I kept architecture and acceptance criteria under one technical responsibility; different models and tools acted as implementers, reviewers or accelerators. Coordination changed shape: some of the exchanges between people became specifications, instructions, tests and evidence."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Shows coordination changing from human handoffs to explicit artifacts; failure examples test what happens when those artifacts are insufficient.",
+                "evidence": {
+                  "start": 7180,
+                  "end": 7488,
+                  "quote": "Traditional teams offer specialization, peer review, organizational continuity and parallel work. The trade-off is that a product decision may cross several boundaries: design, backend, frontend, QA and DevOps. Each handoff carries context to communicate, questions to resolve and agreements to keep aligned."
+                },
+                "relation_to_application": "Shows coordination changing from human handoffs to explicit artifacts; failure examples test what happens when those artifacts are insufficient."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Shows coordination changing from human handoffs to explicit artifacts; failure examples test what happens when those artifacts are insufficient.",
+                "evidence": {
+                  "start": 7809,
+                  "end": 8141,
+                  "quote": "That also changes where an error can appear. An ambiguous specification can become ambiguous code very quickly; a wrong data model can spread across many files; a shallow test can approve the very behavior that needed correction. Speed contributes value when the loop connects specification, implementation, validation and evidence."
+                },
+                "relation_to_application": "Shows coordination changing from human handoffs to explicit artifacts; failure examples test what happens when those artifacts are insufficient."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A017",
+            "opportunity_id": "coordination",
+            "basis": "Three parallel failure paths connect specification, model and test defects to the need for explicit owner decisions.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Three parallel failure paths connect specification, model and test defects to the need for explicit owner decisions.",
+                "evidence": {
+                  "start": 7809,
+                  "end": 8141,
+                  "quote": "That also changes where an error can appear. An ambiguous specification can become ambiguous code very quickly; a wrong data model can spread across many files; a shallow test can approve the very behavior that needed correction. Speed contributes value when the loop connects specification, implementation, validation and evidence."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Three parallel failure paths connect specification, model and test defects to the need for explicit owner decisions.",
+                "evidence": {
+                  "start": 7489,
+                  "end": 7808,
+                  "quote": "DiffDocs reduced many of those handoffs. I kept architecture and acceptance criteria under one technical responsibility; different models and tools acted as implementers, reviewers or accelerators. Coordination changed shape: some of the exchanges between people became specifications, instructions, tests and evidence."
+                },
+                "relation_to_application": "Three parallel failure paths connect specification, model and test defects to the need for explicit owner decisions."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Three parallel failure paths connect specification, model and test defects to the need for explicit owner decisions.",
+                "evidence": {
+                  "start": 10885,
+                  "end": 11258,
+                  "quote": "Consider the moved row from the opening again. What should the engine recognize as a move rather than a deletion followed by an addition? The answer affects the result the user sees. The same is true of decisions about tenant isolation, potentially malicious files, heavy-queue thresholds and release-blocking conditions. These are product, architecture and risk decisions."
+                },
+                "relation_to_application": "Three parallel failure paths connect specification, model and test defects to the need for explicit owner decisions."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A018",
+            "opportunity_id": "workflow",
+            "basis": "Actual temporal sequence of tools shows the workflow evolved during work, not as a prerequisite; later interpretation focuses on capabilities.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Actual temporal sequence of tools shows the workflow evolved during work, not as a prerequisite; later interpretation focuses on capabilities.",
+                "evidence": {
+                  "start": 8182,
+                  "end": 8481,
+                  "quote": "Early work relied mainly on Codex inside the editor, copy-paste and manual execution. Then came Skills and MCP, followed by CLINE/ROO, code indexing with local embeddings and a multi-model strategy. The workflow evolved alongside the product, rather than being fully optimized before the work began."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Actual temporal sequence of tools shows the workflow evolved during work, not as a prerequisite; later interpretation focuses on capabilities.",
+                "evidence": {
+                  "start": 8482,
+                  "end": 8613,
+                  "quote": "Viewing that evolution as a list of tools obscures the more transferable lesson. These were the capabilities that changed the work:"
+                },
+                "relation_to_application": "Actual temporal sequence of tools shows the workflow evolved during work, not as a prerequisite; later interpretation focuses on capabilities."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Actual temporal sequence of tools shows the workflow evolved during work, not as a prerequisite; later interpretation focuses on capabilities.",
+                "evidence": {
+                  "start": 9053,
+                  "end": 9353,
+                  "quote": "That helps explain the contrast between the studies at the beginning: a speedup on a specific task does not necessarily contradict a slowdown in a mature repository. AI does not supply a fixed productivity multiplier. Its effect depends on task type, context, expertise and how the work is organized."
+                },
+                "relation_to_application": "Actual temporal sequence of tools shows the workflow evolved during work, not as a prerequisite; later interpretation focuses on capabilities."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A019",
+            "opportunity_id": "workflow",
+            "basis": "Shifts attention from tool names to transferable functions; connects those to context-specific productivity.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Shifts attention from tool names to transferable functions; connects those to context-specific productivity.",
+                "evidence": {
+                  "start": 8482,
+                  "end": 8613,
+                  "quote": "Viewing that evolution as a list of tools obscures the more transferable lesson. These were the capabilities that changed the work:"
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Shifts attention from tool names to transferable functions; connects those to context-specific productivity.",
+                "evidence": {
+                  "start": 8182,
+                  "end": 8481,
+                  "quote": "Early work relied mainly on Codex inside the editor, copy-paste and manual execution. Then came Skills and MCP, followed by CLINE/ROO, code indexing with local embeddings and a multi-model strategy. The workflow evolved alongside the product, rather than being fully optimized before the work began."
+                },
+                "relation_to_application": "Shifts attention from tool names to transferable functions; connects those to context-specific productivity."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Shifts attention from tool names to transferable functions; connects those to context-specific productivity.",
+                "evidence": {
+                  "start": 9053,
+                  "end": 9353,
+                  "quote": "That helps explain the contrast between the studies at the beginning: a speedup on a specific task does not necessarily contradict a slowdown in a mature repository. AI does not supply a fixed productivity multiplier. Its effect depends on task type, context, expertise and how the work is organized."
+                },
+                "relation_to_application": "Shifts attention from tool names to transferable functions; connects those to context-specific productivity."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A020",
+            "opportunity_id": "security",
+            "basis": "Separates internal work classification from certification and gives the actual control set and concrete operational examples.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Separates internal work classification from certification and gives the actual control set and concrete operational examples.",
+                "evidence": {
+                  "start": 9403,
+                  "end": 9639,
+                  "quote": "During the project, the project used the label ‘Tier 3’ internally to identify an advanced set of controls and release gates. It was a working classification, not a certification or an official level from NIST, OWASP or any third party."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Separates internal work classification from certification and gives the actual control set and concrete operational examples.",
+                "evidence": {
+                  "start": 9640,
+                  "end": 10049,
+                  "quote": "The practical question was which controls could be verified before a release. NIST SSDF 1.1 recommends integrating security into the development life cycle; OWASP ASVS provides a basis for verifying technical application-security controls. In that spirit, DiffDocs incorporated secret scanning, SAST/DAST, upload antimalware, security headers, container hardening, SBOM generation and automated release gates."
+                },
+                "relation_to_application": "Separates internal work classification from certification and gives the actual control set and concrete operational examples."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Separates internal work classification from certification and gives the actual control set and concrete operational examples.",
+                "evidence": {
+                  "start": 10050,
+                  "end": 10487,
+                  "quote": "Preventing exposure and knowing which components a release contains are different jobs. GitHub Push Protection aims to block secrets before they enter repository history; CISA’s 2025 guidance on minimum SBOM elements emphasizes associating an inventory with each software version or update. No control guarantees the absence of vulnerabilities. Together, these measures help reduce blind spots and provide evidence for release decisions."
+                },
+                "relation_to_application": "Separates internal work classification from certification and gives the actual control set and concrete operational examples."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A021",
+            "opportunity_id": "security",
+            "basis": "Makes security verifiable through listed controls, with named source-backed examples in the next paragraph.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Makes security verifiable through listed controls, with named source-backed examples in the next paragraph.",
+                "evidence": {
+                  "start": 9640,
+                  "end": 10049,
+                  "quote": "The practical question was which controls could be verified before a release. NIST SSDF 1.1 recommends integrating security into the development life cycle; OWASP ASVS provides a basis for verifying technical application-security controls. In that spirit, DiffDocs incorporated secret scanning, SAST/DAST, upload antimalware, security headers, container hardening, SBOM generation and automated release gates."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Makes security verifiable through listed controls, with named source-backed examples in the next paragraph.",
+                "evidence": {
+                  "start": 9403,
+                  "end": 9639,
+                  "quote": "During the project, the project used the label ‘Tier 3’ internally to identify an advanced set of controls and release gates. It was a working classification, not a certification or an official level from NIST, OWASP or any third party."
+                },
+                "relation_to_application": "Makes security verifiable through listed controls, with named source-backed examples in the next paragraph."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Makes security verifiable through listed controls, with named source-backed examples in the next paragraph.",
+                "evidence": {
+                  "start": 10050,
+                  "end": 10487,
+                  "quote": "Preventing exposure and knowing which components a release contains are different jobs. GitHub Push Protection aims to block secrets before they enter repository history; CISA’s 2025 guidance on minimum SBOM elements emphasizes associating an inventory with each software version or update. No control guarantees the absence of vulnerabilities. Together, these measures help reduce blind spots and provide evidence for release decisions."
+                },
+                "relation_to_application": "Makes security verifiable through listed controls, with named source-backed examples in the next paragraph."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A022",
+            "opportunity_id": "security",
+            "basis": "Distinguishes preventing exposure from knowing release components, preserving the no-vulnerability-guarantee condition.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Distinguishes preventing exposure from knowing release components, preserving the no-vulnerability-guarantee condition.",
+                "evidence": {
+                  "start": 10050,
+                  "end": 10487,
+                  "quote": "Preventing exposure and knowing which components a release contains are different jobs. GitHub Push Protection aims to block secrets before they enter repository history; CISA’s 2025 guidance on minimum SBOM elements emphasizes associating an inventory with each software version or update. No control guarantees the absence of vulnerabilities. Together, these measures help reduce blind spots and provide evidence for release decisions."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Distinguishes preventing exposure from knowing release components, preserving the no-vulnerability-guarantee condition.",
+                "evidence": {
+                  "start": 9640,
+                  "end": 10049,
+                  "quote": "The practical question was which controls could be verified before a release. NIST SSDF 1.1 recommends integrating security into the development life cycle; OWASP ASVS provides a basis for verifying technical application-security controls. In that spirit, DiffDocs incorporated secret scanning, SAST/DAST, upload antimalware, security headers, container hardening, SBOM generation and automated release gates."
+                },
+                "relation_to_application": "Distinguishes preventing exposure from knowing release components, preserving the no-vulnerability-guarantee condition."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "NOT_OBSERVED",
+                "finding": "No additional independent development credited in this bounded review."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A023",
+            "opportunity_id": "workflow",
+            "basis": "Defines verifiable execution tasks in concrete categories, setting up the different owner obligations.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Defines verifiable execution tasks in concrete categories, setting up the different owner obligations.",
+                "evidence": {
+                  "start": 10542,
+                  "end": 10884,
+                  "quote": "AI was particularly useful for extensive tasks with verifiable results: scaffolding, refactors, test generation, codebase search and documentation, as well as configuration, exploring alternatives and repetitive execution. It also made it easier to move between implementation and audit without assembling a separate team for each transition."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Defines verifiable execution tasks in concrete categories, setting up the different owner obligations.",
+                "evidence": {
+                  "start": 8182,
+                  "end": 8481,
+                  "quote": "Early work relied mainly on Codex inside the editor, copy-paste and manual execution. Then came Skills and MCP, followed by CLINE/ROO, code indexing with local embeddings and a multi-model strategy. The workflow evolved alongside the product, rather than being fully optimized before the work began."
+                },
+                "relation_to_application": "Defines verifiable execution tasks in concrete categories, setting up the different owner obligations."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Defines verifiable execution tasks in concrete categories, setting up the different owner obligations.",
+                "evidence": {
+                  "start": 10885,
+                  "end": 11258,
+                  "quote": "Consider the moved row from the opening again. What should the engine recognize as a move rather than a deletion followed by an addition? The answer affects the result the user sees. The same is true of decisions about tenant isolation, potentially malicious files, heavy-queue thresholds and release-blocking conditions. These are product, architecture and risk decisions."
+                },
+                "relation_to_application": "Defines verifiable execution tasks in concrete categories, setting up the different owner obligations."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A024",
+            "opportunity_id": "coordination",
+            "basis": "The moved-row question has a specific design consequence, and the thesis generalizes from that concrete case to ownership.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "The moved-row question has a specific design consequence, and the thesis generalizes from that concrete case to ownership.",
+                "evidence": {
+                  "start": 10885,
+                  "end": 11258,
+                  "quote": "Consider the moved row from the opening again. What should the engine recognize as a move rather than a deletion followed by an addition? The answer affects the result the user sees. The same is true of decisions about tenant isolation, potentially malicious files, heavy-queue thresholds and release-blocking conditions. These are product, architecture and risk decisions."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "The moved-row question has a specific design consequence, and the thesis generalizes from that concrete case to ownership.",
+                "evidence": {
+                  "start": 4200,
+                  "end": 4519,
+                  "quote": "Return to the date, the figure and the moved row from the beginning. In DiffDocs, green indicates added content, yellow modified content, red deleted content and blue moved content. Each color helps identify a change without reconstructing it from two documents. Deciding what the change means remains the reader’s job."
+                },
+                "relation_to_application": "The moved-row question has a specific design consequence, and the thesis generalizes from that concrete case to ownership."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "The moved-row question has a specific design consequence, and the thesis generalizes from that concrete case to ownership.",
+                "evidence": {
+                  "start": 11259,
+                  "end": 11449,
+                  "quote": "This is the distinction I find most useful in the experience: AI reduced the cost of executing decisions while increasing the value of formulating them clearly and verifying them rigorously."
+                },
+                "relation_to_application": "The moved-row question has a specific design consequence, and the thesis generalizes from that concrete case to ownership."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A025",
+            "opportunity_id": "closure",
+            "basis": "Contrasts cost of executing decisions with the value of formulating and verifying them; the closing relates this to the opening problem.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Contrasts cost of executing decisions with the value of formulating and verifying them; the closing relates this to the opening problem.",
+                "evidence": {
+                  "start": 11259,
+                  "end": 11449,
+                  "quote": "This is the distinction I find most useful in the experience: AI reduced the cost of executing decisions while increasing the value of formulating them clearly and verifying them rigorously."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Contrasts cost of executing decisions with the value of formulating and verifying them; the closing relates this to the opening problem.",
+                "evidence": {
+                  "start": 10885,
+                  "end": 11258,
+                  "quote": "Consider the moved row from the opening again. What should the engine recognize as a move rather than a deletion followed by an addition? The answer affects the result the user sees. The same is true of decisions about tenant isolation, potentially malicious files, heavy-queue thresholds and release-blocking conditions. These are product, architecture and risk decisions."
+                },
+                "relation_to_application": "Contrasts cost of executing decisions with the value of formulating and verifying them; the closing relates this to the opening problem."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Contrasts cost of executing decisions with the value of formulating and verifying them; the closing relates this to the opening problem.",
+                "evidence": {
+                  "start": 13530,
+                  "end": 14006,
+                  "quote": "The project began with a question about documents: what changed, and what does that change mean? Building the software raised a similar question about generated code: what has changed, and how do we know the result still fulfills its purpose? Who keeps the mental model, the criteria and the accountability when code becomes cheap to produce? For me, DiffDocs was one practical answer. More than the 3.5-month headline, that is the lesson worth carrying into the next project."
+                },
+                "relation_to_application": "Contrasts cost of executing decisions with the value of formulating and verifying them; the closing relates this to the opening problem."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A026",
+            "opportunity_id": "closure",
+            "basis": "States the bounds of the case in regulated, high-availability and organizational contexts.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "States the bounds of the case in regulated, high-availability and organizational contexts.",
+                "evidence": {
+                  "start": 11731,
+                  "end": 12093,
+                  "quote": "A functioning SaaS does not make this workflow a universal recipe. A regulated application, a strict availability contract, extremely sensitive data or a large organization may require more people, separation of duties and independent review. The experience expands what one technically accountable person can build without replacing the value of specialization."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "States the bounds of the case in regulated, high-availability and organizational contexts.",
+                "evidence": {
+                  "start": 11492,
+                  "end": 11730,
+                  "quote": "DiffDocs moved beyond a private experiment. In the public version described in October 2026, the browser-accessible product offered DOCX, PDF, XLSX and CSV comparison, visual results and privacy by design. Explore the product at DiffDocs."
+                },
+                "relation_to_application": "States the bounds of the case in regulated, high-availability and organizational contexts."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "NOT_OBSERVED",
+                "finding": "No additional independent development credited in this bounded review."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A027",
+            "opportunity_id": "lessons",
+            "basis": "Links reconstruction of context to lost time, logic duplication and forgotten decisions.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Links reconstruction of context to lost time, logic duplication and forgotten decisions.",
+                "evidence": {
+                  "start": 12131,
+                  "end": 12356,
+                  "quote": "1. Context is as valuable as model quality. If every task begins by reconstructing repository relationships, some of the time saved generating code is lost, and the risk of duplicating logic or forgetting decisions increases."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Links reconstruction of context to lost time, logic duplication and forgotten decisions.",
+                "evidence": {
+                  "start": 8182,
+                  "end": 8481,
+                  "quote": "Early work relied mainly on Codex inside the editor, copy-paste and manual execution. Then came Skills and MCP, followed by CLINE/ROO, code indexing with local embeddings and a multi-model strategy. The workflow evolved alongside the product, rather than being fully optimized before the work began."
+                },
+                "relation_to_application": "Links reconstruction of context to lost time, logic duplication and forgotten decisions."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "NOT_OBSERVED",
+                "finding": "No additional independent development credited in this bounded review."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A028",
+            "opportunity_id": "lessons",
+            "basis": "Defines a useful change through technical acceptance conditions; contextual link offers a relevant next reading, not a purchase.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Defines a useful change through technical acceptance conditions; contextual link offers a relevant next reading, not a purchase.",
+                "evidence": {
+                  "start": 12357,
+                  "end": 12671,
+                  "quote": "2. Speed without gates is not productivity. A quick change becomes progress only when it builds, passes tests, respects security and preserves the product contract. The distinction between completing a plan and accepting a working feature is also the subject of AI Said “Done”. The Product Had a Different Opinion."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Defines a useful change through technical acceptance conditions; contextual link offers a relevant next reading, not a purchase.",
+                "evidence": {
+                  "start": 7809,
+                  "end": 8141,
+                  "quote": "That also changes where an error can appear. An ambiguous specification can become ambiguous code very quickly; a wrong data model can spread across many files; a shallow test can approve the very behavior that needed correction. Speed contributes value when the loop connects specification, implementation, validation and evidence."
+                },
+                "relation_to_application": "Defines a useful change through technical acceptance conditions; contextual link offers a relevant next reading, not a purchase."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "NOT_OBSERVED",
+                "finding": "No additional independent development credited in this bounded review."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A029",
+            "opportunity_id": "lessons",
+            "basis": "Tool rotation is contrasted with preserving specifications, tests, observability and criteria.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Tool rotation is contrasted with preserving specifications, tests, observability and criteria.",
+                "evidence": {
+                  "start": 12672,
+                  "end": 12824,
+                  "quote": "3. Tools change; contracts survive. Editors, models and providers can rotate without losing specifications, tests, observability or acceptance criteria."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Tool rotation is contrasted with preserving specifications, tests, observability and criteria.",
+                "evidence": {
+                  "start": 8182,
+                  "end": 8481,
+                  "quote": "Early work relied mainly on Codex inside the editor, copy-paste and manual execution. Then came Skills and MCP, followed by CLINE/ROO, code indexing with local embeddings and a multi-model strategy. The workflow evolved alongside the product, rather than being fully optimized before the work began."
+                },
+                "relation_to_application": "Tool rotation is contrasted with preserving specifications, tests, observability and criteria."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "NOT_OBSERVED",
+                "finding": "No additional independent development credited in this bounded review."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A030",
+            "opportunity_id": "lessons",
+            "basis": "Backup availability is distinguished from actual continuity through movable work context.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Backup availability is distinguished from actual continuity through movable work context.",
+                "evidence": {
+                  "start": 12825,
+                  "end": 13009,
+                  "quote": "4. Provider alternatives alone do not create continuity. A backup has operational value when work and its context can move, not when it merely increases the number of available models."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Backup availability is distinguished from actual continuity through movable work context.",
+                "evidence": {
+                  "start": 8182,
+                  "end": 8481,
+                  "quote": "Early work relied mainly on Codex inside the editor, copy-paste and manual execution. Then came Skills and MCP, followed by CLINE/ROO, code indexing with local embeddings and a multi-model strategy. The workflow evolved alongside the product, rather than being fully optimized before the work began."
+                },
+                "relation_to_application": "Backup availability is distinguished from actual continuity through movable work context."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "NOT_OBSERVED",
+                "finding": "No additional independent development credited in this bounded review."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A031",
+            "opportunity_id": "lessons",
+            "basis": "Identifies the engineering decisions whose value rises when generation gets cheaper; connects to final ownership question.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "Identifies the engineering decisions whose value rises when generation gets cheaper; connects to final ownership question.",
+                "evidence": {
+                  "start": 13010,
+                  "end": 13182,
+                  "quote": "5. Human architecture remains the right bottleneck. When producing code costs less, deciding what to build, how to verify it and when not to deploy deserves more attention."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "Identifies the engineering decisions whose value rises when generation gets cheaper; connects to final ownership question.",
+                "evidence": {
+                  "start": 11259,
+                  "end": 11449,
+                  "quote": "This is the distinction I find most useful in the experience: AI reduced the cost of executing decisions while increasing the value of formulating them clearly and verifying them rigorously."
+                },
+                "relation_to_application": "Identifies the engineering decisions whose value rises when generation gets cheaper; connects to final ownership question."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "Identifies the engineering decisions whose value rises when generation gets cheaper; connects to final ownership question.",
+                "evidence": {
+                  "start": 13530,
+                  "end": 14006,
+                  "quote": "The project began with a question about documents: what changed, and what does that change mean? Building the software raised a similar question about generated code: what has changed, and how do we know the result still fulfills its purpose? Who keeps the mental model, the criteria and the accountability when code becomes cheap to produce? For me, DiffDocs was one practical answer. More than the 3.5-month headline, that is the lesson worth carrying into the next project."
+                },
+                "relation_to_application": "Identifies the engineering decisions whose value rises when generation gets cheaper; connects to final ownership question."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          },
+          {
+            "application_id": "A032",
+            "opportunity_id": "closure",
+            "basis": "The original two-question document-review motif transforms into the generated-code verification problem; closing answers the narrative with accountable ownership.",
+            "milestones": [
+              {
+                "id": "LOCAL",
+                "status": "OBSERVED",
+                "finding": "The original two-question document-review motif transforms into the generated-code verification problem; closing answers the narrative with accountable ownership.",
+                "evidence": {
+                  "start": 13530,
+                  "end": 14006,
+                  "quote": "The project began with a question about documents: what changed, and what does that change mean? Building the software raised a similar question about generated code: what has changed, and how do we know the result still fulfills its purpose? Who keeps the mental model, the criteria and the accountability when code becomes cheap to produce? For me, DiffDocs was one practical answer. More than the 3.5-month headline, that is the lesson worth carrying into the next project."
+                }
+              },
+              {
+                "id": "CONTEXT",
+                "status": "OBSERVED",
+                "finding": "The original two-question document-review motif transforms into the generated-code verification problem; closing answers the narrative with accountable ownership.",
+                "evidence": {
+                  "start": 80,
+                  "end": 560,
+                  "quote": "I did not set out to start a software company. I wanted to solve a problem I knew firsthand: comparing documents manually. Two Word files open side by side, pages to scroll through, and, in Excel, rows to check one by one. A different date in a contract, a changed figure in a specification or a moved row can alter how a document is understood. Finding the difference is only half the work; understanding what it means is the other half. That was the starting point for DiffDocs."
+                },
+                "relation_to_application": "The original two-question document-review motif transforms into the generated-code verification problem; closing answers the narrative with accountable ownership."
+              },
+              {
+                "id": "DEVELOPMENT",
+                "status": "OBSERVED",
+                "finding": "The original two-question document-review motif transforms into the generated-code verification problem; closing answers the narrative with accountable ownership.",
+                "evidence": {
+                  "start": 10885,
+                  "end": 11258,
+                  "quote": "Consider the moved row from the opening again. What should the engine recognize as a move rather than a deletion followed by an addition? The answer affects the result the user sees. The same is true of decisions about tenant isolation, potentially malicious files, heavy-queue thresholds and release-blocking conditions. These are product, architecture and risk decisions."
+                },
+                "relation_to_application": "The original two-question document-review motif transforms into the generated-code verification problem; closing answers the narrative with accountable ownership."
+              },
+              {
+                "id": "MAXIMUM",
+                "status": "NOT_OBSERVED",
+                "finding": "Full pertinent extension and source-procedure sweep not established; maximum is not credited."
+              }
+            ],
+            "extension_review": [
+              {
+                "id": "E1",
+                "status": "UNCERTAIN",
+                "finding": "Full development potential of this application not established by the bounded review."
+              }
+            ]
+          }
+        ],
+        "opportunities": [
+          {
+            "id": "opening",
+            "resolution": "MATERIALIZED",
+            "application_ids": [
+              "A001"
+            ]
+          },
+          {
+            "id": "contrast",
+            "resolution": "MATERIALIZED",
+            "application_ids": [
+              "A003",
+              "A004"
+            ]
+          },
+          {
+            "id": "boundary",
+            "resolution": "MATERIALIZED",
+            "application_ids": [
+              "A002",
+              "A014"
+            ]
+          },
+          {
+            "id": "scope",
+            "resolution": "MATERIALIZED",
+            "application_ids": [
+              "A006",
+              "A007"
+            ]
+          },
+          {
+            "id": "timeline",
+            "resolution": "MATERIALIZED",
+            "application_ids": [
+              "A009",
+              "A010"
+            ]
+          },
+          {
+            "id": "economics",
+            "resolution": "MATERIALIZED",
+            "application_ids": [
+              "A011",
+              "A012",
+              "A013"
+            ]
+          },
+          {
+            "id": "coordination",
+            "resolution": "MATERIALIZED",
+            "application_ids": [
+              "A015",
+              "A016",
+              "A017",
+              "A024"
+            ]
+          },
+          {
+            "id": "workflow",
+            "resolution": "MATERIALIZED",
+            "application_ids": [
+              "A018",
+              "A019",
+              "A023"
+            ]
+          },
+          {
+            "id": "security",
+            "resolution": "MATERIALIZED",
+            "application_ids": [
+              "A020",
+              "A021",
+              "A022"
+            ]
+          },
+          {
+            "id": "interface",
+            "resolution": "MATERIALIZED",
+            "application_ids": [
+              "A005",
+              "A008"
+            ]
+          },
+          {
+            "id": "lessons",
+            "resolution": "MATERIALIZED",
+            "application_ids": [
+              "A027",
+              "A028",
+              "A029",
+              "A030",
+              "A031"
+            ]
+          },
+          {
+            "id": "closure",
+            "resolution": "MATERIALIZED",
+            "application_ids": [
+              "A025",
+              "A026",
+              "A032"
+            ]
+          }
+        ],
+        "development": [
+          {
+            "application_id": "A001",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A002",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A003",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A004",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A005",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A006",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A007",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A008",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A009",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A010",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A011",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A012",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A013",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A014",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A015",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A016",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A017",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A018",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A019",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A020",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A021",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A022",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A023",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A024",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A025",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A026",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A027",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A028",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A029",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A030",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A031",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          },
+          {
+            "application_id": "A032",
+            "unit": "INDIVIDUAL",
+            "group_id": null
+          }
+        ]
+      }
+    }
+  },
+  "inventory": {
+    "kind": "PRE_DRAFT",
+    "scope": "A05 nonfiction bilingual engineering case study. Reader: SaaS builders, engineers and architecture leads comparing AI-assisted development workflows. Purpose: enjoy reading and understand which work AI accelerated, which remained accountable to an engineer and why coordination changed. Preserve first-person authorial voice where supported by original, every material claim and reference, 3.5 months, approx USD 140 incremental cash, BLS salary scenario USD 250840, comparison study context, seven work blocks, stack sequence, tenant isolation, security label internal not certification, four color meanings, five lessons, product historical boundary, limits of generalization. Retain all original link destinations. No commercial pressure, no invented event, current product claim, clinical claim or guaranteed productivity. Editorial sequence: concrete document-change problem, visible/invisible scope, timeline and economics, coordination, workflow evolution and evidence, safety, interface, lessons and conclusion. Use natural nonliteral bilingual adaptation. Preserve the visual layout and translation toggle.",
+    "functions": {
+      "opening": {
+        "id": "opening",
+        "extensions": [
+          {
+            "id": "E1",
+            "function": "opening",
+            "criterion": "Establish concrete document comparison stakes and reader relevance; resolve opening image later."
+          }
+        ]
+      },
+      "contrast": {
+        "id": "contrast",
+        "extensions": [
+          {
+            "id": "E1",
+            "function": "contrast",
+            "criterion": "Interpret conflicting productivity studies by task and expertise; connect to case without universal extrapolation."
+          }
+        ]
+      },
+      "boundary": {
+        "id": "boundary",
+        "extensions": [
+          {
+            "id": "E1",
+            "function": "boundary",
+            "criterion": "Separate elapsed time, incremental cash and total economic cost; make scenario and exclusions legible."
+          }
+        ]
+      },
+      "scope": {
+        "id": "scope",
+        "extensions": [
+          {
+            "id": "E1",
+            "function": "scope",
+            "criterion": "Connect visible comparison and invisible operating system responsibilities; preserve seven components."
+          }
+        ]
+      },
+      "timeline": {
+        "id": "timeline",
+        "extensions": [
+          {
+            "id": "E1",
+            "function": "timeline",
+            "criterion": "Explain overlapping rather than linear phases; clarify why worker/billing decisions matter."
+          }
+        ]
+      },
+      "economics": {
+        "id": "economics",
+        "extensions": [
+          {
+            "id": "E1",
+            "function": "economics",
+            "criterion": "Clarify scenario arithmetic, assumptions and comparison limits; keep staffing advantages and accountability."
+          }
+        ]
+      },
+      "coordination": {
+        "id": "coordination",
+        "extensions": [
+          {
+            "id": "E1",
+            "function": "coordination",
+            "criterion": "Show handoff mechanics, consequences of ambiguity, and accountable owner; avoid universal superiority."
+          }
+        ]
+      },
+      "workflow": {
+        "id": "workflow",
+        "extensions": [
+          {
+            "id": "E1",
+            "function": "workflow",
+            "criterion": "Trace tool evolution to transferable functions and their relation to evidence."
+          }
+        ]
+      },
+      "security": {
+        "id": "security",
+        "extensions": [
+          {
+            "id": "E1",
+            "function": "security",
+            "criterion": "Connect concrete risk to safeguards, SSDF/ASVS, provenance and non-certification."
+          }
+        ]
+      },
+      "interface": {
+        "id": "interface",
+        "extensions": [
+          {
+            "id": "E1",
+            "function": "interface",
+            "criterion": "Return to document changes and four-color semantics; retain reader decision role."
+          }
+        ]
+      },
+      "lessons": {
+        "id": "lessons",
+        "extensions": [
+          {
+            "id": "E1",
+            "function": "lessons",
+            "criterion": "Synthesize five transferable distinctions with concrete case grounding and nonredundant value."
+          }
+        ]
+      },
+      "closure": {
+        "id": "closure",
+        "extensions": [
+          {
+            "id": "E1",
+            "function": "closure",
+            "criterion": "Answer central question, preserve applicability limits, memorable conclusion."
+          }
+        ]
+      }
+    },
+    "inventory_sha256": "1c5a4d81baf557924a53dff8f7c229a5048f2f9a6c875a2fc0e215fb17b24dfe"
+  },
+  "legacy": {
+    "density": 1.5473887814313345,
+    "editorial_occurrences": 32,
+    "exploitation": {
+      "materialized": 12,
+      "planned": 12
+    }
+  },
+  "measurement": {
+    "model": "NLP_MEASUREMENT_V2",
+    "development": {
+      "interval": [
+        68.75,
+        68.75
+      ],
+      "midpoint": 68.75,
+      "grouped_interval": [
+        68.75,
+        68.75
+      ],
+      "occurrences": [
+        {
+          "application_id": "A001",
+          "opportunity_id": "opening",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "The documented personal reason for starting the project is distinguished from founding a software company; the concrete review burden and later visual example sustain the opening.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A002",
+          "opportunity_id": "boundary",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Elapsed time and external cash are separated up front, with a promise to explain economic cost; later comparison explicitly resolves it.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A003",
+          "opportunity_id": "contrast",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Two apparently contradictory study findings invite interpretation by context; the later return resolves the tension without claiming general causality.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A004",
+          "opportunity_id": "contrast",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Separates bounded task and mature repository contexts and frames clear ownership as a conditional case interpretation.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A005",
+          "opportunity_id": "interface",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "The two document-review questions are separated; the four colors answer the identification problem while meaning remains human.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A006",
+          "opportunity_id": "scope",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Necessary comparison engine versus sufficient operating SaaS is made concrete with user actions and operational responsibilities; tenant access illustrates the gap.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A007",
+          "opportunity_id": "scope",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Recognizing identity is contrasted with authorization to resources; later owner decisions include tenant isolation.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A008",
+          "opportunity_id": "interface",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Decomposes four visible steps into hidden obligations and their relevance to simplicity; returns to the actual outcome signals.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A009",
+          "opportunity_id": "timeline",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "A calendar duration is distinguished from sequential phases; two concrete dependencies explain overlapping work.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A010",
+          "opportunity_id": "timeline",
+          "interval": [
+            50,
+            50
+          ],
+          "basis": "Different XLSX workloads and recoverable billing events instantiate dependencies; no maximum credited without separate extension review.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A011",
+          "opportunity_id": "economics",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "The economic question raised near the opening is answered by a transparent staffing scenario, not a sales claim.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A012",
+          "opportunity_id": "economics",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Adds explicit reproducible arithmetic to the existing wage scenario; the next paragraph separates scenario and quote.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A013",
+          "opportunity_id": "economics",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "The scenario explains distributed responsibilities, not agency price or guaranteed schedule; coordination explains why it is informative.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A014",
+          "opportunity_id": "boundary",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Makes the invalid subtraction explicit: actual external cash and hypothetical salary-equivalent cost cannot be treated as measured savings.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A015",
+          "opportunity_id": "coordination",
+          "interval": [
+            50,
+            50
+          ],
+          "basis": "Presents real team benefits and the transfer of context, preserving alternatives rather than declaring agents superior.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A016",
+          "opportunity_id": "coordination",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Shows coordination changing from human handoffs to explicit artifacts; failure examples test what happens when those artifacts are insufficient.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A017",
+          "opportunity_id": "coordination",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Three parallel failure paths connect specification, model and test defects to the need for explicit owner decisions.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A018",
+          "opportunity_id": "workflow",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Actual temporal sequence of tools shows the workflow evolved during work, not as a prerequisite; later interpretation focuses on capabilities.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A019",
+          "opportunity_id": "workflow",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Shifts attention from tool names to transferable functions; connects those to context-specific productivity.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A020",
+          "opportunity_id": "security",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Separates internal work classification from certification and gives the actual control set and concrete operational examples.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A021",
+          "opportunity_id": "security",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Makes security verifiable through listed controls, with named source-backed examples in the next paragraph.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A022",
+          "opportunity_id": "security",
+          "interval": [
+            50,
+            50
+          ],
+          "basis": "Distinguishes preventing exposure from knowing release components, preserving the no-vulnerability-guarantee condition.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A023",
+          "opportunity_id": "workflow",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Defines verifiable execution tasks in concrete categories, setting up the different owner obligations.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A024",
+          "opportunity_id": "coordination",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "The moved-row question has a specific design consequence, and the thesis generalizes from that concrete case to ownership.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A025",
+          "opportunity_id": "closure",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Contrasts cost of executing decisions with the value of formulating and verifying them; the closing relates this to the opening problem.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A026",
+          "opportunity_id": "closure",
+          "interval": [
+            50,
+            50
+          ],
+          "basis": "States the bounds of the case in regulated, high-availability and organizational contexts.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A027",
+          "opportunity_id": "lessons",
+          "interval": [
+            50,
+            50
+          ],
+          "basis": "Links reconstruction of context to lost time, logic duplication and forgotten decisions.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A028",
+          "opportunity_id": "lessons",
+          "interval": [
+            50,
+            50
+          ],
+          "basis": "Defines a useful change through technical acceptance conditions; contextual link offers a relevant next reading, not a purchase.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A029",
+          "opportunity_id": "lessons",
+          "interval": [
+            50,
+            50
+          ],
+          "basis": "Tool rotation is contrasted with preserving specifications, tests, observability and criteria.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A030",
+          "opportunity_id": "lessons",
+          "interval": [
+            50,
+            50
+          ],
+          "basis": "Backup availability is distinguished from actual continuity through movable work context.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A031",
+          "opportunity_id": "lessons",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "Identifies the engineering decisions whose value rises when generation gets cheaper; connects to final ownership question.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        },
+        {
+          "application_id": "A032",
+          "opportunity_id": "closure",
+          "interval": [
+            75,
+            75
+          ],
+          "basis": "The original two-question document-review motif transforms into the generated-code verification problem; closing answers the narrative with accountable ownership.",
+          "remaining_extensions": [],
+          "uncertain_extensions": [
+            "E1"
+          ]
+        }
+      ],
+      "basis": "Mean of anchored ordinal milestones; grouped construction sensitivity shown separately. Not proportion of source steps or semantic certification."
+    },
+    "exploitation": {
+      "percent": 100.0,
+      "materialized": 12,
+      "planned": 12,
+      "denominator_provenance": "PRE_DRAFT",
+      "inventory_sha256": "1c5a4d81baf557924a53dff8f7c229a5048f2f9a6c875a2fc0e215fb17b24dfe",
+      "original_author_exploitation": null,
+      "retrospective_coverage_percent": null,
+      "basis": "Fixed pre-draft relevant functions, not selected mechanisms or catalog percentage."
+    },
+    "inference": {
+      "model": "OWNER_CENTERS_NONCOMPENSATORY_INTERVAL_SUPPORT_V1",
+      "triangle_width": 2,
+      "intervals": {
+        "D": [
+          1.5473887814313345,
+          1.5473887814313345
+        ],
+        "T": [
+          68.75,
+          68.75
+        ],
+        "U": [
+          100.0,
+          100.0
+        ]
+      },
+      "axes": {
+        "D": {
+          "lower": {
+            "1": 0.2105093488,
+            "2": 0.7105093488,
+            "3": 0.7894906512,
+            "4": 0.2894906512,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0
+          },
+          "upper": {
+            "1": 0.2105093488,
+            "2": 0.7105093488,
+            "3": 0.7894906512,
+            "4": 0.2894906512,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0,
+            "10": 0
+          }
+        },
+        "T": {
+          "lower": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0.0625,
+            "6": 0.5625,
+            "7": 0.9375,
+            "8": 0.4375,
+            "9": 0,
+            "10": 0
+          },
+          "upper": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0.0625,
+            "6": 0.5625,
+            "7": 0.9375,
+            "8": 0.4375,
+            "9": 0,
+            "10": 0
+          }
+        },
+        "U": {
+          "lower": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0.5,
+            "10": 1.0
+          },
+          "upper": {
+            "1": 0,
+            "2": 0,
+            "3": 0,
+            "4": 0,
+            "5": 0,
+            "6": 0,
+            "7": 0,
+            "8": 0,
+            "9": 0.5,
+            "10": 1.0
+          }
+        }
+      },
+      "axis_midpoints": {
+        "D": {
+          "1": 0.2105093488,
+          "2": 0.7105093488,
+          "3": 0.7894906512,
+          "4": 0.2894906512,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0
+        },
+        "T": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0.0625,
+          "6": 0.5625,
+          "7": 0.9375,
+          "8": 0.4375,
+          "9": 0,
+          "10": 0
+        },
+        "U": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0.5,
+          "10": 1.0
+        }
+      },
+      "axis_peaks": {
+        "D": [
+          3
+        ],
+        "T": [
+          7
+        ],
+        "U": [
+          10
+        ]
+      },
+      "support_by_axis": {
+        "D": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "T": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "U": [
+          9,
+          10
+        ]
+      },
+      "missing_axes": [],
+      "discordance": true,
+      "modal_divergence": true,
+      "joint": {
+        "lower": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0
+        },
+        "upper": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0
+        },
+        "midpoint": {
+          "1": 0,
+          "2": 0,
+          "3": 0,
+          "4": 0,
+          "5": 0,
+          "6": 0,
+          "7": 0,
+          "8": 0,
+          "9": 0,
+          "10": 0
+        }
+      },
+      "compatible_levels": [],
+      "compatible_range": null,
+      "preferred_level": null,
+      "status": "DISCORDANT",
+      "comparison_models": {
+        "strict_midpoint_peaks": [],
+        "arithmetic_consensus_peaks": [
+          10
+        ],
+        "minimax_closest_levels": [
+          6
+        ],
+        "minimax_distance": 4,
+        "arithmetic_scores": {
+          "1": 0.07016978293333333,
+          "2": 0.23683644960000003,
+          "3": 0.2631635504,
+          "4": 0.09649688373333333,
+          "5": 0.020833333333333332,
+          "6": 0.1875,
+          "7": 0.3125,
+          "8": 0.14583333333333334,
+          "9": 0.16666666666666666,
+          "10": 0.3333333333333333
+        }
+      },
+      "confidence_basis": "Partial or conflicting/overlapping evidence; no single achieved level certified",
+      "certification": "NOT_CERTIFIED"
+    },
+    "inventory_sha256": "1c5a4d81baf557924a53dff8f7c229a5048f2f9a6c875a2fc0e215fb17b24dfe"
+  },
+  "qualification": "Conservative host review of distinct passages, not exhaustive selection, source-step coverage, native radiography or independent semantic certification. U contextual coverage only; D is an observed sample lower bound, T only annotated applications. No maximum or target certification."
+}

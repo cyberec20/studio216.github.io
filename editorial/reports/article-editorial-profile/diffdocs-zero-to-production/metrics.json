@@ -1,0 +1,54 @@
+[
+  {
+    "language": "es",
+    "phase": "original",
+    "words": 2152,
+    "occurrences": 30,
+    "D_observed_lower_bound": 1.3940520446096654,
+    "T_reviewed_sample": 67.5,
+    "U_contextual_functions_covered": 12,
+    "U_contextual_functions_total": 12,
+    "original_author_U": null,
+    "global_inference": "NOT_ESTABLISHED",
+    "sample_native_inference": "DISCORDANT"
+  },
+  {
+    "language": "es",
+    "phase": "candidate",
+    "words": 2236,
+    "occurrences": 32,
+    "D_observed_lower_bound": 1.4311270125223614,
+    "T_reviewed_sample": 68.75,
+    "U_contextual_functions_covered": 12,
+    "U_contextual_functions_total": 12,
+    "original_author_U": null,
+    "global_inference": "NOT_ESTABLISHED",
+    "sample_native_inference": "DISCORDANT"
+  },
+  {
+    "language": "en",
+    "phase": "original",
+    "words": 1987,
+    "occurrences": 30,
+    "D_observed_lower_bound": 1.509813789632612,
+    "T_reviewed_sample": 67.5,
+    "U_contextual_functions_covered": 12,
+    "U_contextual_functions_total": 12,
+    "original_author_U": null,
+    "global_inference": "NOT_ESTABLISHED",
+    "sample_native_inference": "DISCORDANT"
+  },
+  {
+    "language": "en",
+    "phase": "candidate",
+    "words": 2068,
+    "occurrences": 32,
+    "D_observed_lower_bound": 1.5473887814313345,
+    "T_reviewed_sample": 68.75,
+    "U_contextual_functions_covered": 12,
+    "U_contextual_functions_total": 12,
+    "original_author_U": null,
+    "global_inference": "NOT_ESTABLISHED",
+    "sample_native_inference": "DISCORDANT"
+  }
+]

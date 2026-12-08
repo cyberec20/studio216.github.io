@@ -30,17 +30,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/editorial.css">
   <link rel="stylesheet" href="/assets/css/institutional-brand.css">
+  <style>
+    .article-index-header .studio-brand-lockup img{height:48px;width:48px;object-fit:contain}
+    .article-index-header-row{max-width:72rem;margin-inline:auto;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:1rem}
+    .article-index-nav{display:flex;align-items:center;justify-content:flex-end;gap:1rem;flex-wrap:wrap;min-width:0}
+    .article-index-header .language-switch{display:inline-flex;align-items:center;gap:0;padding:.2rem;border:1px solid rgba(255,255,255,.16);border-radius:999px;white-space:nowrap;justify-self:end}
+    .article-index-header .language-switch a,.article-index-header .language-switch span{display:inline-flex;align-items:center;justify-content:center;padding:.32rem .65rem;border:0;border-radius:999px;font-size:.78rem;line-height:1.5;color:#b8c2cf;text-decoration:none}
+    .article-index-header .language-switch .active{background:rgba(99,164,255,.14);color:#dcecff}
+    .article-index-header .language-switch a:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+    @media(max-width:900px){.article-index-header{padding:12px 16px}.article-index-header-row{grid-template-columns:minmax(0,1fr) auto;gap:.5rem}.article-index-nav{grid-row:2;grid-column:1/-1;justify-content:center!important;gap:.65rem}.article-index-header .language-switch{grid-row:1;grid-column:2}.article-index-header .language-switch a,.article-index-header .language-switch span{padding:.28rem .5rem}}
+    @media(max-width:480px){.article-index-header .studio-brand-lockup img{width:44px;height:44px;object-fit:contain}}
+      @media(min-width:901px) and (max-width:1100px){.author-rail{top:9rem;max-height:calc(100vh - 10rem)}}
+  </style>
 </head>
 <body class="min-h-screen">
-  <header class="p-6 border-b border-gray-900 sticky top-0 z-50 backdrop-blur-md bg-black/70">
-    <div class="max-w-6xl mx-auto flex justify-between items-center">
+  <header class="article-index-header p-6 border-b border-gray-900 sticky top-0 z-50 backdrop-blur-md bg-black/70">
+    <div class="article-index-header-row max-w-6xl mx-auto flex justify-between items-center">
       <a href="/" aria-label="Studios 216 Home" class="studio-brand-lockup"><img src="/assets/studio_logo.jpeg" alt="Studios 216 Logo" class="h-12 w-auto rounded-md">
         <span class="studio-brand-wordmark" aria-hidden="true">STUDIOS<span class="studio-brand-wordmark__number">216</span></span></a>
-      <nav class="flex items-center gap-5 text-sm">
+      <nav class="article-index-nav flex items-center gap-5 text-sm" aria-label="Main navigation">
         <a href="/products/" class="text-gray-400 hover:text-white">Products</a>
         <a href="/about.html" class="text-gray-400 hover:text-white">About</a>
-        <a href="/articles/" class="text-white">Articles</a>
+        <a href="/articles/en/" class="text-white">Articles</a>
       </nav>
+      <div class="language-switch" aria-label="Article language"><span class="active" lang="en" aria-current="page">English</span><a href="/articles/es/la-ia-no-elimina-la-ingenieria/" lang="es" hreflang="es">Español</a></div>
     </div>
   </header>
   <main class="editorial-shell py-12">
@@ -52,7 +65,7 @@
           <p class="text-sm text-gray-400 mt-1">Founder &amp; CEO · Engineer · Author · Instructor</p>
           <div class="mt-5 space-y-2 text-sm">
             <a class="block" href="/about/founder/">About Franklin</a>
-            <a class="block" href="/articles/">Articles</a>
+            <a class="block" href="/articles/en/">Articles</a>
           </div>
           
           
@@ -62,7 +75,6 @@
       </aside>
       <article>
         <header class="mb-8">
-          <div class="language-switch"><span class="active">English</span><a href="https://studios216.com/articles/es/la-ia-no-elimina-la-ingenieria/">Español</a></div>
           <p class="mt-5 text-xs uppercase tracking-[.18em] text-blue-400">AI systems · Engineering · Software engineering · Engineering governance</p>
           <h1 class="text-4xl sm:text-5xl font-black text-white leading-tight mt-3">AI Does Not Eliminate Engineering; It Forces Engineering to Become More Explicit</h1>
           <p class="text-lg text-gray-400 mt-5">AI accelerates execution but does not eliminate engineering. Why specifications, acceptance criteria, audit, and evidence matter more than ever.</p>

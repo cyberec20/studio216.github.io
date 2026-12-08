@@ -1,0 +1,38 @@
+[
+  {
+    "skill": "hypnotic-copy",
+    "language": "es",
+    "exit": 1,
+    "output": "\n{\"status\": \"FAIL\", \"error\": \"SELECTION_REQUIRED: first run --mode prepare and classify every source-eligible rule for this context\"}\n"
+  },
+  {
+    "skill": "hypnotic-copy",
+    "language": "en",
+    "exit": 1,
+    "output": "\n{\"status\": \"FAIL\", \"error\": \"SELECTION_REQUIRED: first run --mode prepare and classify every source-eligible rule for this context\"}\n"
+  },
+  {
+    "skill": "nlp-language-engineering",
+    "language": "es",
+    "exit": 1,
+    "output": "\n{\"status\": \"FAIL\", \"error\": \"INTENSITY_REQUEST_PREPARATION_AND_REVIEW_REQUIRED\", \"ready_for_editorial_handoff\": false}\n"
+  },
+  {
+    "skill": "nlp-language-engineering",
+    "language": "en",
+    "exit": 1,
+    "output": "\n{\"status\": \"FAIL\", \"error\": \"INTENSITY_REQUEST_PREPARATION_AND_REVIEW_REQUIRED\", \"ready_for_editorial_handoff\": false}\n"
+  },
+  {
+    "skill": "revenue-marketing",
+    "language": "es",
+    "exit": 1,
+    "output": "\n{\"status\": \"FAIL\", \"error\": \"SELECTION_REQUIRED: first run --mode prepare and classify every source-eligible rule for this context\"}\n"
+  },
+  {
+    "skill": "revenue-marketing",
+    "language": "en",
+    "exit": 1,
+    "output": "\n{\"status\": \"FAIL\", \"error\": \"SELECTION_REQUIRED: first run --mode prepare and classify every source-eligible rule for this context\"}\n"
+  }
+]

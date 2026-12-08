@@ -327,7 +327,8 @@ def render_article(meta: dict, lang: str, version: dict, site: dict, promotion_c
         alt_url = public_url(alt_lang, alt_version["slug"])
         alternates.append(f'  <link rel="alternate" hreflang="{alt_lang}" href="{html.escape(alt_url)}">')
         label = "Español" if alt_lang == "es" else "English"
-        switch.append(f'<span class="active">{label}</span>' if alt_lang == lang else f'<a href="{html.escape(alt_url)}">{label}</a>')
+        alt_path = f"/articles/{alt_lang}/{alt_version['slug']}/"
+        switch.append(f'<span class="active" lang="{alt_lang}" aria-current="page">{label}</span>' if alt_lang == lang else f'<a href="{html.escape(alt_path, quote=True)}" lang="{alt_lang}" hreflang="{alt_lang}">{label}</a>')
     configured_default = str(site.get("discoverability", {}).get("article_x_default_language") or "en")
     default_lang = configured_default if configured_default in versions else next(iter(versions))
     default_url = public_url(default_lang, versions[default_lang]["slug"])
@@ -383,11 +384,14 @@ def render_article(meta: dict, lang: str, version: dict, site: dict, promotion_c
         "JSON_LD": json.dumps(json_ld, ensure_ascii=False, separators=(",", ":")),
         "NAV_ABOUT": labels["about"],
         "NAV_ARTICLES": labels["articles"],
+        "NAV_ARTICLES_URL": "/articles/" + lang + "/",
         "WRITTEN_BY": labels["written"],
         "ABOUT_FRANKLIN": labels["about_franklin"],
         "EXPLORE_LINKS": explore_links,
         "SOCIAL_LINKS": social_links,
-        "LANGUAGE_SWITCH": '<div class="language-switch">' + "".join(switch) + "</div>",
+        "LANGUAGE_SWITCH": ('<div class="language-switch" aria-label="' + ("Idioma del artículo" if lang == "es" else "Article language") + '">' + "".join(switch) + "</div>") if len(switch) > 1 else "",
+        "NAV_ARIA": "Navegación principal" if lang == "es" else "Main navigation",
+        "NAV_PRODUCTS": "Productos" if lang == "es" else "Products",
         "TOPICS": html.escape(" · ".join(version.get("topics") or [])),
         "ARTICLE_TITLE": html.escape(version["title"]),
         "ARTICLE_DESCRIPTION": html.escape(version["description"], quote=True),
@@ -469,18 +473,14 @@ def render_indexes(posts: list[dict], site: dict) -> None:
     template = INDEX_TEMPLATE.read_text(encoding="utf-8")
     hreflang_links = '<link rel="alternate" hreflang="es" href="https://studios216.com/articles/es/">\n  <link rel="alternate" hreflang="en" href="https://studios216.com/articles/en/">\n  <link rel="alternate" hreflang="x-default" href="https://studios216.com/articles/">'
     pages = [
-      (ROOT/"articles"/"index.html","en","Articles on AI, Engineering & Applied Knowledge | Studios 216","Explore bilingual articles on AI agents, software engineering, electrical engineering, data and communication, grounded in practical projects.","https://studios216.com/articles/","Ideas worth developing in full.","Long-form thinking on AI systems, engineering, software, data and communication.","","All articles","Search articles","All topics"),
+      (ROOT/"articles"/"index.html","en","Articles on AI, Engineering & Applied Knowledge | Studios 216","Explore English-language articles on AI agents, software engineering, electrical engineering, data and communication, grounded in practical projects.","https://studios216.com/articles/","Ideas worth developing in full.","Long-form thinking on AI systems, engineering, software, data and communication.","en","All articles","Search articles","All topics"),
       (ROOT/"articles"/"es"/"index.html","es","Artículos de IA e ingeniería en español | Studios 216","Artículos en español sobre agentes de IA, desarrollo de software, ingeniería eléctrica, datos y comunicación basados en proyectos reales.","https://studios216.com/articles/es/","Artículos","Ideas sobre IA, ingeniería, software, datos y comunicación, desarrolladas en profundidad.","es","Todos los artículos","Buscar artículos","Todos los temas"),
       (ROOT/"articles"/"en"/"index.html","en","English Articles on AI & Engineering | Studios 216","Read English articles on AI-assisted development, engineering, electrical calculations, data and communication, grounded in project experience.","https://studios216.com/articles/en/","Articles","Long-form ideas on AI, engineering, software, data and communication.","en","All articles","Search articles","All topics"),
     ]
     for path, lang, title, desc, canonical, heading, intro, filter_lang, all_label, search_label, topics_label in pages:
         page_posts = posts if not filter_lang else [p for p in posts if p["lang"] == filter_lang]
         page_robots = "index, follow" if page_posts else "noindex, follow"
-        language_filters = ""
-        if not filter_lang:
-            language_filters = '<div class="filter-chips" aria-label="Language filters"><button class="filter-chip active" data-lang="">All</button><button class="filter-chip" data-lang="es">Español</button><button class="filter-chip" data-lang="en">English</button></div><div class="language-switch" aria-label="Language editions"><a href="/articles/es/">Español</a><a href="/articles/en/">English</a></div>'
-        else:
-            language_filters = '<div class="language-switch"><a href="/articles/">All</a>' + ('<span class="active">Español</span><a href="/articles/en/">English</a>' if filter_lang=="es" else '<a href="/articles/es/">Español</a><span class="active">English</span>') + '</div>'
+        language_filters = '<div class="language-switch" aria-label="' + ("Idioma de los artículos" if lang == "es" else "Article language") + '">' + ('<a href="/articles/en/" lang="en" hreflang="en">English</a><span class="active" aria-current="page" lang="es">Español</span>' if lang == "es" else '<span class="active" aria-current="page" lang="en">English</span><a href="/articles/es/" lang="es" hreflang="es">Español</a>') + '</div>'
         base_url = str(site["site"]["url"]).rstrip("/")
         json_ld = {
             "@context": "https://schema.org",
@@ -511,7 +511,7 @@ def render_indexes(posts: list[dict], site: dict) -> None:
             "ROBOTS":page_robots,"CANONICAL":canonical,"HREFLANG_LINKS":hreflang_links,
             "JSON_LD":json.dumps(json_ld, ensure_ascii=False, separators=(",", ":")),
             "HEADING":html.escape(heading),"INTRO":html.escape(intro),"FILTER_LANG_JSON":json.dumps(filter_lang),
-            "LANGUAGE_FILTERS":language_filters,"SEARCH_PLACEHOLDER":html.escape(search_label,quote=True),
+            "LANGUAGE_FILTERS":language_filters,"NAV_ARIA":"Navegaci\u00f3n principal" if lang=="es" else "Main navigation","NAV_ARTICLES_URL":"/articles/"+lang+"/","NAV_ARTICLES":"Artículos" if lang=="es" else "Articles","NAV_PRODUCTS":"Productos" if lang=="es" else "Products","NAV_ABOUT":"Acerca de" if lang=="es" else "About","INDEX_EYEBROW":"Artículos de Studios216" if lang=="es" else "Studios216 Articles","FILTER_ARIA":"Filtros de artículos" if lang=="es" else "Article filters","PAGINATION_ARIA":"Páginas de artículos" if lang=="es" else "Article pages","SEARCH_PLACEHOLDER":html.escape(search_label,quote=True),
             "PREVIOUS_PAGE_LABEL":"Página anterior" if lang=="es" else "Previous page","NEXT_PAGE_LABEL":"Página siguiente" if lang=="es" else "Next page",
             "ALL_TOPICS_LABEL":html.escape(topics_label),"ALL_TOPICS_LABEL_JSON":json.dumps(topics_label, ensure_ascii=False),
             "TOPIC_OPTIONS":render_topic_options(page_posts, topics_label),

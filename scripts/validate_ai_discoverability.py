@@ -269,10 +269,13 @@ else:
             continue
         hrefs = set(re.findall(r'<a\b[^>]*href=["\']([^"\']+)["\']', read_text(path), flags=re.I))
         hub_links[key] = hrefs
+    for key, other in (("all", "es"), ("en", "es"), ("es", "en")):
+        if f"/articles/{other}/" not in hub_links.get(key, set()):
+            fail(f"Article hub {key} must expose a crawlable link to the {other} index")
     for post in posts:
         url = str(post.get("url") or "")
         lang = str(post.get("lang") or "")
-        if url and url not in hub_links.get("all", set()):
+        if url and lang == "en" and url not in hub_links.get("all", set()):
             fail(f"articles/index.html must expose a crawlable HTML link to {url}")
         if url and lang in {"es", "en"} and url not in hub_links.get(lang, set()):
             fail(f"articles/{lang}/index.html must expose a crawlable HTML link to {url}")

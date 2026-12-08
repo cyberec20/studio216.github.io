@@ -1,0 +1,127 @@
+{
+  "kind": "PRE_DRAFT",
+  "scope": "A05 nonfiction bilingual engineering case study. Reader: SaaS builders, engineers and architecture leads comparing AI-assisted development workflows. Purpose: enjoy reading and understand which work AI accelerated, which remained accountable to an engineer and why coordination changed. Preserve first-person authorial voice where supported by original, every material claim and reference, 3.5 months, approx USD 140 incremental cash, BLS salary scenario USD 250840, comparison study context, seven work blocks, stack sequence, tenant isolation, security label internal not certification, four color meanings, five lessons, product historical boundary, limits of generalization. Retain all original link destinations. No commercial pressure, no invented event, current product claim, clinical claim or guaranteed productivity. Editorial sequence: concrete document-change problem, visible/invisible scope, timeline and economics, coordination, workflow evolution and evidence, safety, interface, lessons and conclusion. Use natural nonliteral bilingual adaptation. Preserve the visual layout and translation toggle.",
+  "functions": {
+    "opening": {
+      "id": "opening",
+      "extensions": [
+        {
+          "id": "E1",
+          "function": "opening",
+          "criterion": "Establish concrete document comparison stakes and reader relevance; resolve opening image later."
+        }
+      ]
+    },
+    "contrast": {
+      "id": "contrast",
+      "extensions": [
+        {
+          "id": "E1",
+          "function": "contrast",
+          "criterion": "Interpret conflicting productivity studies by task and expertise; connect to case without universal extrapolation."
+        }
+      ]
+    },
+    "boundary": {
+      "id": "boundary",
+      "extensions": [
+        {
+          "id": "E1",
+          "function": "boundary",
+          "criterion": "Separate elapsed time, incremental cash and total economic cost; make scenario and exclusions legible."
+        }
+      ]
+    },
+    "scope": {
+      "id": "scope",
+      "extensions": [
+        {
+          "id": "E1",
+          "function": "scope",
+          "criterion": "Connect visible comparison and invisible operating system responsibilities; preserve seven components."
+        }
+      ]
+    },
+    "timeline": {
+      "id": "timeline",
+      "extensions": [
+        {
+          "id": "E1",
+          "function": "timeline",
+          "criterion": "Explain overlapping rather than linear phases; clarify why worker/billing decisions matter."
+        }
+      ]
+    },
+    "economics": {
+      "id": "economics",
+      "extensions": [
+        {
+          "id": "E1",
+          "function": "economics",
+          "criterion": "Clarify scenario arithmetic, assumptions and comparison limits; keep staffing advantages and accountability."
+        }
+      ]
+    },
+    "coordination": {
+      "id": "coordination",
+      "extensions": [
+        {
+          "id": "E1",
+          "function": "coordination",
+          "criterion": "Show handoff mechanics, consequences of ambiguity, and accountable owner; avoid universal superiority."
+        }
+      ]
+    },
+    "workflow": {
+      "id": "workflow",
+      "extensions": [
+        {
+          "id": "E1",
+          "function": "workflow",
+          "criterion": "Trace tool evolution to transferable functions and their relation to evidence."
+        }
+      ]
+    },
+    "security": {
+      "id": "security",
+      "extensions": [
+        {
+          "id": "E1",
+          "function": "security",
+          "criterion": "Connect concrete risk to safeguards, SSDF/ASVS, provenance and non-certification."
+        }
+      ]
+    },
+    "interface": {
+      "id": "interface",
+      "extensions": [
+        {
+          "id": "E1",
+          "function": "interface",
+          "criterion": "Return to document changes and four-color semantics; retain reader decision role."
+        }
+      ]
+    },
+    "lessons": {
+      "id": "lessons",
+      "extensions": [
+        {
+          "id": "E1",
+          "function": "lessons",
+          "criterion": "Synthesize five transferable distinctions with concrete case grounding and nonredundant value."
+        }
+      ]
+    },
+    "closure": {
+      "id": "closure",
+      "extensions": [
+        {
+          "id": "E1",
+          "function": "closure",
+          "criterion": "Answer central question, preserve applicability limits, memorable conclusion."
+        }
+      ]
+    }
+  },
+  "inventory_sha256": "1c5a4d81baf557924a53dff8f7c229a5048f2f9a6c875a2fc0e215fb17b24dfe"
+}

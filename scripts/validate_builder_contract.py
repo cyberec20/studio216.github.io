@@ -140,10 +140,13 @@ def validate_index_inventory() -> None:
             continue
         text = path.read_text(encoding="utf-8")
         actual = index_card_hrefs(text)
-        expected = expected_all if key == "all" else expected_by_lang[key]
+        expected = expected_by_lang["en" if key == "all" else key]
         if actual != expected:
             fail(f"{path.relative_to(ROOT)}: article card inventory/order does not match posts.json")
-        for marker in ('id="article-results-summary"', 'id="article-pagination"', 'const PAGE_SIZE=10;'):
+        other = "en" if key == "es" else "es"
+        if f'href="/articles/{other}/"' not in text:
+            fail(f"{path.relative_to(ROOT)}: missing link to alternate language index")
+        for marker in ('id="article-results-summary"', 'id="article-pagination"', 'const PAGE_SIZE=12;'):
             if marker not in text:
                 fail(f"{path.relative_to(ROOT)}: missing pagination contract marker: {marker}")
     if not errors:

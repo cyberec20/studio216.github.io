@@ -1,0 +1,146 @@
+[
+  {
+    "path": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
+    "width": 1440,
+    "destination": "/articles/en/diffdocs-3-5-months-ai-engineering/",
+    "geometry": {
+      "lang": "es",
+      "active": "es",
+      "link": "/articles/en/diffdocs-3-5-months-ai-engineering/",
+      "alternateLang": "en",
+      "switches": 1,
+      "left": 1152.515625,
+      "right": 1288.5,
+      "bottom": 50.65625,
+      "headerBottom": 56,
+      "viewport": 1425
+    },
+    "return_ok": true
+  },
+  {
+    "path": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
+    "width": 768,
+    "destination": "/articles/en/diffdocs-3-5-months-ai-engineering/",
+    "geometry": {
+      "lang": "es",
+      "active": "es",
+      "link": "/articles/en/diffdocs-3-5-months-ai-engineering/",
+      "alternateLang": "en",
+      "switches": 1,
+      "left": 602.578125,
+      "right": 729,
+      "bottom": 62.015625,
+      "headerBottom": 123.59375,
+      "viewport": 753
+    },
+    "return_ok": true
+  },
+  {
+    "path": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
+    "width": 390,
+    "destination": "/articles/en/diffdocs-3-5-months-ai-engineering/",
+    "geometry": {
+      "lang": "es",
+      "active": "es",
+      "link": "/articles/en/diffdocs-3-5-months-ai-engineering/",
+      "alternateLang": "en",
+      "switches": 1,
+      "left": 224.578125,
+      "right": 351,
+      "bottom": 60.015625,
+      "headerBottom": 114.171875,
+      "viewport": 375
+    },
+    "return_ok": true
+  },
+  {
+    "path": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
+    "width": 320,
+    "destination": "/articles/en/diffdocs-3-5-months-ai-engineering/",
+    "geometry": {
+      "lang": "es",
+      "active": "es",
+      "link": "/articles/en/diffdocs-3-5-months-ai-engineering/",
+      "alternateLang": "en",
+      "switches": 1,
+      "left": 154.578125,
+      "right": 281,
+      "bottom": 60.015625,
+      "headerBottom": 135.5625,
+      "viewport": 305
+    },
+    "return_ok": true
+  },
+  {
+    "path": "/articles/en/diffdocs-3-5-months-ai-engineering/",
+    "width": 1440,
+    "destination": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
+    "geometry": {
+      "lang": "en",
+      "active": "en",
+      "link": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
+      "alternateLang": "es",
+      "switches": 1,
+      "left": 1152.515625,
+      "right": 1288.5,
+      "bottom": 50.65625,
+      "headerBottom": 56,
+      "viewport": 1425
+    },
+    "return_ok": true
+  },
+  {
+    "path": "/articles/en/diffdocs-3-5-months-ai-engineering/",
+    "width": 768,
+    "destination": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
+    "geometry": {
+      "lang": "en",
+      "active": "en",
+      "link": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
+      "alternateLang": "es",
+      "switches": 1,
+      "left": 602.578125,
+      "right": 729,
+      "bottom": 62.015625,
+      "headerBottom": 123.59375,
+      "viewport": 753
+    },
+    "return_ok": true
+  },
+  {
+    "path": "/articles/en/diffdocs-3-5-months-ai-engineering/",
+    "width": 390,
+    "destination": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
+    "geometry": {
+      "lang": "en",
+      "active": "en",
+      "link": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
+      "alternateLang": "es",
+      "switches": 1,
+      "left": 224.578125,
+      "right": 351,
+      "bottom": 60.015625,
+      "headerBottom": 114.171875,
+      "viewport": 375
+    },
+    "return_ok": true
+  },
+  {
+    "path": "/articles/en/diffdocs-3-5-months-ai-engineering/",
+    "width": 320,
+    "destination": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
+    "geometry": {
+      "lang": "en",
+      "active": "en",
+      "link": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
+      "alternateLang": "es",
+      "switches": 1,
+      "left": 154.578125,
+      "right": 281,
+      "bottom": 60.015625,
+      "headerBottom": 114.171875,
+      "viewport": 305
+    },
+    "return_ok": true
+  }
+]
