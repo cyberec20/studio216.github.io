@@ -22,6 +22,10 @@ Authorized users can review statistics and download supported financial reports.
 
 ## Distinct financial contexts
 
-Patient payments update the financial information associated with care. A DentiTrace subscription determines the clinic's commercial access to the application. These activities serve different purposes.
+Patient payments update the financial information associated with care, while a DentiTrace subscription determines the clinic's commercial access to the application.
 
 See [clinic and account management](clinic-and-account.md) and [documents and history](documents-and-history.md).
+
+## Example: tracking a balance
+
+Suppose a fictional treatment estimate is 200 currency units and two recorded payments are 50 and 30. With no other adjustments, subtract the recorded payments from the estimate: 200 − 50 − 30 = 120 currency units outstanding. This is an arithmetic illustration, not a price quote or fiscal invoice. Check the actual plan, currency, payment records and applicable fiscal settings before interpreting a balance.

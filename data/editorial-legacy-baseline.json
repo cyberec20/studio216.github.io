@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "df9d80d34f40335cb8ae1ca105b9d6cee35c31a8",
+  "versions": {
+    "after-8901-commands/es": "946fc474eb98e39e96edd30a3e732bb102f890de154de5cb59d39aa90c09b27c",
+    "after-8901-commands/en": "c2079b2aa1364af832e7554e38269226bd23228298b4374dc374322931a6c936",
+    "ai-does-not-eliminate-engineering/es": "0ff7ea33e00a9e9252c090a3d5d8f39c1b33d03e0361db36b044144ebb4e347f",
+    "ai-does-not-eliminate-engineering/en": "cde7387623a1982bb06f215d0a531580e33dda90e93ae54845a166b84c00ae81",
+    "ai-said-done/es": "847dc7d9c1942f4b9b45ff434f2e0df5e214e3d1b130593af3d838b397f25666",
+    "ai-said-done/en": "6178ae61806cc4dbcd1ca44d67a98c716546ebc1b6d55d9be83cb65500ba0942",
+    "delegating-too-much-to-ai-black-screen/es": "4ac9b1f4d439c080cb06c80726219d6159627d07c5ce0f8f67bc91d72a5c92dd",
+    "delegating-too-much-to-ai-black-screen/en": "1c62d3ce56fcc9370fa3165ea27358d7816d7f55f56974c5f65874dba598ef81",
+    "do-we-really-need-another-agent/es": "58cacc4b1a3e462452e7f040611b186d6cf4bb244a820d4060e22c3ee689317d",
+    "do-we-really-need-another-agent/en": "9588f15a6e6f25dfd0d76b9f491c1389b0b8cbb7c786da2947b3a7fe96cde27b",
+    "from-idea-to-functional-product/es": "e2a35b83f366f2a4c045a844dfbdd7fd1cbca3672b36bb81fbd907ed05a5b3b0",
+    "from-idea-to-functional-product/en": "03a6d33a783da783775a36018bfa43e72de184d184842648906b7da35c19870e",
+    "local-ai-engineering-lab/es": "e60cb07bcd71ea836c49312c2315a2153ed071816dbd800b1901832a2751a130",
+    "local-ai-engineering-lab/en": "c5fab86d5a211854847a67cdf3a8d130def28f7dbdb1afc69c4b0df03dc053ce",
+    "more-agents-or-better-specifications/es": "4ff92e90d64608f12f4365e8fabbbd8eb4a8d539bba484fe127199cc6df059c4",
+    "more-agents-or-better-specifications/en": "a8cd08cf99d348b958acce9435a0d924afbfe65faa08dd9e93ab555fbda5c604",
+    "power-triangle-bidirectional/es": "e05e06848ef24367d56f8ea1d0e84bf896e168b4a9e166af7d319037bf59faf2",
+    "power-triangle-bidirectional/en": "04a5f6160fa522c05f4962ff9b36428445822067dc74bc95cf1f18feefa348a2",
+    "working-with-ai/es": "9812b04892dd7c3cdc373660d0881e27b83fdb46a489c1094422d109c72b0e52",
+    "working-with-ai/en": "62c0fb49f18858712f9a91b23eccb5ed2b5b11566c5de2546ff1f7fa34f89a85"
+  }
+}

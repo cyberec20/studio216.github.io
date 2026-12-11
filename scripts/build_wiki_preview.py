@@ -17,6 +17,7 @@ from urllib.parse import urlsplit, unquote
 
 import markdown
 from wiki_projects import PROJECTS, APPROVED_PROJECTS, WATTSWISE_CANDIDATE, check_projects
+from wiki_locales import locales, prefix, shell, translate, switch
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "content/wiki/assets"
@@ -39,8 +40,8 @@ def project_order(project): return ORDER if project=="dentitrace" else WATTSWISE
 
 def esc(s): return html.escape(str(s), quote=True)
 def sha(b): return hashlib.sha256(b).hexdigest()
-def url(key, project="dentitrace"):
-    return "/wiki/"+project+"/" + (key[:-len("index.md")] if key.endswith("index.md") else key[:-3] + ".html")
+def url(key, project="dentitrace", locale="en"):
+    return prefix(locale)+project+"/" + (key[:-len("index.md")] if key.endswith("index.md") else key[:-3] + ".html")
 
 def headings(tokens):
     for tok in tokens:
@@ -49,7 +50,8 @@ def headings(tokens):
 
 def rows(text, header):
     lines = text.splitlines()
-    ix = next(i for i, line in enumerate(lines) if line.startswith(header))
+    localized={"| Component | Responsibility":"| Componente | Responsabilidad","| Stage | Human responsibility":"| Etapa | Responsabilidad humana","| Period | Documented evolution":"| Período | Evolución documentada","| Measure | Reference v1.0.1":"| Medida | Referencia v1.0.1"}
+    ix=next(i for i,line in enumerate(lines) if line.startswith(header) or line.startswith(localized.get(header,header)))
     result = []
     for line in lines[ix+2:]:
         if not line.startswith("|"): break
@@ -57,9 +59,11 @@ def rows(text, header):
     if not result: raise ValueError("Expected source table rows")
     return result
 
-def load_documents(project="dentitrace"):
+def load_documents(project="dentitrace", locale="en"):
     if project not in PROJECTS: raise ValueError("Unknown project")
-    SOURCE=project_source(project)
+    if locale not in locales(project): raise ValueError("Unregistered Wiki locale")
+    SOURCE=project_source(project) if locale=="en" else ROOT/"content/wiki/locales"/locale/project
+    reference=load_documents(project) if locale!="en" else None
     keys = ["index.md"] + [f"{g}/{n}.md" for g, names in project_order(project).items() for n in names]
     if set(keys) != {p.relative_to(SOURCE).as_posix() for p in SOURCE.rglob("*.md")}:
         raise ValueError("Wiki navigation and source inventory differ")
@@ -73,13 +77,20 @@ def load_documents(project="dentitrace"):
         # Canonical documents are Markdown, not arbitrary executable HTML.
         if re.search(r"<\s*/?\s*[a-zA-Z][\w:-]*(?:\s|/?>)", text):
             raise ValueError(f"Raw HTML prohibited: {key}")
-        md = markdown.Markdown(extensions=["tables", "fenced_code", "toc"],
-                              extension_configs={"toc": {"permalink": False}})
-        body = md.convert(text)
-        hs = list(headings(md.toc_tokens))
+        toc_config={"permalink":False}
+        if reference:
+            original=reference[key]["headings"]
+            anchors=iter([h["id"] for h in original])
+            # The document identity and original anchor IDs are stable across languages.
+            toc_config["slugify"]=lambda value,separator:next(anchors)
+        md=markdown.Markdown(extensions=["tables","fenced_code","toc"],extension_configs={"toc":toc_config})
+        body=md.convert(text)
+        hs=list(headings(md.toc_tokens))
+        if reference and [(h["id"],h["level"]) for h in hs]!=[(h["id"],h["level"]) for h in original]:
+            raise ValueError("Translated heading identity mismatch: "+project+":"+key)
         if not hs or hs[0]["level"] != 1:
             raise ValueError(f"Missing page title: {key}")
-        docs[key] = {"key": key, "project": project, "url": url(key,project), "title": hs[0]["title"], "headings": hs,
+        docs[key] = {"key": key, "project": project, "url": url(key,project,locale), "locale":locale, "title": hs[0]["title"], "headings": hs,
                      "text": text, "body": body, "sha256": sha(raw), "group": key.split("/")[0] if "/" in key else "home"}
     return docs
 
@@ -204,14 +215,14 @@ def chart(doc):
 
 def hero(docs):
     info=PROJECTS[docs["index.md"]["project"]]
-    cards = [("01","The Product",info["perspective"],"docs/product-overview.md"),
-             ("02","The Decisions","Design rationale and trade-offs","decisions/index.md"),
-             ("03","The Engineering","Human direction, verification and evidence","engineering/index.md")]
+    cards = [("01","Use the product","Practical guides and tasks","docs/getting-started.md"),
+             ("02","Understand the decisions","Design rationale and trade-offs","decisions/index.md"),
+             ("03","Explore engineering evidence","Human direction, verification and cases","engineering/index.md")]
     return '<section class="hero"><p class="kicker">Project portfolio / '+esc(info["name"])+'</p><p class="lead">'+("Explore the released product, the choices behind it, and the human-led engineering process." if docs["index.md"]["project"]=="dentitrace" else "Explore the electrical calculation tools, the choices behind them, and the human-led engineering process.")+'</p><div class="perspectives">'+''.join(f'<a class="perspective" href="{esc(docs[k]["url"])}"><span class="number">{n}</span><strong>{esc(t)}</strong><small>{esc(s)}</small></a>' for n,t,s,k in cards)+'</div><div class="stats">'+''.join(f'<div><strong>{n}</strong><span>{esc(t)}</span></div>' for n,t in [(len(docs),"Documents"),(len(record_links(docs,"D")),"Design decisions"),(len(record_links(docs,"C")),"Case studies")])+'</div></section>'
 
-def generate_project(dest, project, template):
+def generate_project(dest, project, template, locale="en", variants=("en",)):
     info=PROJECTS[project]
-    docs=load_documents(project)
+    docs=load_documents(project,locale)
     footer_links="".join('<a href="'+esc(info["product_url"]+suffix)+'">'+esc(label)+'</a>' for label,suffix in info["footer"])
     search = []
     keys = list(docs)
@@ -219,7 +230,9 @@ def generate_project(dest, project, template):
         hs=doc["headings"]
         body=rewrite_links(doc,docs)
         feature=""
-        if key=="index.md":feature=hero(docs)+featured(docs)
+        if key=="index.md":
+            feature=hero(docs)
+            body+=shell(featured(docs),locale)
         elif key=="decisions/index.md":feature=record_index(docs,"D")
         elif key=="engineering/index.md":feature=record_index(docs,"C")
         elif key=="docs/architecture.md":feature=architecture(doc)
@@ -228,10 +241,10 @@ def generate_project(dest, project, template):
         elif key=="engineering/case-studies.md" and project=="dentitrace":
             # The comparison belongs to C06, not to the first case on the page.
             anchor=next(h["id"] for h in hs if h["title"].startswith("C06 "))
-            body,n=re.subn(r'(<h2 id="'+re.escape(anchor)+r'">.*?</h2>)',lambda m:m[1]+chart(doc),body,count=1)
+            body,n=re.subn(r'(<h2 id="'+re.escape(anchor)+r'">.*?</h2>)',lambda m:m[1]+shell(chart(doc),locale),body,count=1)
             if n!=1:raise ValueError("Missing C06 chart anchor")
         # Insert after first H1, keeping a single page title.
-        if feature:body=re.sub(r"(</h1>)",lambda m:m[1]+feature,body,count=1)
+        if feature:body=re.sub(r"(</h1>)",lambda m:m[1]+shell(feature,locale),body,count=1)
         breadcrumb=a(docs["index.md"],info["name"]+" Wiki")
         if doc["group"] in GROUPS:
             group=doc["group"]
@@ -239,7 +252,15 @@ def generate_project(dest, project, template):
             breadcrumb+=a(docs[group+"/index.md"],GROUPS[group]) if group!="docs" and key!=group+"/index.md" else esc(GROUPS[group])
         toc="".join(f'<a class="{"sub" if h["level"]>2 else ""}" href="#{esc(h["id"])}">{esc(h["title"])}</a>' for h in hs[1:])
         pager='<nav class="pager" aria-label="Adjacent documents">'+(a(docs[keys[i-1]],"← "+docs[keys[i-1]]["title"]) if i else "<span></span>")+(a(docs[keys[i+1]],docs[keys[i+1]]["title"]+" →") if i+1<len(keys) else "")+"</nav>"
-        page=template.substitute(title=esc(doc["title"]),description=esc(info["name"]+" project wiki: "+doc["title"]),project=project,project_name=esc(info["name"]),version=esc(info["version"]),preview_logo=esc(info["preview_logo"]),header_url=esc(info.get("install_url",info["product_url"])),header_label=esc(info.get("install_label","Open "+info["name"])),footer_links=footer_links,navigation=nav(docs,key),breadcrumbs=breadcrumb,hero="",body=body,toc=toc,pager=pager)
+        template_text=template.template.replace('<html lang="en">','<html lang="'+locale+'">').replace('/wiki/$project/search-index.js',prefix(locale)+'$project/search-index.js')
+        # Localize static template labels before adding already translated authored content.
+        if locale!="en":
+            template_text=shell(template_text,locale).replace("All rights reserved.","Todos los derechos reservados.")
+        localized_template=Template(template_text)
+        page=localized_template.substitute(title=esc(doc["title"]),description=esc(info["name"]+" project wiki: "+doc["title"]),project=project,project_name=esc(info["name"]),version=esc(translate(info["version"],locale)),preview_logo=esc(info["preview_logo"]),header_url=esc(info.get("install_url",info["product_url"])),header_label=esc(translate(info.get("install_label","Open "+info["name"]),locale)),footer_links=shell(footer_links,locale),navigation=shell(nav(docs,key),locale),breadcrumbs=shell(breadcrumb,locale),hero="",body=body,toc=toc,pager=shell(pager,locale))
+        if locale!="en":
+            page=page.replace('aria-label="Scrollable table"','aria-label="Tabla desplazable"').replace('aria-label="Permanent link to this section"','aria-label="Enlace permanente a esta sección"')
+        page=page.replace("</nav></div></header>","</nav>"+switch(doc["url"],locale,variants)+"</div></header>",1)
         relative=doc["url"].lstrip("/")
         target=dest/relative
         if relative.endswith("/"):target=target/"index.html"
@@ -252,11 +273,11 @@ def generate_project(dest, project, template):
             search.append({"title":h["title"],"page":doc["title"],"text":h["title"]+" "+chunk,
                            "url":doc["url"]+"#"+h["id"]})
     js=json.dumps(search,ensure_ascii=True,separators=(",",":"))
-    (dest/"wiki"/project/"search-index.js").write_text("window.WIKI_SEARCH="+js+";\n",encoding="utf8",newline="\n")
+    (dest/prefix(locale).lstrip("/")/project/"search-index.js").write_text("window.WIKI_SEARCH="+js+";\n",encoding="utf8",newline="\n")
     print(f"Generated {info['name']}: {len(docs)} documents, {len(search)} searchable sections, {len(record_links(docs,'D'))} decisions and {len(record_links(docs,'C'))} cases.")
     return docs
 
-def generate(destination, review_manifest=None, projects=APPROVED_PROJECTS):
+def generate(destination, review_manifest=None, projects=APPROVED_PROJECTS, publication=False):
     projects=check_projects(projects)
     dest=destination.resolve()
     if dest==ROOT or dest.is_relative_to(ROOT) or ROOT.is_relative_to(dest):
@@ -271,7 +292,7 @@ def generate(destination, review_manifest=None, projects=APPROVED_PROJECTS):
     for src,name in assets:
         if src.is_symlink(): raise ValueError("Unsafe asset")
         shutil.copyfile(src,dest/"wiki/assets"/name)
-    rendered=[generate_project(dest,p,template) for p in projects]
+    rendered=[generate_project(dest,p,template,l,locales(p,publication)) for p in projects for l in locales(p,publication)]
     links="".join('<p><a href="/wiki/'+p+'/">'+esc(PROJECTS[p]["name"])+' \u2014 product and engineering</a></p>' for p in projects)
     (dest/"wiki/index.html").write_text('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Studios 216 Wiki</title><link rel="stylesheet" href="/wiki/assets/wiki.css"><main style="padding:24px"><h1>Studios 216 Project Wiki</h1>'+links+'</main></html>',encoding="utf8",newline="\n")
     (dest/"robots.txt").write_text("User-agent: *\nDisallow: /\n",encoding="utf8",newline="\n")

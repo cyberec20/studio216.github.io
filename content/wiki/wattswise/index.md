@@ -4,7 +4,22 @@
 
 WattsWise is an electrical engineering calculator designed around recurring calculations rather than isolated formula screens. It carries electrical context between related tools and retains a local calculation session. This wiki explains the implemented model, its boundaries, and the decisions behind its development.
 
-For a technical portfolio review, begin with the featured decisions and cases above. For practical use, start with the calculation tools or the getting-started guide.
+For a technical portfolio review, begin with the decisions and engineering cases linked below. For practical use, start with the calculation tools or the getting-started guide.
+
+
+## Start with the calculation you need
+
+| Question | Guide |
+| --- | --- |
+| What are the relationships between power, current and power factor? | [Power and current](docs/power-and-current.md) · [Power factor correction](docs/power-factor-correction.md) |
+| What voltage loss or simplified source fault current should I estimate? | [Voltage drop](docs/voltage-drop.md) · [Short circuit](docs/short-circuit.md) |
+| What conductor reference and conduit occupancy do I need? | [Conductors](docs/conductors.md) · [Conduit fill](docs/conduit-fill.md) |
+| How do I interpret energy, insulation or current imbalance calculations? | [Energy](docs/energy-consumption.md) · [Insulation](docs/insulation-diagnostics.md) · [Imbalance](docs/three-phase-imbalance.md) |
+| How do I begin or resume a calculation session? | [Getting started](docs/getting-started.md) · [Projects and access](docs/projects-and-access.md) |
+
+## Understand the engineering
+
+The [calculation architecture decisions](decisions/calculation-architecture.md) explain why modules share context but retain their own mathematical relationships. [Engineering cases](engineering/case-studies.md) show the decisions and verification behind this approach. The guides describe calculation support, not a complete electrical design or compliance assessment.
 
 | Topic | What you will learn |
 | --- | --- |

@@ -27,10 +27,10 @@
     "en": {
       "slug": "diffdocs-3-5-months-ai-engineering",
       "title": "DiffDocs in 3.5 Months: What AI Accelerated—and What Still Required Engineering",
-      "description": "How DiffDocs became a functioning SaaS in 3.5 months: what AI accelerated and which architecture, security, and validation decisions still required engineering.",
+      "description": "How DiffDocs moved from a concrete need to a functioning SaaS in 3.5 months, and which technical conditions made acceleration possible without replacing engineering judgment.",
       "source": "content/articles/en/diffdocs-3-5-months-ai-engineering.md",
       "published": "2026-10-01",
-      "updated": "2026-10-01",
+      "updated": "2026-12-11",
       "hero": "/assets/articles/diffdocs-zero-to-production/hero-en.webp",
       "hero_width": 760,
       "hero_height": 428,
@@ -54,21 +54,23 @@
       ],
       "editorial": {
         "profile": "thought-leadership",
-        "desire_driven_copy": {
-          "version": "0.14.1",
-          "status": "passed",
-          "report": "editorial/reports/desire-driven-copy/diffdocs-zero-to-production/en-editorial.md",
-          "full_report": "editorial/reports/desire-driven-copy/diffdocs-zero-to-production/en-full.md",
-          "validated_at": "2026-10-01",
-          "raw_overall": 67.2,
-          "contextual_global": 95.5
+        "method": "five-skills-v1",
+        "five_skills": {
+          "report": "editorial/reports/five-skills/diffdocs-zero-to-production/en.json",
+          "report_sha256": "ef2a44ca67f6e8ab1ffdede26642d18b37d634ec88f15bf7d9011bdc4fcac1c1"
         },
-        "seo_skill_version": "0.4.0",
+        "seo_skill_version": "0.8.2",
         "seo_review": "passed",
         "punctuation_review": "passed",
         "redundancy_review": "passed",
-        "human_read_aloud_review": "passed",
-        "human_approval": "approved"
+        "editorial_readthrough": "passed",
+        "human_approval": {
+          "status": "approved",
+          "reviewed_by": "Franklin Rodriguez",
+          "approved_at": "2026-12-11",
+          "content_sha256": "92df9ca553831e4c6c46d7981cd475896dda5af04c9939f6f5dd2a3748248bfd",
+          "manifest_sha256": "734a9c205682522196c1c944fe2e5552de687aa065a476ec7633cbce810dd1be"
+        }
       },
       "promotions": [
         {
@@ -82,10 +84,10 @@
     "es": {
       "slug": "diffdocs-35-meses-ia-ingenieria",
       "title": "DiffDocs en 3,5 meses: qué aceleró la IA y qué siguió exigiendo ingeniería",
-      "description": "Cómo DiffDocs llegó a un SaaS funcional en 3,5 meses: qué aceleró la IA y qué decisiones de arquitectura, seguridad y validación exigieron ingeniería.",
+      "description": "Cómo DiffDocs pasó de una necesidad concreta a un SaaS funcional en 3,5 meses, y qué condiciones técnicas permitieron acelerar sin sustituir la ingeniería.",
       "source": "content/articles/es/diffdocs-35-meses-ia-ingenieria.md",
       "published": "2026-10-01",
-      "updated": "2026-10-01",
+      "updated": "2026-12-11",
       "hero": "/assets/articles/diffdocs-zero-to-production/hero-es.webp",
       "hero_width": 760,
       "hero_height": 428,
@@ -109,22 +111,24 @@
       ],
       "editorial": {
         "profile": "thought-leadership",
-        "desire_driven_copy": {
-          "version": "0.14.1",
-          "status": "passed",
-          "report": "editorial/reports/desire-driven-copy/diffdocs-zero-to-production/es-editorial.md",
-          "full_report": "editorial/reports/desire-driven-copy/diffdocs-zero-to-production/es-full.md",
-          "validated_at": "2026-10-01",
-          "raw_overall": 71.8,
-          "contextual_global": 95.2
+        "method": "five-skills-v1",
+        "five_skills": {
+          "report": "editorial/reports/five-skills/diffdocs-zero-to-production/es.json",
+          "report_sha256": "126618f0f78673298892ce0223ba447d1e2d9ce01a42d3e1e82ab5cb15bdcf77"
         },
-        "seo_skill_version": "0.4.0",
+        "seo_skill_version": "0.8.2",
         "seo_review": "passed",
         "punctuation_review": "passed",
         "redundancy_review": "passed",
-        "human_read_aloud_review": "passed",
+        "editorial_readthrough": "passed",
         "idiomatic_spanish_review": "passed",
-        "human_approval": "approved"
+        "human_approval": {
+          "status": "approved",
+          "reviewed_by": "Franklin Rodriguez",
+          "approved_at": "2026-12-11",
+          "content_sha256": "ee166b9d047d98341d33b6c50e0df5c661bd90146e803da634e7ebf3eb9cefb2",
+          "manifest_sha256": "734a9c205682522196c1c944fe2e5552de687aa065a476ec7633cbce810dd1be"
+        }
       },
       "promotions": [
         {

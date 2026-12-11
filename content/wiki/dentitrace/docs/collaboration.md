@@ -23,8 +23,12 @@ Invitations have an acceptance period and defined collaboration duration. Access
 
 ## Coordinated editing
 
-The intended model is parallel work across different forms rather than synchronized simultaneous editing of the same document. The application includes update notifications and safeguards against obsolete changes. When two people edit the same section, they may need to review or reload information before saving; preservation of every concurrent change is not guaranteed. Coordinate responsibility for each form.
+The intended model is parallel work across different forms, not synchronized co-editing of one document. The application includes update notifications and safeguards against obsolete changes, but two people editing the same section may still need to review or reload information before saving. Coordinate responsibility for each form: preservation of every concurrent change is not guaranteed.
 
 The agenda also supports updates for authorized staff as appointment and availability information changes.
 
 See [trust and responsibilities](trust-and-responsibilities.md) and [scheduling](scheduling.md).
+
+## Example: divide the work by form
+
+For a fictional in-progress visit, the responsible clinician reviews the dental chart while one invited clinician documents a specialty form and an authorized assistant completes a different permitted form. The invitation is temporary and does not grant unrestricted access to the clinic. If two people need to edit the same form, agree who will save first and review the latest information before continuing. This is coordinated parallel work, not a shared live text editor.

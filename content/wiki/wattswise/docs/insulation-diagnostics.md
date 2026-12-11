@@ -8,4 +8,4 @@ The engine receives resistance readings at 30 seconds, 60 seconds and 10 minutes
 
 For illustrative readings of 100, 150 and 300 in the same unit, DAR is 1.5 and PI is 2.0. This illustrates the ratios, not the condition of equipment.
 
-Neither a ratio nor a software category authorizes energizing or servicing equipment. Measurement method, equipment type, manufacturer guidance and history matter. Access is conditional. See [professional responsibilities](trust-and-responsibilities.md).
+Neither a resistance ratio nor a software category authorizes energizing or servicing equipment. Measurement method, equipment type, manufacturer guidance and history matter. Access is conditional. See [professional responsibilities](trust-and-responsibilities.md).

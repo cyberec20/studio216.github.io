@@ -37,3 +37,11 @@ Use the official product pages, where available plans, prices and applicable ter
 ## Why might an action be unavailable?
 
 Check your selected clinic, membership, permissions, applicable consents, record status and valid access period. For further assistance, use the official product support channel.
+
+## Does inviting a colleague mean both people can edit the same form live?
+
+No. Coordinate work on distinct eligible forms. If changes overlap, review the latest saved information before trying again. Temporary invitations and the applicable permissions limit access. See [collaboration](collaboration.md).
+
+## Does a new visit replace the earlier dental chart?
+
+No. Prior information may serve as a starting point when the new encounter has no chart of its own. Review it and record today's findings in the current encounter. See [dental chart](dental-chart.md).

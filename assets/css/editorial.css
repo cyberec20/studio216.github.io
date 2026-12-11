@@ -47,6 +47,22 @@ body {
   font-size: 1.05rem;
   line-height: 1.85;
 }
+
+/* Editorial prose links: visible without hover; navigation and CTA styling remain independent. */
+.article-body a[href] {
+  color: #93c5fd;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+  overflow-wrap: anywhere;
+}
+.article-body a[href]:hover { color: #bfdbfe; }
+.article-body a[href]:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
 .article-body p,
 .article-body ul,
 .article-body ol,

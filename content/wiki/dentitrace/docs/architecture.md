@@ -31,7 +31,7 @@ Professional / clinic team
     data       files
 ```
 
-The diagram describes functional relationships rather than a network topology. Clinical operations use the relevant clinic and record context. Document processing uses the recorded clinical information and supported assets; subscription activity determines commercial access separately from treatment payments.
+The diagram describes functional relationships rather than a network topology: clinical operations use the relevant clinic and record context, while document processing uses the recorded clinical information and supported assets. Subscription activity determines commercial access separately from treatment payments.
 
 ## Information flows
 
@@ -65,3 +65,7 @@ Subscription activity follows a commercial flow distinct from clinical treatment
 These principles describe released behavior, not a deployment configuration or regulatory certification.
 
 See [clinical care](clinical-care.md), [collaboration](collaboration.md) and [engineering quality and evolution](quality-and-evolution.md).
+
+## Follow a clinical record
+
+A patient provides the context for a visit. The encounter groups the chart, clinical forms and treatment information. Supported documents present the recorded information for that encounter. When reviewing an earlier visit, the record's historical context matters more than today's display preferences. See [documents and history](documents-and-history.md) for the user-facing consequences.

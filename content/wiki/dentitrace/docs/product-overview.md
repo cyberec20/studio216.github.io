@@ -28,3 +28,7 @@ A person may belong to multiple clinics. Each has separate records, team, config
 The owner can load representative fictional cases to explore the application. The interface and supported public information are available in English, Spanish and Portuguese.
 
 Clinical judgment, diagnosis, treatment decisions, patient consent and lawful handling of records remain professional and clinic responsibilities. See [clinical care](clinical-care.md) and [trust and responsibilities](trust-and-responsibilities.md).
+
+## Find the right guide for your work
+
+A clinician can start with [clinical care](clinical-care.md) and [dental chart](dental-chart.md). A clinic owner can review [clinic and account management](clinic-and-account.md) and [clinical finances](clinical-finances.md). A team member coordinating appointments can start with [scheduling](scheduling.md) and [collaboration](collaboration.md). Available actions depend on authority, record status and access.

@@ -10,3 +10,32 @@ main{min-width:0;max-width:870px;width:100%;margin:0 auto}.crumb{font-size:.8rem
 .core-flow{max-width:500px;margin:auto}.branch-label{text-align:center;font-size:.8rem;color:var(--muted);font-weight:700;margin:12px 0}.architecture-branches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;border-top:2px solid #9ecbd2;padding-top:12px}.architecture-branches details{padding:12px;background:white;border:1px solid #b8d2dc;border-radius:8px}.architecture-branches summary{cursor:pointer;font-weight:700;color:var(--deep)}.architecture-branches p{margin:7px 0 0}.filterbar,.chart-controls{display:none}.js .filterbar,.js .chart-controls{display:flex}@media(max-width:500px){.architecture-branches{grid-template-columns:1fr}}
 
 .record-tier+.record-tier{margin-top:20px;padding-top:12px;border-top:1px solid var(--line)}.record-tier h3{margin:8px 0 12px}.record-tier .record-grid a{line-height:1.45}
+
+/* Locale controls share the institutional header, never the document body. */
+.top-inner{flex-wrap:wrap}
+.wiki-language-switch{display:inline-flex;flex:none;gap:0;padding:3px;border:1px solid #3b4855;border-radius:999px;white-space:nowrap;margin-left:auto}
+.wiki-language-switch a{padding:4px 10px;line-height:1.5;color:#bac6d0;font-size:.8rem;border-radius:999px;text-decoration:none}
+.wiki-language-switch a[aria-current=true]{background:#203e58;color:#eff7ff;font-weight:750}
+.wiki-language-switch a:focus-visible{outline:2px solid #93c5fd;outline-offset:2px}
+@media(max-width:760px){.top-inner{gap:9px 12px}.top-inner .studio-brand-lockup{flex:1;min-width:0}.wiki-language-switch{order:1;margin-left:0}.top-inner .topnav{order:2;flex:1 1 100%;justify-content:center}.wiki-language-switch a{padding:4px 9px}}
+@media(max-width:360px){.banner-inner{flex-wrap:wrap;gap:8px}.banner-inner>div{min-width:0;flex:1}.banner-inner small{overflow-wrap:anywhere}.banner-inner .version{margin-left:0}.top-inner .topnav{min-width:0}.wiki-language-switch a{padding:4px 7px}.hero,.panel,.perspective,.record-grid a{min-width:0;overflow-wrap:anywhere}.table-wrap{min-width:0}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.stats span{overflow-wrap:anywhere}.footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 10px}.footer nav a{margin:0;white-space:normal;overflow-wrap:anywhere;max-width:100%}}
+
+/* Responsive intrinsic sizing: preserve all navigation, labels and table scroll. */
+.banner-inner{flex-wrap:wrap}
+.banner-inner>div{flex:1 1 12rem;min-width:0;overflow-wrap:anywhere}
+.banner-inner img{flex:0 0 auto}
+.banner-inner .version{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.top-inner .topnav{min-width:0;max-width:100%}
+.topnav a{max-width:100%;overflow-wrap:anywhere}
+.footer nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 12px}
+.footer nav a{margin:0;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.rail,.rail details,.rail nav,.rail a,.search-results,.hero,.panel,.perspective,.record-grid a,.stats>div,.bar-label>*{min-width:0;overflow-wrap:anywhere}
+.article h1,.article h2,.article h3,.article summary,.article figcaption,.pager a{min-width:0;overflow-wrap:anywhere}
+@media(max-width:760px){.banner-inner>div{flex-basis:0}.banner-inner .version{margin-left:0}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}.wiki-language-switch{max-width:100%}}
+
+/* Wiki hub: cards retain their full labels and destination choices at enlarged text sizes. */
+.wiki-hub .hub-project-head{flex-wrap:wrap}
+.wiki-hub .hub-project-head h3,.wiki-hub .hub-intro h1,.wiki-hub .hub-section-title,.wiki-hub .hub-primary,.wiki-hub .hub-feature-project h3,.wiki-hub .hub-feature-group h4{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.wiki-hub .hub-routes a{flex-wrap:wrap;min-width:0;overflow-wrap:anywhere}
+.wiki-hub .hub-routes a>*{min-width:0;max-width:100%}
+.wiki-hub .hub-quick a,.wiki-hub .hub-secondary a,.wiki-hub .hub-all{min-width:0;max-width:100%;overflow-wrap:anywhere}

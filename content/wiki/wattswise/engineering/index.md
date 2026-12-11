@@ -10,3 +10,7 @@ WattsWise began with an engineering workflow problem and developed through human
 | [Verification and regression](verification-and-regression.md) | Evidence boundaries and numerical examples |
 
 The cases are ordered by professional materiality, beginning with cross-module numerical consistency and bidirectional calculations. Their identifiers are stable reference labels, not rankings. These records describe historical practices rather than attributing later governance methods to the original development.
+
+## Choose an engineering question
+
+Read [specification and scope](specification-and-scope.md) to distinguish planned intent from implementation, [verification and regression](verification-and-regression.md) for evidence boundaries, and [case studies](case-studies.md) for specific design challenges.

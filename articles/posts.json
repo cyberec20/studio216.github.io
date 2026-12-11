@@ -4,9 +4,9 @@
     "translation_key": "diffdocs-zero-to-production",
     "lang": "en",
     "title": "DiffDocs in 3.5 Months: What AI Accelerated—and What Still Required Engineering",
-    "description": "How DiffDocs became a functioning SaaS in 3.5 months: what AI accelerated and which architecture, security, and validation decisions still required engineering.",
+    "description": "How DiffDocs moved from a concrete need to a functioning SaaS in 3.5 months, and which technical conditions made acceleration possible without replacing engineering judgment.",
     "url": "/articles/en/diffdocs-3-5-months-ai-engineering/",
-    "date": "2026-10-01",
+    "date": "2026-12-11",
     "topics": [
       "AI systems",
       "AI-augmented development",
@@ -30,9 +30,9 @@
     "translation_key": "diffdocs-zero-to-production",
     "lang": "es",
     "title": "DiffDocs en 3,5 meses: qué aceleró la IA y qué siguió exigiendo ingeniería",
-    "description": "Cómo DiffDocs llegó a un SaaS funcional en 3,5 meses: qué aceleró la IA y qué decisiones de arquitectura, seguridad y validación exigieron ingeniería.",
+    "description": "Cómo DiffDocs pasó de una necesidad concreta a un SaaS funcional en 3,5 meses, y qué condiciones técnicas permitieron acelerar sin sustituir la ingeniería.",
     "url": "/articles/es/diffdocs-35-meses-ia-ingenieria/",
-    "date": "2026-10-01",
+    "date": "2026-12-11",
     "topics": [
       "Sistemas de IA",
       "Desarrollo con IA",
@@ -49,7 +49,55 @@
     ],
     "cover": "/assets/articles/diffdocs-zero-to-production/reference-es.webp",
     "cover_alt": "Infografía del flujo de DiffDocs: carga de archivos, extracción y normalización, motor Diff, y resultados y entrega auditables.",
-    "reading_time": "10 min de lectura"
+    "reading_time": "11 min de lectura"
+  },
+  {
+    "id": "wattswise-zero-to-production",
+    "translation_key": "wattswise-zero-to-production",
+    "lang": "en",
+    "title": "From Spreadsheets to WattsWise in 216 Hours: Where AI Helped—and Engineering Still Mattered",
+    "description": "A recurring electrical calculation problem led to an app with connected tools and the working method that shaped the founding of Studios216.",
+    "url": "/articles/en/from-spreadsheets-to-wattswise-in-216-hours/",
+    "date": "2026-12-11",
+    "topics": [
+      "Electrical engineering",
+      "AI-augmented development",
+      "Software architecture",
+      "WattsWise"
+    ],
+    "topic_ids": [
+      "electrical-engineering",
+      "ai-augmented-development",
+      "software-architecture",
+      "wattswise"
+    ],
+    "cover": "/assets/articles/wattswise-zero-to-production/reference-en.webp",
+    "cover_alt": "Concept diagram of WattsWise: 216 hours of active work to the first submission for Google Play review, from recurring calculations to connected tools and engineering decisions.",
+    "reading_time": "7 min read"
+  },
+  {
+    "id": "wattswise-zero-to-production",
+    "translation_key": "wattswise-zero-to-production",
+    "lang": "es",
+    "title": "De Excel a WattsWise en 216 horas: lo que la IA aceleró y lo que exigió ingeniería",
+    "description": "Una necesidad cotidiana de la ingeniería eléctrica dio origen a una aplicación de cálculos conectados y al método de trabajo que marcó el nacimiento de Studios216.",
+    "url": "/articles/es/de-excel-a-wattswise-en-216-horas/",
+    "date": "2026-12-11",
+    "topics": [
+      "Ingeniería eléctrica",
+      "Desarrollo con IA",
+      "Arquitectura de software",
+      "WattsWise"
+    ],
+    "topic_ids": [
+      "electrical-engineering",
+      "ai-augmented-development",
+      "software-architecture",
+      "wattswise"
+    ],
+    "cover": "/assets/articles/wattswise-zero-to-production/reference-es.webp",
+    "cover_alt": "Diagrama conceptual de WattsWise: 216 horas de trabajo activo hasta enviar la primera versión a revisión de Google Play, desde cálculos recurrentes hasta herramientas conectadas y decisiones de ingeniería.",
+    "reading_time": "7 min de lectura"
   },
   {
     "id": "local-ai-engineering-lab",
@@ -150,54 +198,6 @@
     "cover": "/assets/articles/power-triangle-bidirectional/reference-es.webp",
     "cover_alt": "Infografía conceptual en tres pasos: cálculos fragmentados, triángulo de potencia bidireccional y resultados coherentes de WattsWise para un sistema trifásico.",
     "reading_time": "7 min de lectura"
-  },
-  {
-    "id": "wattswise-zero-to-production",
-    "translation_key": "wattswise-zero-to-production",
-    "lang": "en",
-    "title": "From Spreadsheets to WattsWise in 216 Hours: Where AI Helped—and Engineering Still Mattered",
-    "description": "From repeated spreadsheet calculations to the first WattsWise submission: 216 hours of active work, AI-assisted implementation, and engineering decisions that still needed an owner.",
-    "url": "/articles/en/from-spreadsheets-to-wattswise-in-216-hours/",
-    "date": "2026-09-30",
-    "topics": [
-      "Electrical engineering",
-      "AI-augmented development",
-      "Software architecture",
-      "WattsWise"
-    ],
-    "topic_ids": [
-      "electrical-engineering",
-      "ai-augmented-development",
-      "software-architecture",
-      "wattswise"
-    ],
-    "cover": "/assets/articles/wattswise-zero-to-production/reference-en.webp",
-    "cover_alt": "Concept illustration: scattered spreadsheets, AI-augmented architecture with executor and auditor, and an illustrative WattsWise interface. Hypothetical comparison figures are explained below.",
-    "reading_time": "7 min read"
-  },
-  {
-    "id": "wattswise-zero-to-production",
-    "translation_key": "wattswise-zero-to-production",
-    "lang": "es",
-    "title": "De Excel a WattsWise en 216 horas: lo que la IA aceleró y lo que exigió ingeniería",
-    "description": "Del problema de repetir cálculos en Excel a la primera versión de WattsWise: 216 horas de trabajo y decisiones de ingeniería que la IA no podía tomar sola.",
-    "url": "/articles/es/de-excel-a-wattswise-en-216-horas/",
-    "date": "2026-09-30",
-    "topics": [
-      "Ingeniería eléctrica",
-      "Desarrollo con IA",
-      "Arquitectura de software",
-      "WattsWise"
-    ],
-    "topic_ids": [
-      "electrical-engineering",
-      "ai-augmented-development",
-      "software-architecture",
-      "wattswise"
-    ],
-    "cover": "/assets/articles/wattswise-zero-to-production/reference-es.webp",
-    "cover_alt": "Ilustración conceptual: hojas de cálculo dispersas, arquitectura asistida por IA con ejecutor y auditor, y un panel ilustrativo de WattsWise. Las cifras comparativas hipotéticas se explican al pie.",
-    "reading_time": "8 min de lectura"
   },
   {
     "id": "after-8901-commands",

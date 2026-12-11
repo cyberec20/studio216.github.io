@@ -514,44 +514,64 @@
       "title_hint_en": "From Spreadsheets to WattsWise in 216 Hours: Where AI Helped—and Engineering Still Mattered",
       "assets": {
         "es": {
-          "source_filename": "ChatGPT Image Sep 30, 2026, 08_08_22 AM.png",
-          "source_sha256": "86d0c1bd8f492c4785ab580b81a5a69d8a69b37046cb11d92d8b492c1920cec8",
+          "source_filename": "milestone-new-es.png",
+          "source_sha256": "3b58bc8a28976acb91d0a9cc77674412b17b6acdbfd8ca284e2f71762234b5e7",
           "source_dimensions_px": [
-            1672,
-            941
+            1520,
+            856
           ],
           "production_path": "/assets/articles/wattswise-zero-to-production/hero-es.webp",
           "production_dimensions_px": [
             760,
             428
           ],
-          "production_sha256": "6bd59c791c267dc5da709b4112f9c7ccec0d47585be65ea01b3b2d44aba51955",
+          "production_sha256": "d9b62d49d0939b59b59c40f7bd0d1b1edc2fda504acb95cae1992562ccd22a87",
           "reference_path": "/assets/articles/wattswise-zero-to-production/reference-es.webp",
           "reference_dimensions_px": [
             120,
             68
           ],
-          "reference_sha256": "0d46bba6b105130e68f32bb7b50936e2ac5c06b8ba417b3b880d9b543abd7627"
+          "reference_sha256": "830e1c0f021d4d8feb63f2f38d01334cd9758a8dd07bd939ef4d4da7b2d4fc07",
+          "previous_artwork": {
+            "source_filename": "ChatGPT Image Sep 30, 2026, 08_08_22 AM.png",
+            "source_sha256": "86d0c1bd8f492c4785ab580b81a5a69d8a69b37046cb11d92d8b492c1920cec8",
+            "source_dimensions_px": [
+              1672,
+              941
+            ],
+            "production_sha256": "6bd59c791c267dc5da709b4112f9c7ccec0d47585be65ea01b3b2d44aba51955",
+            "reference_sha256": "0d46bba6b105130e68f32bb7b50936e2ac5c06b8ba417b3b880d9b543abd7627"
+          }
         },
         "en": {
-          "source_filename": "ChatGPT Image Sep 30, 2026, 08_18_23 AM.png",
-          "source_sha256": "11f2ef2ec2f002bd93ac433889cc7774cb6501cac3fcd96e1adfa4b81e358e8a",
+          "source_filename": "milestone-new-en.png",
+          "source_sha256": "b99751f233447e928e09dd8168b7ee010541290156a7f014f94931a305e7b1b5",
           "source_dimensions_px": [
-            1672,
-            941
+            1520,
+            856
           ],
           "production_path": "/assets/articles/wattswise-zero-to-production/hero-en.webp",
           "production_dimensions_px": [
             760,
             428
           ],
-          "production_sha256": "a41ce6fd0d6263ccb8a653b493b131475da39abbc10f23cd09f487b5badf3949",
+          "production_sha256": "546bcb39eae7a5e053e9393c3b9ec1d88f779659819b9092db744f0467a74d7a",
           "reference_path": "/assets/articles/wattswise-zero-to-production/reference-en.webp",
           "reference_dimensions_px": [
             120,
             68
           ],
-          "reference_sha256": "535f43ab98cf9db7053d00bacd9b0c3f02f4afed234541fb63ef73b5bb992089"
+          "reference_sha256": "6f7c17073dd1ccfd8ce8948c2382cec4fee8baccce680a0523455be6a7079a56",
+          "previous_artwork": {
+            "source_filename": "ChatGPT Image Sep 30, 2026, 08_18_23 AM.png",
+            "source_sha256": "11f2ef2ec2f002bd93ac433889cc7774cb6501cac3fcd96e1adfa4b81e358e8a",
+            "source_dimensions_px": [
+              1672,
+              941
+            ],
+            "production_sha256": "a41ce6fd0d6263ccb8a653b493b131475da39abbc10f23cd09f487b5badf3949",
+            "reference_sha256": "535f43ab98cf9db7053d00bacd9b0c3f02f4afed234541fb63ef73b5bb992089"
+          }
         }
       },
       "publication": {
@@ -559,7 +579,7 @@
         "published_at": "2026-09-30",
         "source_masters_recovered": true,
         "hero_displayed": true,
-        "artwork_status": "Approved ES/EN concept artwork; historical comparison figures are visibly qualified by hero captions.",
+        "artwork_status": "2026-12-11 replacement: factual milestone diagram, 216 active hours to first Google Play review submission; no comparative savings claims. Previous assets and provenance preserved in release archive.",
         "original_legacy_url": "/blog/WattsWise-zero-to-production.html",
         "legacy_source_archive": "editorial/legacy/wattswise/WattsWise-zero-to-production_2025-12-06.html.snapshot.txt",
         "legacy_svg": "/blog/assets/covers/wattswise-zero-to-production.svg",

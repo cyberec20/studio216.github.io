@@ -10,6 +10,7 @@ import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
 from urllib.parse import urlparse
+from editorial_gate import validate as validate_editorial_gate, EditorialGateError
 
 ROOT = Path(__file__).resolve().parents[1]
 META_DIR = ROOT / "content" / "articles" / "meta"
@@ -39,7 +40,7 @@ def parse_iso(value: str | None, field: str, source: Path) -> None:
     except ValueError as exc:
         raise BuildError(f"{source}: invalid {field}: {value}") from exc
 
-def validate_version(meta_path: Path, lang: str, version: dict, published: bool, promotion_catalog: dict) -> None:
+def validate_version(meta_path: Path, lang: str, version: dict, published: bool, promotion_catalog: dict, *, article_id: str, review_pending: bool = False) -> None:
     if lang not in VALID_LANGS:
         raise BuildError(f"{meta_path}: unsupported language {lang}")
     for key in ("slug", "title", "description", "source", "topics"):
@@ -64,24 +65,10 @@ def validate_version(meta_path: Path, lang: str, version: dict, published: bool,
         parsed_og_image = urlparse(og_image)
         if parsed_og_image.scheme != "https" or parsed_og_image.netloc != "studios216.com":
             raise BuildError(f"{meta_path}: published {lang}.og_image must be an absolute https://studios216.com URL")
-        editorial = version.get("editorial") or {}
-        ddc = editorial.get("desire_driven_copy") or {}
-        if editorial.get("profile") != "thought-leadership":
-            raise BuildError(f"{meta_path}: published {lang} version requires profile=thought-leadership")
-        if ddc.get("status") != "passed":
-            raise BuildError(f"{meta_path}: published {lang} version requires Desire-Driven Copy status=passed")
-        for report_key in ("report", "full_report"):
-            report = ddc.get(report_key)
-            if not report or not (ROOT / report).exists():
-                raise BuildError(f"{meta_path}: published {lang} version requires existing {report_key}")
-        if editorial.get("seo_review") != "passed":
-            raise BuildError(f"{meta_path}: published {lang} version requires seo_review=passed")
-        if editorial.get("punctuation_review") != "passed":
-            raise BuildError(f"{meta_path}: published {lang} version requires punctuation_review=passed")
-        if editorial.get("human_read_aloud_review") != "passed":
-            raise BuildError(f"{meta_path}: published {lang} version requires human_read_aloud_review=passed")
-        if editorial.get("human_approval") != "approved":
-            raise BuildError(f"{meta_path}: published {lang} version requires human_approval=approved")
+        try:
+            validate_editorial_gate(ROOT, article_id, lang, version, review_pending=review_pending)
+        except EditorialGateError as exc:
+            raise BuildError(str(exc)) from exc
     if "promotion" in version:
         raise BuildError(f"{meta_path}: {lang}.promotion is legacy; use {lang}.promotions[]")
     promotions = version.get("promotions")
@@ -151,7 +138,7 @@ def load_product_promotion_catalog() -> dict:
     return catalog
 
 
-def load_metadata(promotion_catalog: dict | None = None) -> list[tuple[Path, dict]]:
+def load_metadata(promotion_catalog: dict | None = None, *, review_pending: bool = False) -> list[tuple[Path, dict]]:
     if promotion_catalog is None:
         promotion_catalog = load_product_promotion_catalog()
     loaded = []
@@ -166,7 +153,7 @@ def load_metadata(promotion_catalog: dict | None = None) -> list[tuple[Path, dic
             raise BuildError(f"{path}: at least one language version is required")
         published = data["status"] == "published"
         for lang, version in versions.items():
-            validate_version(path, lang, version, published, promotion_catalog)
+            validate_version(path, lang, version, published, promotion_catalog, article_id=data["id"], review_pending=review_pending)
         loaded.append((path, data))
     return loaded
 
@@ -585,10 +572,11 @@ def update_sitemap(posts: list[dict]) -> None:
 def main() -> int:
     parser=argparse.ArgumentParser()
     parser.add_argument("--check",action="store_true",help="Validate article metadata without writing output")
+    parser.add_argument("--review-pending",action="store_true",help="Local authoring review only: allow pending owner approval, never deployment.")
     args=parser.parse_args()
     site=load_json(SITE_CONFIG)
     promotion_catalog=load_product_promotion_catalog()
-    loaded=load_metadata(promotion_catalog)
+    loaded=load_metadata(promotion_catalog, review_pending=args.review_pending)
     if args.check:
         print(f"Editorial metadata check passed ({len(loaded)} article families).")
         return 0
@@ -603,7 +591,7 @@ def main() -> int:
     POSTS_JSON.write_text(json.dumps(posts,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     render_indexes(posts,site)
     update_sitemap(posts)
-    print(f"Built {len(posts)} published article versions.")
+    print(f"Built {len(posts)} article versions"+(" for local review only." if args.review_pending else " for publication."))
     return 0
 
 if __name__=="__main__":

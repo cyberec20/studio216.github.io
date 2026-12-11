@@ -179,3 +179,7 @@ Chart geometry matched in the tested pairs. The comparison used one sample per s
 **Outcome and lesson.** A domain model should preserve clinical meaning across interaction, persistence and documents. Visual fidelity and semantic correctness are distinct obligations.
 
 **Related reading.** [D05 — tooth identity](../decisions/clinical-design-decisions.md#d05-separate-tooth-identity-from-presentation); [D07 — findings and treatment](../decisions/clinical-design-decisions.md#d07-keep-findings-distinct-from-proposed-treatment); [Dental chart](../docs/dental-chart.md).
+
+## Find cases by the question they answer
+
+For historical fidelity, start with C01; for shared clinical work, C02; for the limits of an agent's interpretation, C03; for online navigation and measured changes, C06. Each case retains its original evidence and boundaries. The [verification guide](verification-and-regression.md) explains how to interpret different types of checks.

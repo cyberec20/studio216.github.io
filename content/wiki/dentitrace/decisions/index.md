@@ -17,3 +17,7 @@ A product is a series of choices about what information means, which responsibil
 The [engineering section](../engineering/index.md) explains the human-led AI-assisted process behind these choices. The original requirements, decision records and test receipts are private. Each design origin summarizes the relevant historical proposition in plain English; related links lead to the corresponding public explanation or case, not to the original private evidence. Dates and verification scope are retained so that documented decisions, retrospective interpretations and observed results remain distinct.
 
 [Return to the project wiki](../index.md)
+
+## Read decisions by the problem they address
+
+For record continuity, notation and professional responsibility, see [clinical design decisions](clinical-design-decisions.md). For workspace boundaries and component relationships, see [architecture decisions](architecture-decisions.md). For access and payment-provider separation, see [commercial design decisions](commercial-design-decisions.md). The prioritized decision list retains its identifiers and rationale.

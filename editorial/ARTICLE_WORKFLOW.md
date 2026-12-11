@@ -1,68 +1,15 @@
-# Studios216 article workflow
+# Studios216 article workflow — five-skills-v1 (2026-12-11)
 
-This is the publication contract for new and migrated articles.
+One canonical authoring tree: Markdown in content/articles, JSON metadata in content/articles/meta, generated HTML and indexes under articles. Main is the publication source. No model declaration alone authorizes publication.
 
-## Principle
-
-No article is published because a model says it is finished. It is published after editorial review, Desire-Driven Copy validation, SEO validation, and Franklin's approval.
-
-## Required sequence
-
-1. **Source review**
-   - Identify the canonical source text.
-   - Preserve the original thesis, evidence and intended audience.
-   - If a legacy article is materially outdated, update it deliberately rather than silently rewriting history.
-
-2. **SEO brief**
-   - Define search intent, primary topic/entity, title/H1 strategy, description, internal-link opportunities and language scope.
-   - SEO must support a useful human article; it must not turn the article into keyword stuffing.
-
-3. **Desire-Driven Copy editorial pass**
-   - Use the `desire-driven-copy` skill in editorial/thought-leadership mode.
-   - The objective is qualified attention, curiosity, comprehension, retention and reader-owned conclusions — not artificial sales pressure.
-   - Preserve truthfulness and the article's technical meaning.
-   - English and Spanish are editorial adaptations of the same thesis, not forced literal translations.
-
-4. **Editorial-priority validation**
-   - Run the applicable Desire-Driven Copy validators, but do not optimize a thought-leadership article for a sales-letter score.
-   - Prioritize: attention load, comprehension, information pacing, glanceability, repetition discipline, memory anchor, message retention, meaning compression, narrative economy, story transmissibility, data-to-story proof, value-first/editorial route, truthfulness, autonomy and covert-manipulation safety.
-   - Raw DDC Overall, SELF-CTA, provider trust, post-purchase and other sales-specific dimensions remain secondary diagnostics. Never distort truthful editorial copy merely to raise them.
-   - Store the editorial report and full raw report under:
-     `editorial/reports/desire-driven-copy/<article-id>/`
-   - A publishable language version must declare `desire_driven_copy.status = "passed"` and point to the final report.
-
-5. **Punctuation and read-aloud pass**
-   - Use punctuation as prose requires: commas, semicolons, colons, dashes, questions and periods should all be available tools.
-   - Group sentences into paragraphs by idea and cadence; avoid the mechanical one-sentence / full-stop / new-paragraph rhythm often associated with generated copy.
-   - Do not change factual content merely to satisfy a heuristic.
-   - Require `punctuation_review = "passed"` and `human_read_aloud_review = "passed"`.
-
-6. **Human approval**
-   - Franklin reviews the final article after the punctuation/read-aloud pass.
-   - Set `human_approval = "approved"` only after that review.
-
-7. **Build**
-   - Article source stays in Markdown.
-   - Metadata stays in JSON under `content/articles/meta/`.
-   - `scripts/build_articles.py` generates HTML, language links, structured data, indexes and the article portion of the sitemap.
-
-8. **Technical validation**
-   - Run `scripts/validate_editorial.py`.
-   - Run `scripts/validate_seo.py`.
-   - Pull-request checks must pass before merge.
-
-9. **Publish**
-   - Merge the validated branch into `main`.
-   - `main` remains the canonical production source.
-
-## Language policy
-
-Spanish and English are separate URLs. A translation pair shares one `translation_key`. Do not create an English version merely to fill a slot; translate/adapt it when it adds value.
-
-## Asset policy
-
-Use `assets/articles/manifest.json` to recover the artwork associated with each legacy article. Final hero and Open Graph assets are created during the article's editorial pass. Alt text is written in context, not copied mechanically from the title.
-
-## Legacy prompting article
-
-The old prompting article is deliberately not migrated as-is. It is a candidate for the first editorial experiment: update the thesis for the current AI landscape, create an English adaptation, generate new ES/EN artwork, run Desire-Driven Copy, run its validators, then publish only after approval.
+## Required editorial sequence
+1. Establish audience, purpose, source facts, thesis, genre and prospective opportunities where appropriate. Distinguish commercial, informational, institutional and blogging content. Preserve factual limits and reader autonomy.
+2. Use Professional Writing Engineering (genre, voice, cohesion, punctuation, evidence and selective concision); NLP Language Engineering (native definition of D/T/U, mechanisms, exact anchors, appropriate intensity); Hypnotic Copy (interest, readability, ethical attention, narrative and proof); Revenue Marketing (audience hypothesis, Open–Middle–End and voluntary next steps); SEO AI Discoverability (human-first intent, entities, technical metadata, crawlers, agent retrieval, references, and related links). Storytelling Engineering is optional factual support, not a substitute for the five.
+3. Keep DTU targets contextual: commercial D >=3.8, informational near 2.0, blogging D >=3.8 unless an explicitly accepted exception; T near 70% (67–75%) and U >90% of a valid scoped opportunity inventory. Founder/institutional narrative may use owner-approved D >=3.0. Do not force metrics, fabricate opportunities or certify an incomplete native workflow. Report actual scope, metrology, limitations and any owner-accepted variances. For future campaigns run the applicable native workflows and document what was/was not evaluated.
+4. Review punctuation, redundant material, idiomatic Spanish, factual provenance, read-through and editorial rhythm. An assistant editorial read-through is not a human read-aloud test; report separately. Keep artwork/captions consistent with evidence, no unmeasured savings claims.
+5. Store a version-bound evidence report at editorial/reports/five-skills/<article-id>/<lang>.json. It records source/metadata/artwork digest, exact five skill identities/hashes, real contributions, checks, limitations and variance acceptance. Declare method=five-skills-v1 and report SHA in metadata. Neither automated diagnostics nor model claims imply human approval. Explicit owner acceptance of the exact final revision is required, with digest, date and reviewer; pending remains pending. The owner may review and authorize a release without claiming a separate aloud reading.
+6. Existing published versions with Desire-Driven Copy are grandfathered only if their exact version/content/artwork digest is present in data/editorial-legacy-baseline.json. Old validation is not transferable to changed text or new articles. Preserve historical reports. Do not add new entries merely to bypass the new contract.
+7. Build and validate: build_articles.py --check, build_articles.py, validate_builder_contract.py, validate_editorial.py, source and built-site SEO, accessibility, bilingual links, analytics consent, public boundary and agent exports. Run editorial gate regression tests in GitHub workflows. Generated output must match committed files. New or revised published-intent versions pending owner approval fail default publication gates. Explicit --review-pending permits local source generation and validation; public-site preview only with --wiki-candidate and isolated external destination. Never use review mode in GitHub Actions or publish-wiki.
+8. Owner reviews exact final preview, records approval, verifies strict gates, then commits/merges/pushes as authorized. No automatic deployment authorization. Track dateModified and sitemap lastmod truthfully at actual revision.
+## Language and artwork
+Separate ES/EN URLs and one translation_key. Adapt idiomatically, not mechanically. Artwork containing text remains language-specific. Keep asset manifest, optimized hero and listing derivatives coherent; archive former masters and provenance outside public site. Source review must preserve historical dates and evidence. No public private drafts or diagnostic trees.

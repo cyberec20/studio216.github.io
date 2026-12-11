@@ -12,6 +12,10 @@
 
 ## Before a new calculation
 
-The app retains a local session. Inspect restored values rather than assuming a blank starting point. Open **Manage Presets** in the application drawer to select regional context or adjust it manually; **Change Language** selects the application language. A saved project is a state snapshot, not a certified or synchronized engineering record.
+Because the app retains a local session, inspect restored values before starting a new calculation rather than assuming a blank starting point. Open **Manage Presets** in the application drawer to select regional context or adjust it manually; **Change Language** selects the application language. A saved project is a state snapshot, not a certified or synchronized engineering record.
 
 Some screens and modes have access conditions. See [presets and units](presets-and-units.md), [projects and access](projects-and-access.md) and the [official product page](https://studios216.com/wattswise/).
+
+## Check the inputs before continuing
+
+For a fictional balanced three-phase circuit, start with voltage, current and power factor in Power. Open Voltage Drop, inspect the transferred quantities, then enter the one-way length and impedance using the displayed units. Recheck the result after changing an assumption. If you use the conditional project-file feature, remember that loading a project replaces the shared session. See [voltage drop](voltage-drop.md) and [projects and access](projects-and-access.md).

@@ -7,6 +7,7 @@ import re
 import json
 import xml.etree.ElementTree as ET
 from wiki_projects import PROJECTS, APPROVED_PROJECTS, check_projects
+from wiki_locales import locales, hub_locales, prefix as wiki_prefix
 
 HOST = "https://studios216.com"
 NS = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
@@ -55,7 +56,7 @@ def read_source(root, rel):
         raise ValueError("Invalid approved Markdown source: "+str(rel))
     return p.read_text(encoding="utf-8-sig").rstrip()+"\n"
 
-def inventory(source, dest, wiki, *, projects=APPROVED_PROJECTS):
+def inventory(source, dest, wiki, *, projects=APPROVED_PROJECTS, review_pending=False):
     projects=check_projects(projects)
     urls=[n.text for n in ET.parse(dest/"sitemap.xml").getroot().findall(NS+"url/"+NS+"loc")]
     if len(urls)!=len(set(urls)): raise ValueError("Duplicate sitemap routes")
@@ -71,7 +72,7 @@ def inventory(source, dest, wiki, *, projects=APPROVED_PROJECTS):
     # Only published article entries from the canonical public editorial inventory.
     posts=json.loads((dest/"articles/posts.json").read_text(encoding="utf8"))
     from build_articles import load_metadata
-    for _,meta in load_metadata():
+    for _,meta in load_metadata(review_pending=review_pending):
         if meta["status"]!="published": continue
         for lang,v in meta["versions"].items():
             article_source[f"articles/{lang}/{v['slug']}/index.html"]=v["source"]
@@ -83,23 +84,35 @@ def inventory(source, dest, wiki, *, projects=APPROVED_PROJECTS):
         if not src.startswith("content/articles/") or not src.endswith(".md"):
             raise ValueError("Invalid article source path")
         md[rel]=(rel.removesuffix(".html")+".md",read_source(source,src))
+    active_locales=tuple(l for l in hub_locales(projects) if wiki_prefix(l).lstrip("/")+"index.html" in pages) if wiki else ()
+    prefixes={}
     if wiki:
         from build_wiki_preview import load_documents
+        if "en" not in active_locales: raise ValueError("Missing English Wiki hub")
         for project in projects:
-            for key,d in load_documents(project).items():
-                rel=route(HOST+d["url"])
-                if rel not in pages: raise ValueError("Wiki page not in sitemap: "+rel)
-                md[rel]=("wiki/"+project+"/"+key,read_source(source,"content/wiki/"+project+"/"+key))
-        if any(rel.startswith("wiki/") and rel!="wiki/index.html" and rel not in md for rel in pages): raise ValueError("Unexpected Wiki route")
+            for locale in locales(project):
+                prefix=wiki_prefix(locale).lstrip("/")+project+"/"
+                if prefix+"index.html" not in pages:
+                    if locale in active_locales: raise ValueError("Missing project locale: "+prefix)
+                    continue
+                prefixes[prefix]=(project,locale)
+                for key,d in load_documents(project,locale).items():
+                    rel=route(HOST+d["url"])
+                    if rel not in pages: raise ValueError("Wiki page not in sitemap: "+rel)
+                    src="content/wiki/"+(project if locale=="en" else "locales/"+locale+"/"+project)+"/"+key
+                    md[rel]=(prefix+key,read_source(source,src))
+        hubs={wiki_prefix(l).lstrip("/")+"index.html" for l in active_locales}
+        if any(rel.startswith("wiki/") and rel not in hubs and rel not in md for rel in pages): raise ValueError("Unexpected Wiki route")
     elif any(x.startswith("wiki/") for x in pages):
         raise ValueError("Wiki publication boundary violated")
     def group(rel):
-        for project in projects if wiki else ():
-            prefix="wiki/"+project+"/"
+        for prefix in prefixes:
             if rel.startswith(prefix):
-                part=rel.split("/")[2]
+                part=rel.removeprefix(prefix).split("/")[0]
                 return prefix+part+"/" if part in ("docs","decisions","engineering") else prefix
-        if rel.startswith("wiki/"): return "wiki/"
+        if rel.startswith("wiki/"): return rel.removesuffix("index.html")
+        if rel=="es/index.html":return "es/"
+        if rel=="es/productos/index.html":return "es/productos/"
         if rel.startswith("articles/"):
             part=rel.split("/")[1]
             return "articles/"+part+"/" if part in ("en","es") else "articles/"
@@ -111,19 +124,28 @@ def inventory(source, dest, wiki, *, projects=APPROVED_PROJECTS):
     groups={}
     for rel in pages: groups.setdefault(group(rel),[]).append(rel)
     names={"":"Studios 216","products/":"Product catalog","dentitrace/":"DentiTrace","diffdocs/":"DiffDocs","wattswise/":"WattsWise","articles/":"Articles","articles/en/":"Articles in English","articles/es/":"Articulos en espanol","tools/":"Public tools","wiki/":"Product and engineering wiki","wiki/dentitrace/":"DentiTrace project wiki","wiki/dentitrace/docs/":"DentiTrace product documentation","wiki/dentitrace/decisions/":"DentiTrace decisions","wiki/dentitrace/engineering/":"DentiTrace engineering"}
-    parents={"products/":"","dentitrace/":"products/","diffdocs/":"products/","wattswise/":"products/","articles/":"","articles/en/":"articles/","articles/es/":"articles/","tools/":"","wiki/":"","wiki/dentitrace/":"wiki/","wiki/dentitrace/docs/":"wiki/dentitrace/","wiki/dentitrace/decisions/":"wiki/dentitrace/","wiki/dentitrace/engineering/":"wiki/dentitrace/"}
+    names.update({"es/":"Studios 216 en español","es/productos/":"Catálogo de productos"})
+    parents={"es/":"","es/productos/":"es/","products/":"","dentitrace/":"products/","diffdocs/":"products/","wattswise/":"products/","articles/":"","articles/en/":"articles/","articles/es/":"articles/","tools/":"","wiki/":"","wiki/dentitrace/":"wiki/","wiki/dentitrace/docs/":"wiki/dentitrace/","wiki/dentitrace/decisions/":"wiki/dentitrace/","wiki/dentitrace/engineering/":"wiki/dentitrace/"}
     if wiki and "wattswise" in projects:
         names["wiki/wattswise/"]="WattsWise project wiki";parents["wiki/wattswise/"]="wiki/"
         for group_name,label in [("docs","product documentation"),("decisions","decisions"),("engineering","engineering")]:
             k="wiki/wattswise/"+group_name+"/";names[k]="WattsWise "+label;parents[k]="wiki/wattswise/"
+    for locale in active_locales:
+        if locale=="en":continue
+        hub=wiki_prefix(locale).lstrip("/")
+        names[hub]="Wiki de producto e ingeniería";parents[hub]="wiki/"
+    for prefix,(project,locale) in prefixes.items():
+        if locale=="en":continue
+        names[prefix]="Wiki de "+PROJECTS[project]["name"];parents[prefix]=wiki_prefix(locale).lstrip("/")
+        for part,label in (("docs","Documentación de producto"),("decisions","Decisiones"),("engineering","Ingeniería")):
+            names[prefix+part+"/"]=label+" de "+PROJECTS[project]["name"];parents[prefix+part+"/"]=prefix
     generated={path:body for path,body in md.values()}
     def consolidated(path, body):
         # Links in the concatenated corpus must retain their original document context.
         return re.sub(r"(\]\()([^)\s]+)(\))",lambda m:m[1]+urljoin(HOST+"/"+path,m[2])+m[3],body)
     if wiki:
-        for project in projects:
-            prefix="wiki/"+project+"/"
-            generated[prefix+"llms-full.txt"]="# "+PROJECTS[project]["name"]+" public project wiki\n\n"+"\n\n---\n\n".join("Canonical source: "+pages[rel][0]+"\n\n"+consolidated(path,body) for rel,(path,body) in md.items() if path.startswith(prefix))
+        for prefix,(project,locale) in prefixes.items():
+            generated[prefix+"llms-full.txt"]="# "+names[prefix]+"\n\n"+"\n\n---\n\n".join(("Fuente canónica: " if locale=="es" else "Canonical source: ")+pages[rel][0]+"\n\n"+consolidated(path,body) for rel,(path,body) in md.items() if path.startswith(prefix))
     for g,rels in groups.items():
         lines=["# "+names[g],"","> Public, publisher-curated context for search and user-directed retrieval. Cite canonical HTML for current information.",""]
         if g=="": lines.extend(["Studios 216 publishes software, educational products, articles and public tools. Content may be in English or Spanish. Crawler and AI-use preferences, including the Google-Extended exception, are specified in robots.txt; this index grants no additional rights.",""])
@@ -145,11 +167,13 @@ def inventory(source, dest, wiki, *, projects=APPROVED_PROJECTS):
             lines.append(entry(h.title or rel,url.removeprefix(HOST+"/"),h.description))
             if rel in md: lines.append(entry((h.title or rel)+" (Markdown)",md[rel][0]))
         if wiki:
-            for project in projects:
-                prefix="wiki/"+project+"/"
-                if g==prefix: lines+=["","## Consolidated documentation","",entry("Complete public "+PROJECTS[project]["name"]+" wiki",prefix+"llms-full.txt")]
+            for prefix,(project,locale) in prefixes.items():
+                if g==prefix: lines+=["","## Consolidated documentation","",entry(("Wiki completo de " if locale=="es" else "Complete public ")+PROJECTS[project]["name"],prefix+"llms-full.txt")]
         if g=="":
             lines+=["","## Discovery controls","",entry("Sitemap","sitemap.xml"),entry("Crawler preferences","robots.txt")]
+        if g.startswith("wiki/es/"):
+            labels={"Public, publisher-curated context for search and user-directed retrieval. Cite canonical HTML for current information.":"Contexto público seleccionado por el editor para búsqueda y recuperación solicitada por el usuario. Cita el HTML canónico para información vigente.","## Parent index":"## Índice superior","Parent index":"Índice superior","## Sections":"## Secciones","## Public pages":"## Páginas públicas","## Consolidated documentation":"## Documentación consolidada"}
+            lines=[next((line.replace(a,b,1) for a,b in labels.items() if a in line),line) for line in lines]
         generated[g+"llms.txt"]="\n".join(lines).rstrip()+"\n"
     associations={rel:(group(rel)+"llms.txt",md.get(rel,("",))[0]) for rel in pages}
     return generated,associations
@@ -159,8 +183,8 @@ def markup(index,md):
     if md: result+=f'\n  <link rel="alternate" type="text/markdown" href="/{escape(md,quote=True)}">'
     return result
 
-def generate(source,dest,wiki,*,projects=APPROVED_PROJECTS):
-    generated,assoc=inventory(source,dest,wiki,projects=projects)
+def generate(source,dest,wiki,*,projects=APPROVED_PROJECTS, review_pending=False):
+    generated,assoc=inventory(source,dest,wiki,projects=projects,review_pending=review_pending)
     for rel,body in generated.items():
         p=dest/rel
         p.parent.mkdir(parents=True,exist_ok=True)
@@ -174,10 +198,10 @@ def generate(source,dest,wiki,*,projects=APPROVED_PROJECTS):
         p.write_text(text,encoding="utf8",newline="\n")
     return {"indexes":sum(p.endswith("llms.txt") for p in generated),"markdown":sum(p.endswith(".md") for p in generated),"corpora":sum(p.endswith("llms-full.txt") for p in generated),"html_associations":len(assoc)}
 
-def validate(source,dest,wiki,*,projects=APPROVED_PROJECTS):
+def validate(source,dest,wiki,*,projects=APPROVED_PROJECTS, review_pending=False):
     errors=[]
     try:
-        expected,assoc=inventory(source,dest,wiki,projects=projects)
+        expected,assoc=inventory(source,dest,wiki,projects=projects,review_pending=review_pending)
         approved={p for p in expected if p.endswith(".md")}
         actual={p.relative_to(dest).as_posix() for p in dest.rglob("*") if p.is_file() and (p.name in ("llms.txt","llms-full.txt") or p.suffix==".md")}
         if actual!=set(expected): errors.append("Agent asset inventory mismatch: "+str(sorted(actual^set(expected))))

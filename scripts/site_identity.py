@@ -31,8 +31,8 @@ def href(a):
 
 def role(a):
     x=href(a)
-    if x=="/products/":return "products"
-    if x=="/wiki/":return "wiki"
+    if x in ("/products/","/es/productos/"):return "products"
+    if x in ("/wiki/","/wiki/es/"):return "wiki"
     if x in ("/articles/","/articles/es/","/articles/en/"):return "articles"
     if x in ("/tools/","/es/herramientas/"):
         # Language switches have their own label and must remain intact.
@@ -48,7 +48,7 @@ def normalise_navigation(t,rel,wiki):
     head=m.group(0).replace('href="/dentitrace/#features"','href="/dentitrace/details.html#features"')
     es=bool(re.search(r'<html\b[^>]*\blang=["\']es(?:["\'-])',t,re.I))
     labels={"products":"Productos" if es else "Products","wiki":"Wiki","articles":"Artículos" if es else "Articles","about":"Acerca de" if es else "About","contact":"Contacto" if es else "Contact"}
-    targets={"products":"/products/","wiki":"/wiki/","articles":"/articles/es/" if es else "/articles/","about":"/about.html","contact":CONTACT}
+    targets={"products":"/es/productos/" if es else "/products/","wiki":"/wiki/es/" if es else "/wiki/","articles":"/articles/es/" if es else "/articles/","about":"/about.html","contact":CONTACT}
     records=[]
     def process(match):
         opening,body,closing=match.groups()
@@ -59,8 +59,10 @@ def normalise_navigation(t,rel,wiki):
         general="products" in selected and ("articles" in selected or "about" in selected or rel=="products/index.html")
         if not general:
             if wiki:
+                if "wiki" in selected and es:
+                    body=body.replace(selected["wiki"],selected["wiki"].replace('href="/wiki/"','href="/wiki/es/"'),1)
                 if "wiki" not in selected:
-                    link='<a href="/wiki/" data-wiki-nav="true">Wiki</a>'
+                    link=f'<a href="{targets["wiki"]}" data-wiki-nav="true">Wiki</a>'
                     p=selected.get("products")
                     if p:body=body.replace(p,p+link,1)
                     else:body+=link
@@ -80,9 +82,12 @@ def normalise_navigation(t,rel,wiki):
         def link(k):
             if k in selected:
                 a=selected[k]
+                if k=="products" and es:a=a.replace('href="/products/"','href="/es/productos/"')
+                if k=="wiki" and es:a=a.replace('href="/wiki/"','href="/wiki/es/"')
+                if k=="articles" and es:a=a.replace('href="/articles/"','href="/articles/es/"')
                 if k=="about" and not es:a=re.sub(r">About Us</a>",">About</a>",a)
                 return a
-            active=' aria-current="page"' if k=="wiki" and rel=="wiki/index.html" else ""
+            active=' aria-current="page"' if k=="wiki" and rel in ("wiki/index.html","wiki/es/index.html") else ""
             return f'<a href="{targets[k]}"{active}>{html.escape(labels[k])}</a>'
         ordered=[k for k in ORDER if k!="wiki" or wiki]
         body=body.replace(marker,"".join(link(k) for k in ordered),1)
@@ -100,8 +105,8 @@ def normalise_navigation(t,rel,wiki):
     if len(records)==1 and records[0]["type"]=="institutional":
         head=re.sub(r'(<nav\b[^>]*class=")hidden md:flex\b',r'\1flex',head,count=1)
     if not records and wiki:
-        head=head[:-9]+'<a href="/wiki/" data-wiki-nav="true">Wiki</a></header>'
-        records.append({"type":"minimal","links":["/wiki/"]})
+        head=head[:-9]+f'<a href="{targets["wiki"]}" data-wiki-nav="true">Wiki</a></header>'
+        records.append({"type":"minimal","links":[targets["wiki"]]})
     out=t[:m.start()]+head+t[m.end():]
     if any(x["type"]=="institutional" for x in records):
         out=out.replace("</head>",'<link rel="stylesheet" href="/assets/css/site-identity.css" data-studios216-nav-style="v1"></head>',1)

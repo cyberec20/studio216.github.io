@@ -30,8 +30,12 @@ The professional selects the appropriate clinical information and treatment.
 
 Compatible General Consultation, Implantology and Pediatric Dentistry forms allow retrieval of information from a previous visit of the same patient.
 
-The prescription workflow also allows voluntary retrieval of medications, quantities and instructions from the latest valid previous prescription. The professional can edit, remove or add medications. Previous prescription notes are not copied. The retrieved medications must be reviewed before saving or producing the new prescription PDF.
+In the prescription workflow, the professional can voluntarily retrieve medications, quantities and instructions from the latest valid previous prescription. The notes are not copied. Review the retrieved medications, edit, remove or add them as appropriate, then save or generate the new prescription PDF.
 
 Closing an encounter preserves the relevant patient, clinic, professional and document context. Later profile changes do not retroactively replace that captured information.
 
 See [dental chart](dental-chart.md), [documents and history](documents-and-history.md) and [collaboration](collaboration.md).
+
+## A second visit: reuse is not a new decision
+
+In a fictional case, a clinician opens the patient's next encounter, reviews the earlier consultation and retrieves compatible information. The clinician then checks what still applies, edits the new record and saves it. The earlier encounter remains available for review. A previous prescription is a starting point only: its medications and instructions need a fresh professional review, and its notes are not copied. See [dental chart](dental-chart.md) and [documents and history](documents-and-history.md).

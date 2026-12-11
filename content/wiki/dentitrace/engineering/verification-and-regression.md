@@ -36,3 +36,7 @@ Verification should challenge the implementation using observable behavior, comp
 The project uses automated and human acceptance where appropriate. It does not claim clinical, accessibility, security or performance certification merely because focused tests or internal validators passed.
 
 See [production readiness](production-readiness.md) and [case studies](case-studies.md).
+
+## What each type of evidence can establish
+
+A contract test checks a defined behavior under its inputs. A browser check observes a specific interaction. A document comparison checks the intended content and presentation of a selected artifact. A production observation concerns a particular deployed version, journey and conditions. Do not substitute one for another or infer an exhaustive guarantee from any single passing check.

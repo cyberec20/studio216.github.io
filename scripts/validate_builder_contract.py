@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 from __future__ import annotations
 
+import argparse
 import html
 import json
 import re
@@ -73,9 +74,9 @@ def external_anchor_contract(fragment: str, label: str) -> None:
             fail(f"{label}: external link lacks noopener rel: {href}")
 
 
-def validate_articles() -> None:
+def validate_articles(review_pending=False) -> None:
     checked = 0
-    for meta_path, meta in builder.load_metadata():
+    for meta_path, meta in builder.load_metadata(review_pending=review_pending):
         if meta.get("status") != "published":
             continue
         for lang in sorted(meta["versions"]):
@@ -201,7 +202,10 @@ def validate_sitemap() -> None:
 
 
 def main() -> int:
-    validate_articles()
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--review-pending",action="store_true")
+    args=parser.parse_args()
+    validate_articles(args.review_pending)
     validate_index_inventory()
     validate_sitemap()
 

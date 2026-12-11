@@ -18,3 +18,7 @@ This section reconstructs the working method from dated project records. The [de
 | [Case studies](case-studies.md) | Concrete examples of decisions, intervention and results |
 
 For the product decisions that this process supports, see [Product & Architecture Decisions](../decisions/index.md). For the current functional scope, see [the project wiki](../index.md).
+
+## Choose an engineering question
+
+To understand how intent becomes verifiable behavior, read [specification-driven engineering](specification-driven-engineering.md). To compare kinds of proof, read [verification and regression](verification-and-regression.md). To see those principles applied to actual challenges, explore [case studies](case-studies.md).

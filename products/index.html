@@ -31,9 +31,26 @@
     .product-card h3{color:#fff;font-size:1.2rem;line-height:1.45;font-weight:800;margin-top:.8rem}.product-card p{color:#9ca3af;font-size:.92rem;line-height:1.65;margin-top:.7rem}
     .product-action{margin-top:auto;padding-top:1.25rem;color:#60a5fa;font-size:.86rem;font-weight:700}
     @media(max-width:900px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.product-grid{grid-template-columns:1fr}.catalog-shell{width:min(100% - 1.5rem,1180px)}}
-  </style>
+
+/* Catalog: local layout safeguards; external utility CSS is not required for logo sizing or navigation reflow. */
+header .catalog-shell{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+header .catalog-shell .studio-brand-lockup img{display:block;height:56px;width:auto;max-width:64px;object-fit:contain;border-radius:6px}
+header .catalog-shell nav{min-width:0;max-width:100%;align-items:center;flex-wrap:wrap;gap:8px 14px}
+header .catalog-shell nav a{overflow-wrap:anywhere}
+header .catalog-shell nav:first-of-type{display:flex}
+header .catalog-shell nav:last-of-type{display:none}
+.product-grid,.product-card,.product-media,.product-card-body{min-width:0}
+.product-card h3,.product-card p,.section-heading h2,.section-heading span{overflow-wrap:anywhere}
+@media(max-width:767px){header .catalog-shell .studio-brand-lockup img{height:48px}header .catalog-shell nav:first-of-type{display:none}header .catalog-shell nav:last-of-type{display:flex}}
+@media(max-width:640px){.product-grid{grid-template-columns:minmax(0,1fr)}}
+
+</style>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://studios216.com/products/#collection","url":"https://studios216.com/products/","name":"Products | Studios 216","description":"Software, courses, books, and audio created by Studios 216.","isPartOf":{"@id":"https://studios216.com/#website"},"mainEntity":{"@type":"ItemList","numberOfItems":11,"itemListElement":[{"@type":"ListItem","name":"DentiTrace","url":"https://studios216.com/dentitrace/","position":1},{"@type":"ListItem","position":2,"name":"DiffDocs","url":"https://studios216.com/diffdocs/"},{"@type":"ListItem","position":3,"name":"WattsWise: Electric Calculator","url":"https://studios216.com/wattswise/"},{"@type":"ListItem","position":4,"name":"Storytelling con datos","url":"https://studios216.com/storytelling-con-datos/"},{"@type":"ListItem","position":5,"name":"Técnicas de Visualización de Datos","url":"https://studios216.com/tecnicas-visualizacion-datos/"},{"@type":"ListItem","position":6,"name":"Storytelling Tactics to Make Exciting Speeches","url":"https://studios216.com/storytelling-tactics-exciting-speeches/"},{"@type":"ListItem","position":7,"name":"Un e-mail de motivación hipnótica","url":"https://studios216.com/email-motivacion-hipnotica/"},{"@type":"ListItem","position":8,"name":"An e-mail of hypnotic motivation","url":"https://studios216.com/email-hypnotic-motivation/"},{"@type":"ListItem","position":9,"name":"Lenny the Little Sea Lion Learns Kindness","url":"https://studios216.com/lenny-the-little-sea-lion-learns-kindness/"},{"@type":"ListItem","position":10,"name":"Máxima relajación: relájate y elimina el estrés de tu cuerpo y mente","url":"https://studios216.com/maxima-relajacion/"},{"@type":"ListItem","position":11,"name":"Impulsador de confianza hipnótica","url":"https://studios216.com/impulsador-confianza-hipnotica/"}]}}</script>
   <link rel="stylesheet" href="/assets/css/institutional-brand.css">
+<link rel="alternate" hreflang="en" href="https://studios216.com/products/">
+  <link rel="alternate" hreflang="es" href="https://studios216.com/es/productos/">
+  <link rel="alternate" hreflang="x-default" href="https://studios216.com/products/">
+  <style>.studio-locale{display:flex;justify-content:flex-end;gap:8px;align-items:center;flex-wrap:wrap;max-width:1152px;margin:6px auto 0;font-size:.875rem}.studio-locale a,.studio-locale span{padding:6px 10px;border:1px solid #344455;border-radius:7px;color:#cbd5e1}.studio-locale span{color:white;background:#17283a;border-color:#7da9e8}.studio-locale a:focus-visible{outline:2px solid #93c5fd}</style>
 </head>
 <body class="text-gray-300 min-h-screen flex flex-col">
   <header class="p-5 sm:p-6 border-b border-gray-900 sticky top-0 z-50 backdrop-blur-md bg-black/75">
@@ -48,12 +65,12 @@
       </nav>
       <nav class="md:hidden flex items-center gap-4 text-sm" aria-label="Mobile navigation"><a href="/products/" class="text-white" aria-current="page">Products</a><a href="/articles/" class="text-gray-400">Articles</a></nav>
     </div>
-  </header>
+  <div class="studio-locale" aria-label="Language"><span lang="en" aria-current="true">English</span><a href="/es/productos/" hreflang="es" lang="es">Español</a></div></header>
   <main class="flex-grow py-14 sm:py-20">
     <div class="catalog-shell space-y-14">
-      <section class="hero-copy"><p class="text-xs font-bold text-blue-400 uppercase tracking-[0.2em]">Studios216 catalog</p><h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight mt-4">Products</h1><p class="text-lg text-gray-400 leading-relaxed mt-5">Software, courses, books, and audio resources built or published by Studios216.</p></section>
+      <section class="hero-copy"><p class="text-xs font-bold text-blue-400 uppercase tracking-[0.2em]">Studios216 catalog</p><h1 class="text-4xl sm:text-5xl font-black text-white tracking-tight mt-4">Products</h1><p class="text-lg text-gray-400 leading-relaxed mt-5">Choose by purpose: solve a practical task, develop a skill, or set aside time for reading and guided audio. The language labels describe the product, not the catalog; open its product page for the details.</p></section>
       <section class="catalog-section" aria-labelledby="software-heading">
-      <div class="section-heading"><h2 id="software-heading">Software</h2><span>3 products</span></div>
+      <div class="section-heading"><h2 id="software-heading">Software</h2><span>3 products</span></div><p class="text-gray-400 mb-4">Want to see how the software works before choosing? Explore the <a href="/wiki/dentitrace/" class="underline">DentiTrace guides</a> and <a href="/wiki/wattswise/" class="underline">WattsWise guides</a>.</p>
       <div class="product-grid"><a href="/dentitrace/" class="product-card group"
              data-analytics-impression="product_impression" data-analytics-event="product_click"
              data-product-id="dentitrace" data-product-name="DentiTrace"
@@ -62,7 +79,7 @@
           <div class="product-card-body">
             <div class="flex items-center justify-between gap-3"><span class="product-type">SAAS</span><span class="product-language">ES · EN · PT</span></div>
             <h3>DentiTrace</h3>
-            <p>Dental practice management software that brings interactive odontograms, patient records, clinical collaboration, scheduling, and treatment finances into one workspace.</p>
+            <p>Keep patient records and interactive dental charts connected to care. Coordinate authorized clinical work, scheduling and treatment finances in one clinic workspace.</p>
             <span class="product-action">View product →</span>
           </div>
         </a>
@@ -74,7 +91,7 @@
           <div class="product-card-body">
             <div class="flex items-center justify-between gap-3"><span class="product-type">SAAS</span><span class="product-language">ES · EN</span></div>
             <h3>DiffDocs</h3>
-            <p>Compare document versions and spot additions, deletions, edits, and moved content through visual results that are easy to review.</p>
+            <p>Start with two document versions. Identify additions, deletions, edits and moved content, then review the differences in their visual context.</p>
             <span class="product-action">View product →</span>
           </div>
         </a>
@@ -86,14 +103,14 @@
           <div class="product-card-body">
             <div class="flex items-center justify-between gap-3"><span class="product-type">APP</span><span class="product-language">ES · EN</span></div>
             <h3>WattsWise: Electric Calculator</h3>
-            <p>An electrical calculator for professionals that brings voltage drop, power, and diagnostics together in one tool.</p>
+            <p>Calculate power and voltage drop with shared electrical context, then use the relevant reference or diagnostic tool. Recheck the assumptions as you move between calculations.</p>
             <span class="product-action">View product →</span>
           </div>
         </a></div>
     </section>
 
 <section class="catalog-section" aria-labelledby="courses-heading">
-      <div class="section-heading"><h2 id="courses-heading">Courses</h2><span>3 products</span></div>
+      <div class="section-heading"><h2 id="courses-heading">Courses</h2><span>3 products</span></div><p class="text-gray-400 mb-4">Is your challenge the chart, the data presentation, or the speech itself? If you already have a chart to improve, try the <a href="/tools/data-visualization/checklist/" class="underline">free Visual Quality Lab</a> first.</p>
       <div class="product-grid"><a href="/storytelling-con-datos/" class="product-card group"
              data-analytics-impression="product_impression" data-analytics-event="product_click"
              data-product-id="SCD" data-product-name="Storytelling con datos"
@@ -102,7 +119,7 @@
           <div class="product-card-body">
             <div class="flex items-center justify-between gap-3"><span class="product-type">COURSE</span><span class="product-language">ES</span></div>
             <h3>Storytelling con datos</h3>
-            <p>Turn data, charts, and conclusions into clear, structured presentations that are easier to follow through applied storytelling.</p>
+            <p>Turn a finding into a presentation: connect charts, conclusions and delivery through applied storytelling.</p>
             <span class="product-action">View course →</span>
           </div>
         </a>
@@ -114,7 +131,7 @@
           <div class="product-card-body">
             <div class="flex items-center justify-between gap-3"><span class="product-type">COURSE</span><span class="product-language">ES</span></div>
             <h3>Técnicas de Visualización de Datos</h3>
-            <p>Learn to choose appropriate charts, use color with purpose, and direct attention toward the findings that matter most.</p>
+            <p>Choose a chart, refine its visual structure and use color to direct attention toward the finding.</p>
             <span class="product-action">View course →</span>
           </div>
         </a>
@@ -126,14 +143,14 @@
           <div class="product-card-body">
             <div class="flex items-center justify-between gap-3"><span class="product-type">COURSE</span><span class="product-language">EN</span></div>
             <h3>Storytelling Tactics to Make Exciting Speeches</h3>
-            <p>Build clearer, more memorable speeches with practical storytelling and communication techniques designed for real presentations.</p>
+            <p>Shape a speech around your audience and story; practice storytelling and communication for real presentations.</p>
             <span class="product-action">View course →</span>
           </div>
         </a></div>
     </section>
 
 <section class="catalog-section" aria-labelledby="books-heading">
-      <div class="section-heading"><h2 id="books-heading">Books</h2><span>3 products</span></div>
+      <div class="section-heading"><h2 id="books-heading">Books</h2><span>3 products</span></div><p class="text-gray-400 mb-4">Choose a language for the motivational messages, or share an illustrated story in English.</p>
       <div class="product-grid"><a href="/email-motivacion-hipnotica/" class="product-card group"
              data-analytics-impression="product_impression" data-analytics-event="product_click"
              data-product-id="Mail_ES" data-product-name="Un e-mail de motivación hipnótica"
@@ -142,8 +159,8 @@
           <div class="product-card-body">
             <div class="flex items-center justify-between gap-3"><span class="product-type">BOOK</span><span class="product-language">ES</span></div>
             <h3>Un e-mail de motivación hipnótica</h3>
-            <p>28 mensajes breves para cuando la motivación baja y necesitas volver a escuchar con claridad lo que de verdad te mueve.</p>
-            <span class="product-action">Ver libro →</span>
+            <p>28 short messages in Spanish for moments when motivation fades and you want to reconnect with what matters.</p>
+            <span class="product-action">View book →</span>
           </div>
         </a>
 <a href="/email-hypnotic-motivation/" class="product-card group"
@@ -154,7 +171,7 @@
           <div class="product-card-body">
             <div class="flex items-center justify-between gap-3"><span class="product-type">BOOK</span><span class="product-language">EN</span></div>
             <h3>An e-mail of hypnotic motivation</h3>
-            <p>28 short messages for the moments when motivation fades and you want to reconnect with what still matters.</p>
+            <p>28 short messages in English for moments when motivation fades and you want to reconnect with what matters.</p>
             <span class="product-action">View book →</span>
           </div>
         </a>
@@ -178,11 +195,11 @@
              data-analytics-impression="product_impression" data-analytics-event="product_click"
              data-product-id="MR" data-product-name="Máxima relajación: relájate y elimina el estrés de tu cuerpo y mente"
              data-analytics-placement="products_catalog" data-analytics-destination="/maxima-relajacion/">
-          <div class="product-media"><img src="/assets/products/maxima-relajacion.png" alt="Máxima relajación: relájate y elimina el estrés de tu cuerpo y mente" width="720" height="720" loading="lazy" decoding="async"></div>
+          <div class="product-media"><img src="/assets/products/maxima-relajacion.png" alt="Máxima relajación audio cover" width="720" height="720" loading="lazy" decoding="async"></div>
           <div class="product-card-body">
             <div class="flex items-center justify-between gap-3"><span class="product-type">AUDIO</span><span class="product-language">ES</span></div>
-            <h3>Máxima relajación: relájate y elimina el estrés de tu cuerpo y mente</h3>
-            <p>A nearly one-hour guided relaxation audio in Spanish for slowing down, easing physical tension, and making room for a quieter pace.</p>
+            <h3>Máxima relajación</h3>
+            <p>A nearly one-hour guided audio in Spanish for slowing down, attending to bodily sensations, and making room for rest.</p>
             <span class="product-action">View audio →</span>
           </div>
         </a>

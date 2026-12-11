@@ -136,6 +136,7 @@ for path in html_files:
     links.feed(text)
     app = "https://dentitrace.studios216.com/"
     relname = rel.as_posix()
+    if relname.startswith("wiki/es/"): relname="wiki/"+relname.removeprefix("wiki/es/")
     if relname.startswith("wiki/") or relname in ("dentitrace/index.html", "dentitrace/es/index.html"):
         actual_actions = []
         from wiki_projects import PROJECTS

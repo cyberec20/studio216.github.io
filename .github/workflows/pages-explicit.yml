@@ -28,6 +28,9 @@ jobs:
       - name: Install editorial build dependency
         run: pip install -r requirements-editorial.txt
 
+      - name: Test version-bound editorial release gate
+        run: python scripts/test_editorial_gate.py
+
       - name: Validate article metadata and publishing gates
         run: python scripts/build_articles.py --check
 

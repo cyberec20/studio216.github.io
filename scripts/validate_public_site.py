@@ -24,7 +24,10 @@ wiki_mode = parser.add_mutually_exclusive_group()
 wiki_mode.add_argument("--publish-wiki", action="store_true", help="Validate the approved Wiki publication artifact.")
 wiki_mode.add_argument("--wiki-candidate", action="store_true", help="Validate explicit offline candidate only.")
 wiki_mode.add_argument("--wiki-wattswise-candidate", action="store_true", help="Validate isolated combined review candidate.")
+parser.add_argument("--review-pending",action="store_true",help="Only for isolated Wiki review artifacts.")
 args = parser.parse_args()
+if args.review_pending and (not args.wiki_candidate or Path(args.root).resolve().is_relative_to(REPO_ROOT)):
+    parser.error("Pending approval review requires an external Wiki candidate")
 from wiki_projects import PROJECTS, selected_projects
 projects=selected_projects(args.wiki_wattswise_candidate)
 include_wiki=args.wiki_candidate or args.publish_wiki or args.wiki_wattswise_candidate
@@ -150,20 +153,75 @@ else:
                 if tag == "footer": self.in_footer = False
             def handle_data(self, data):
                 if self.in_footer: self.footer_text.append(data)
-        actual_projects={p.name for p in (root/"wiki").iterdir() if p.is_dir() and p.name!="assets"}
-        if actual_projects!=set(projects): errors.append("Wiki project inventory differs from approved selection")
+        from wiki_locales import locales, hub_locales, prefix as wiki_prefix
         from build_wiki_preview import load_documents
-        expected_wiki={"wiki/index.html","wiki/llms.txt","wiki/assets/wiki.css","wiki/assets/wiki.js"}
+        allowed_hubs=hub_locales(projects,args.publish_wiki)
+        actual_projects={p.name for p in (root/"wiki").iterdir() if p.is_dir() and p.name!="assets"}
+        if actual_projects!=set(projects)|set(allowed_hubs)-{"en"}: errors.append("Wiki project/locale inventory differs from approved selection")
+        expected_wiki={"wiki/assets/wiki.css","wiki/assets/wiki.js"}
+        for lang in allowed_hubs:
+            expected_wiki.update(wiki_prefix(lang).lstrip("/")+x for x in ("index.html","llms.txt"))
         for project in projects:
-            prefix="wiki/"+project+"/"
-            expected_wiki.update(prefix+x for x in ("search-index.js","llms.txt","llms-full.txt","docs/llms.txt","decisions/llms.txt","engineering/llms.txt"))
-            for key,doc in load_documents(project).items():
-                rel=doc["url"].lstrip("/")
-                expected_wiki.add(rel+"index.html" if rel.endswith("/") else rel)
-                expected_wiki.add(prefix+key)
+            for lang in locales(project,args.publish_wiki):
+                prefix=wiki_prefix(lang).lstrip("/")+project+"/"
+                expected_wiki.update(prefix+x for x in ("search-index.js","llms.txt","llms-full.txt","docs/llms.txt","decisions/llms.txt","engineering/llms.txt"))
+                for key,doc in load_documents(project,lang).items():
+                    rel=doc["url"].lstrip("/")
+                    expected_wiki.add(rel+"index.html" if rel.endswith("/") else rel)
+                    expected_wiki.add(prefix+key)
         actual_wiki={p.relative_to(root).as_posix() for p in (root/"wiki").rglob("*") if p.is_file()}
         if actual_wiki!=expected_wiki:
             errors.append("Wiki file allowlist mismatch: "+str(sorted(actual_wiki^expected_wiki)))
+
+        # Bilingual completeness is a publication invariant, not a one-off audit.
+        from html.parser import HTMLParser
+        from urllib.parse import urlsplit, urljoin, unquote
+        import xml.etree.ElementTree as ET
+        class WikiParity(HTMLParser):
+            def __init__(self, text):
+                super().__init__(convert_charrefs=True); self.lang=None; self.ids=[]; self.links=[]; self.canon=[]; self.alt=[]; self.feed(text)
+            def handle_starttag(self, tag, attrs):
+                a=dict(attrs)
+                if "id" in a: self.ids.append(a["id"])
+                if tag=="html": self.lang=a.get("lang")
+                if tag=="a": self.links.append(a)
+                if tag=="link" and a.get("rel")=="canonical": self.canon.append(a.get("href"))
+                if tag=="link" and a.get("hreflang"): self.alt.append((a["hreflang"],a.get("href")))
+        host="https://studios216.com"
+        if set(allowed_hubs)!={"en","es"}: errors.append("Wiki requires complete ES/EN")
+        pairs={"/wiki/":"/wiki/es/"}
+        for project in projects:
+            if set(locales(project,args.publish_wiki))!={"en","es"}: errors.append("Wiki project requires ES/EN: "+project)
+            en=load_documents(project,"en");es=load_documents(project,"es")
+            for key in en: pairs[en[key]["url"]]=es[key]["url"]
+        parsed={}
+        for url in set(pairs)|set(pairs.values()):
+            rel=url.lstrip("/")+("index.html" if url.endswith("/") else "")
+            file=root/rel
+            if not file.is_file(): errors.append("Missing Wiki counterpart: "+url);continue
+            parsed[url]=WikiParity(file.read_text(encoding="utf8"))
+        sitemap={x.text for x in ET.parse(root/"sitemap.xml").findall(".//{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+        for en,es in pairs.items():
+            if en not in parsed or es not in parsed: continue
+            expected={"en":host+en,"es":host+es,"x-default":host+en}
+            for lang,url in (("en",en),("es",es)):
+                page=parsed[url]
+                if page.lang!=lang or page.canon!=[host+url] or len(page.alt)!=3 or dict(page.alt)!=expected or host+url not in sitemap:
+                    errors.append("Wiki language/canonical/hreflang/sitemap mismatch: "+url)
+                switches=[(a["data-wiki-lang"],a.get("href")) for a in page.links if "data-wiki-lang" in a]
+                if len(switches)!=2 or dict(switches)!={"en":en,"es":es}: errors.append("Wiki language selector mismatch: "+url)
+                for a in page.links:
+                    href=a.get("href","");u=urlsplit(urljoin(host+url,href))
+                    if u.netloc!="studios216.com" or not u.path.startswith("/wiki/"): continue
+                    if u.path not in parsed: errors.append("Unknown Wiki target: "+url+" -> "+href);continue
+                    if u.fragment and unquote(u.fragment) not in parsed[u.path].ids: errors.append("Missing Wiki anchor: "+url+" -> "+href)
+                    if "data-wiki-lang" not in a and u.path.startswith("/wiki/es/")!=(lang=="es"): errors.append("Wrong Wiki link language: "+url+" -> "+href)
+        for prod in ("dentitrace","wattswise"):
+            for lang,rel in (("es",prod+"/es/index.html"),("en",prod+"/index.html")):
+                for a in WikiParity((root/rel).read_text(encoding="utf8")).links:
+                    u=urlsplit(urljoin(host+"/"+rel,a.get("href","")))
+                    if u.netloc=="studios216.com" and u.path.startswith("/wiki/") and (u.path not in parsed or u.path.startswith("/wiki/es/")!=(lang=="es")):
+                        errors.append("Wrong product Wiki link: "+rel+" -> "+u.path)
 
         official = "https://dentitrace.studios216.com"
         product_routes = {official + p for p in ("/", "/faq", "/pricing", "/terms", "/privacy", "/refund-policy")}
@@ -171,18 +229,19 @@ else:
         for page in sorted((root / "wiki").rglob("*.html")):
             parsed = WikiLinks()
             parsed.feed(page.read_text(encoding="utf8"))
-            if copyright_text not in "".join(parsed.footer_text):
+            expected_copyright=copyright_text.replace("All rights reserved.","Todos los derechos reservados.") if page.is_relative_to(root/"wiki/es") else copyright_text
+            if expected_copyright not in "".join(parsed.footer_text):
                 errors.append(f"Missing canonical Wiki footer: {page.relative_to(root)}")
             if any(h.startswith(("/dentitrace/", "https://studios216.com/dentitrace/")) for h in parsed.links):
                 errors.append(f"Stale institutional product link in Wiki: {page.relative_to(root)}")
-            if page.is_relative_to(root / "wiki/dentitrace") and set(parsed.footer_links) != product_routes:
+            if (page.is_relative_to(root / "wiki/dentitrace") or page.is_relative_to(root / "wiki/es/dentitrace")) and set(parsed.footer_links) != product_routes:
                 errors.append(f"Incorrect official product footer links: {page.relative_to(root)}")
-            if page.is_relative_to(root/"wiki/wattswise"):
+            if page.is_relative_to(root/"wiki/wattswise") or page.is_relative_to(root/"wiki/es/wattswise"):
                 info=PROJECTS["wattswise"];expected={info["product_url"]+suffix for _,suffix in info["footer"]}
                 if set(parsed.footer_links)!=expected: errors.append(f"Incorrect WattsWise footer links: {page.relative_to(root)}")
 
     from agent_context import validate
-    approved_markdown, agent_errors = validate(REPO_ROOT, root, include_wiki, projects=projects)
+    approved_markdown, agent_errors = validate(REPO_ROOT, root, include_wiki, projects=projects,review_pending=args.review_pending)
     errors.extend(agent_errors)
     for path in sorted(p for p in root.rglob("*") if p.is_file()):
         rel = path.relative_to(root)

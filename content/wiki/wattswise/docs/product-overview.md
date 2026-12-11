@@ -19,3 +19,7 @@ WattsWise organizes recurring electrical calculations around shared technical co
 A power calculation can supply current, voltage and power factor to a voltage-drop calculation. An edit in a related screen may change shared electrical quantities; independent tasks retain their own entries within the session. Regional presets, local persistence, English and Spanish localization and project-file tools support this workflow.
 
 The original plan included additional motor, lighting and demand calculations. These are not established by the reconciled navigation and are not presented as delivered features. See [architecture](architecture.md), [getting started](getting-started.md) and [projects and access](projects-and-access.md).
+
+## Which tool answers which question?
+
+Start with [power and current](power-and-current.md) for shared load context, [voltage drop](voltage-drop.md) for conductor loss, or [short circuit](short-circuit.md) for the simplified source estimate. For installation references use [conductors](conductors.md) and [conduit fill](conduit-fill.md). For other questions see [energy](energy-consumption.md), [insulation diagnostics](insulation-diagnostics.md), [imbalance](three-phase-imbalance.md) and [power factor correction](power-factor-correction.md). These are distinct checks; their results do not constitute a complete design.

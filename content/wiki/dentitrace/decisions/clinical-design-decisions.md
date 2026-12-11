@@ -135,3 +135,7 @@
 **Related reading.** [Clinical care](../docs/clinical-care.md); [Verification and regression](../engineering/verification-and-regression.md); [D07 — Keep findings distinct from proposed treatment](clinical-design-decisions.md#d07-keep-findings-distinct-from-proposed-treatment).
 
 [Clinical care](../docs/clinical-care.md) · [Engineering case studies](../engineering/case-studies.md)
+
+## From a design decision to a clinical task
+
+The decisions above explain why a historical record retains its context, why a finding differs from proposed treatment, and why delegated work does not transfer professional responsibility. For practical guidance see [dental chart](../docs/dental-chart.md), [documents and history](../docs/documents-and-history.md) and [collaboration](../docs/collaboration.md).

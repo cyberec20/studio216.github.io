@@ -28,3 +28,7 @@ Clinic logos, professional signature images and stamps may appear in compatible 
 Authorized users may download and manually share supported documents through appropriate clinic communication channels. These clinical PDF downloads do not constitute bulk data export or automated data migration. Verify the recipient and observe confidentiality and consent requirements before sharing.
 
 See [clinical care](clinical-care.md) and [trust and responsibilities](trust-and-responsibilities.md).
+
+## Example: review a document after a preference changes
+
+Suppose a fictional clinic later changes its display language or professional details. When reviewing a closed visit, use that visit's captured context rather than assuming today's settings describe the past. An accepted consent and an unsigned preview are different records: an intact stored accepted PDF retains its recorded acceptance context. A preview is not evidence of consent. Availability and permissions still apply. See [dental chart](dental-chart.md) and [professional responsibilities](trust-and-responsibilities.md).

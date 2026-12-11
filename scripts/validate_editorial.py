@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 from __future__ import annotations
-import json, sys
+import argparse, json, sys
+from editorial_gate import validate as validate_editorial_gate, EditorialGateError
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
+parser=argparse.ArgumentParser()
+parser.add_argument("--review-pending",action="store_true",help="Local review of pending approval; never publication.")
+args=parser.parse_args()
 errors=[]
 def fail(message:str)->None: errors.append(message)
 
@@ -42,17 +46,10 @@ for meta_path in sorted((ROOT/"content"/"articles"/"meta").glob("*.json")):
         if len(versions)>1 and meta.get("translation_key") is None:
             fail(f"{meta_path.relative_to(ROOT)}: bilingual publication requires translation_key")
         for lang,version in versions.items():
-            editorial=version.get("editorial") or {}
-            ddc=editorial.get("desire_driven_copy") or {}
-            if editorial.get("profile")!="thought-leadership": fail(f"{meta_path.relative_to(ROOT)} {lang}: profile must be thought-leadership")
-            if ddc.get("status")!="passed": fail(f"{meta_path.relative_to(ROOT)} {lang}: Desire-Driven Copy validation is not passed")
-            for key in ("report","full_report"):
-                report=ddc.get(key)
-                if not report or not (ROOT/report).exists(): fail(f"{meta_path.relative_to(ROOT)} {lang}: {key} missing")
-            if editorial.get("seo_review")!="passed": fail(f"{meta_path.relative_to(ROOT)} {lang}: SEO review is not passed")
-            if editorial.get("punctuation_review")!="passed": fail(f"{meta_path.relative_to(ROOT)} {lang}: punctuation review is not passed")
-            if editorial.get("human_read_aloud_review")!="passed": fail(f"{meta_path.relative_to(ROOT)} {lang}: human read-aloud review is not passed")
-            if editorial.get("human_approval")!="approved": fail(f"{meta_path.relative_to(ROOT)} {lang}: human approval is not approved")
+            try:
+                validate_editorial_gate(ROOT,meta["id"],lang,version,review_pending=args.review_pending)
+            except (EditorialGateError,KeyError,ValueError,OSError) as exc:
+                fail(str(exc))
             if not version.get("hero_alt"): fail(f"{meta_path.relative_to(ROOT)} {lang}: hero_alt missing")
             hero_b64=version.get("hero_b64")
             if hero_b64 and not (ROOT/hero_b64).exists(): fail(f"{meta_path.relative_to(ROOT)} {lang}: hero_b64 payload missing")

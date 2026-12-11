@@ -26,14 +26,14 @@ for(const lang of ['es','en']){
    selected_count:score.selectedCount,answered_count:score.answered,
    not_applicable:score.na,not_evaluable:score.unknown,points_earned:score.score,
    points_possible_evaluated:score.max,observed_percentage:score.pct,coverage_percentage:score.coverage,
-   critical_rule_ids:score.critical,critical_unverified_ids:score.criticalUnverified,by_dimension:score.byDimension
+   critical_rule_ids:score.critical,critical_partial_ids:score.criticalPartial,critical_unverified_ids:score.criticalUnverified,diagnostic:score.diagnostic,coverage_base:score.selectedCount-score.excludedNA,by_dimension:score.byDimension
   }};
  const data=enrichAssessment(base,selected,dimensions,lang,{chart:lang==='es'?'Barras':'Bar charts',medium:lang==='es'?'Presentación':'Presentation'});
  const md=buildAIMarkdown(data);
  assert.equal(data.handoff_schema,HANDOFF_SCHEMA);
  assert.equal(data.assessment_id,base.assessment_id);
  assert.equal(data.created_at,base.created_at);
- assert.equal(data.criteria.length,score.selectedCount);
+ assert.equal(data.criteria.length,score.selectedCount);assert(data.criteria.every(c=>c.source_mechanisms.length));assert(md.includes(SCHEMA));
  assert(md.includes(base.assessment_id));
  assert(md.includes(critical.id));
  assert(md.includes(data.context_labels.chart));
@@ -52,7 +52,7 @@ for(const lang of ['es','en']){
  assert(md.length>3000);
  assert(!md.includes('[object Object]'));
  const file=JSON.parse(JSON.stringify(data));
- assert.equal(file.criteria.find(c=>c.id===critical.id).critical,true);
+ assert.equal(file.criteria.find(c=>c.id===critical.id).critical,true);assert(buildAIMarkdown({...data,handoff_schema:'studios216.visual-quality-lab.handoff.0.4.0'}).includes(base.assessment_id));
  const scoreAgain=calculate(context,answers);
  assert.equal(scoreAgain.pct,score.pct);
  assertions+=18+issues.length+unknown.length+excluded.length;
@@ -74,3 +74,5 @@ for(const phrase of ['Convierte tu diagnóstico en mejoras reales','ChatGPT, Cla
 }
 assert(app.includes("option('md'")&&app.includes("option('json'")&&app.includes("option('pdf'")&&app.includes("option('txt'"));
 console.log('PASS bilingual external AI handoff: 2 locales, all issue counts, pending/N-A/critical flags, stable identity and four downloads; '+assertions+' semantic assertions.');
+
+const app2=readFileSync(new URL('../assets/visual-quality-lab/app.js',import.meta.url),'utf8');assert(!app2.includes('recommendations.slice(0,7)'));assert(app2.includes('LEGACY_STORAGE'));console.log('PASS full findings, new fields, and legacy handoff reader.');

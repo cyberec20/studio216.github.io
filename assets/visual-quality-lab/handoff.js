@@ -1,7 +1,8 @@
 /* Studios216 Visual Quality Lab: external AI handoff, standalone bilingual export.
  * Pure functions. No network calls, no automatic editing, no uploads.
  */
-export const HANDOFF_SCHEMA='studios216.visual-quality-lab.handoff.0.4.0';
+export const HANDOFF_SCHEMA='studios216.visual-quality-lab.handoff.0.5.0';
+const LEGACY_HANDOFF='studios216.visual-quality-lab.handoff.0.4.0';
 const dict={
  es:{
  heading:'Plan de mejora de visualización con IA externa',
@@ -9,7 +10,7 @@ const dict={
  goal:'Objetivo para la IA',goalText:'Ayúdame a mejorar la comunicación visual del gráfico o dashboard a partir de estas respuestas. Son observaciones del usuario, no fallas comprobadas por ti.',
  files:'Archivos para trabajar',filesText:'Este Markdown es autosuficiente. El JSON de la evaluación aporta las respuestas estructuradas; ambos comparten el mismo ID. Para corregir directamente el diseño, adjuntaré a la IA externa el gráfico, los datos o el archivo editable si corresponde. Studios216 NO recibió ese archivo.',
  context:'Contexto y resultados',issues:'Hallazgos y acciones (todos, sin recortes)',issuesNone:'No se declararon problemas parciales o incumplidos. No inventes defectos.',
- pending:'Criterios que requieren comprobación',pendingNone:'No se registraron respuestas «No puedo evaluarlo».',passed:'Criterios declarados cumplidos',na:'Criterios no aplicables',
+ pending:'Criterios que requieren comprobación',pendingNone:'No se declararon criterios pendientes de comprobación.',passed:'Criterios declarados cumplidos',na:'Criterios no aplicables',
  steps:'Instrucciones operativas para la IA',privacy:'Privacidad y límites',
  privacyText:'La IA elegida es EXTERNA a Studios216. No compartas información personal, sensible o confidencial sin autorización. No digas que corregiste un gráfico o archivo sin comprobarlo.',
  info:'Si faltan el gráfico, los datos o el archivo editable, pide el material necesario antes de declarar correcciones realizadas.',
@@ -32,7 +33,7 @@ const dict={
  goal:'Objective for the AI',goalText:'Help me improve the visual communication of this chart or dashboard using these answers. They are user observations, not defects you have independently confirmed.',
  files:'Files to use',filesText:'This Markdown is self-contained. The assessment JSON provides structured responses; both share the same ID. To make direct edits, I may attach the original chart, dataset, or editable file to an EXTERNAL AI. Studios216 did NOT receive that file.',
  context:'Context and results',issues:'Findings and actions (all, no truncation)',issuesNone:'No partial or unmet criteria were reported. Do not invent defects.',
- pending:'Criteria requiring verification',pendingNone:'No “Cannot assess” answers were selected.',passed:'Criteria reported as met',na:'Criteria reported not applicable',
+ pending:'Criteria requiring verification',pendingNone:'No criteria requiring verification were reported.',passed:'Criteria reported as met',na:'Criteria reported not applicable',
  steps:'Operating instructions for the AI',privacy:'Privacy and limits',
  privacyText:'The chosen AI is EXTERNAL to Studios216. Do not share personal, sensitive or confidential data without authorization. Never claim a chart or file was repaired without verification.',
  info:'If the chart, dataset or editable file is missing, request the necessary material before claiming changes were made.',
@@ -60,7 +61,7 @@ export function enrichAssessment(base,selected,dimensions,language,contextLabels
   if(![0,1,2,'na','ne'].includes(answer))throw Error('Incomplete answer: '+r.id);
   return {id:r.id,dimension:r.dimension,dimension_label:names[r.dimension]||r.dimension,
    title:r.title[language],answer,answer_label:dict[language].responses[answer],
-   critical:Boolean(r.critical),problem:r.problem?.[language]||null,action:r.tip[language],
+   critical:Boolean(r.critical),source_mechanisms:r.sourceMechanisms||[],problem:r.problem?.[language]||null,action:r.tip[language],
    verification:r.verify?.[language]||null};
  });
  if(base.result?.selected_count!==criteria.length)throw Error('Selected rules differ from reported count');
@@ -68,15 +69,15 @@ export function enrichAssessment(base,selected,dimensions,language,contextLabels
   disclaimer:dict[language].intro};
 }
 export function buildAIMarkdown(data){
- if(data?.handoff_schema!==HANDOFF_SCHEMA||!dict[data.language])throw Error('Invalid handoff payload');
- const d=dict[data.language],l=d.labels;
+ if(![HANDOFF_SCHEMA,LEGACY_HANDOFF].includes(data?.handoff_schema)||!dict[data.language])throw Error('Invalid handoff payload');
+ const d=dict[data.language],l={...d.labels,delivery:data.language==='es'?'Uso de presentación':'Presentation use',features:data.language==='es'?'Características':'Features'};
  const bullets=[
   [l.id,data.assessment_id],[l.date,data.created_at],[l.language,data.language],
-  ...['chart','subtype','task','purpose','medium','audience','depth','components']
+  ...['chart','subtype','task','purpose','medium','audience','depth','components','delivery','features']
    .filter(k=>data.context_labels?.[k]!=null&&data.context_labels[k]!=='')
    .map(k=>[l[k],Array.isArray(data.context_labels[k])?data.context_labels[k].join(', '):data.context_labels[k]])
  ];
- const res=data.result||{};
+ const res=data.result||{};const es=data.language==='es';const newLabels=es?{partial:'Deficiencias críticas parciales',diagnostic:'Estado diagnóstico',base:'Base de cobertura',schema:'Versión de rúbrica',pendingNA:'N/A crítico: verificar aplicabilidad'}:{partial:'Partial critical deficiencies',diagnostic:'Diagnostic status',base:'Coverage base',schema:'Rubric version',pendingNA:'Critical N/A: verify applicability'};
  const parts=['# '+d.heading,'','> '+d.intro,'','## '+d.goal,'',d.goalText,'',
   '## '+d.files,'',d.filesText,'','## '+d.context,'',
   ...bullets.map(pair=>'- **'+plain(pair[0])+':** '+plain(pair[1])),'',
@@ -84,8 +85,21 @@ export function buildAIMarkdown(data){
   '- **'+l.coverage+':** '+pct(res.coverage_percentage),
   '- **'+l.critical+':** '+(res.critical_rule_ids||[]).length,
   '- **'+l.pending+':** '+(res.critical_unverified_ids||[]).length,
+  '- **'+newLabels.partial+':** '+(res.critical_partial_ids?.length??'—'),
+  '- **'+newLabels.diagnostic+':** '+(res.diagnostic?((es?{'critical-failure':'Corrección crítica prioritaria','critical-partial':'Deficiencia crítica parcial','pending':'Comprobaciones pendientes','no-critical-flag':'Sin deficiencias críticas declaradas'}:{'critical-failure':'Critical correction required','critical-partial':'Partial critical deficiency','pending':'Checks pending','no-critical-flag':'No critical deficiencies reported'})[res.diagnostic]||res.diagnostic):'—'),
+  '- **'+newLabels.schema+':** '+plain(data.schema),
+  '- **'+newLabels.base+':** '+(res.coverage_base??'—'),
   '- **'+l.na+':** '+(res.not_applicable||0),'',
   '## '+d.issues,''];
+ if(res.by_dimension){
+  const at=parts.indexOf('## '+d.issues);
+  const dimensionRows=Object.entries(res.by_dimension).filter(([,x])=>x.selected>0||x.answered>0).map(([id,x])=>{
+    const name=data.criteria.find(c=>c.dimension===id)?.dimension_label||id;
+    return '- '+name+': '+pct(x.total?Math.round(x.scored/x.total*100):null)+(x.evaluated!=null?' · '+x.evaluated+'/'+x.applicable+' · '+pct(x.coverage):'');
+  });
+  parts.splice(at,0,'## '+(es?'Resultados por dimensión':'Scores by dimension'),'',...dimensionRows,'');
+ }
+ if(data.schema==='studios216.visual-quality-lab.0.4')parts.splice(parts.indexOf('## '+d.issues),0,es?'Cumplimiento: puntos sobre criterios puntuados. Cobertura: criterios puntuados sobre seleccionados menos N/A no críticos. Un N/A crítico permanece pendiente. No compares porcentajes entre versiones sin reconciliar los criterios.':'Compliance: points over scored criteria. Coverage: scored criteria over selected minus noncritical N/A. Critical N/A remains pending. Do not compare percentages across versions without reconciling criteria.','');
  const problems=data.criteria.filter(c=>c.answer===0||c.answer===1);
  if(!problems.length)parts.push(d.issuesNone,'');
  for(const c of problems){
@@ -94,12 +108,13 @@ export function buildAIMarkdown(data){
    '- **'+l.answer+':** '+d.responses[c.answer],
    ...(c.problem?['- **'+l.problem+':** '+plain(c.problem)]:[]),
    '- **'+l.action+':** '+plain(c.action),
-   ...(c.verification?['- **'+l.verify+':** '+plain(c.verification)]:[]),'');
+   ...(c.verification?['- **'+l.verify+':** '+plain(c.verification)]:[]),
+   ...(c.source_mechanisms?.length?['- '+(es?'Trazabilidad Dataviz (adaptación editorial)':'Dataviz traceability (editorial adaptation)')+': '+c.source_mechanisms.join(', ')]:[]),'');
  }
  parts.push('## '+d.pending,'');
- const unknown=data.criteria.filter(c=>c.answer==='ne');
+ const unknown=data.criteria.filter(c=>c.answer==='ne'||(c.critical&&c.answer==='na'));
  if(!unknown.length)parts.push(d.pendingNone);
- for(const c of unknown)parts.push('- **'+plain(c.id)+' — '+plain(c.title)+(c.critical?' · '+l.flag:'')+':** '+(c.verification||c.action));
+ for(const c of unknown)parts.push('- **'+plain(c.id)+' — '+plain(c.title)+(c.critical?' · '+l.flag:'')+':** '+(c.answer==='na'?newLabels.pendingNA+' — ':'')+(c.verification||c.action));
  parts.push('','## '+d.na,'');
  const nas=data.criteria.filter(c=>c.answer==='na');
  if(!nas.length)parts.push('—');

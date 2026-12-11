@@ -14,7 +14,7 @@
 
 **Choice.** Interaction rules define the retained quantity based on the edit. Voltage changes preserve apparent power and derive current; reactive-power changes derive active power and power factor from apparent power.
 
-**Trade-off and outcome.** Anchors make interaction explainable but require deliberate handling of efficiency and navigation. The provider and engine implement explicit targets. See [C02 ? Designing bidirectional power calculations](../engineering/case-studies.md#c02-designing-bidirectional-power-calculations).
+**Trade-off and outcome.** Anchors make interaction explainable but require deliberate handling of efficiency and navigation. The provider and engine implement explicit targets. See [C02 — Designing bidirectional power calculations](../engineering/case-studies.md#c02-designing-bidirectional-power-calculations).
 
 ## D05 — Preserve exact shared values across module transitions
 
@@ -22,4 +22,4 @@
 
 **Choice.** Preserve the original apparent-power anchor rather than reconstruct it from rounded display values; reset residual efficiency on relevant satellite-module electrical edits.
 
-**Trade-off and outcome.** The current code contains these paths, but the historical correction has not been independently repeated on a device. See [C03 ? Preserving electrical context across modules](../engineering/case-studies.md#c03-preserving-electrical-context-across-modules).
+**Trade-off and outcome.** The current code contains these paths, but the historical correction has not been independently repeated on a device. See [C03 — Preserving electrical context across modules](../engineering/case-studies.md#c03-preserving-electrical-context-across-modules).

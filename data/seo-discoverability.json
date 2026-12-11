@@ -123,7 +123,9 @@
     "wiki/wattswise/engineering/human-led-ai-development.html",
     "wiki/wattswise/engineering/specification-and-scope.html",
     "wiki/wattswise/engineering/verification-and-regression.html",
-    "wiki/wattswise/engineering/case-studies.html"
+    "wiki/wattswise/engineering/case-studies.html",
+    "es/index.html",
+    "es/productos/index.html"
   ],
   "robots_path": "robots.txt",
   "sitemap_paths": [
@@ -170,7 +172,8 @@
     "home_url": "https://studios216.com/",
     "roles": {
       "home": [
-        "index.html"
+        "index.html",
+        "es/index.html"
       ],
       "content_hub": [
         "articles/index.html",
@@ -180,7 +183,8 @@
         "articles/**/index.html"
       ],
       "product_hub": [
-        "products/index.html"
+        "products/index.html",
+        "es/productos/index.html"
       ],
       "profile": [
         "about/**/index.html"

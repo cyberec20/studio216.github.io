@@ -11,3 +11,7 @@ Explore the decisions in professional order: the shared-state architecture, bidi
 | [Evolution and trade-offs](evolution-and-tradeoffs.md) | How did implementation refine the design? |
 
 For the distinction between historical records, source behavior and controlled tests, see [verification and regression](../engineering/verification-and-regression.md).
+
+## Read decisions by calculation or product question
+
+For shared inputs and calculation anchors, see [calculation architecture](calculation-architecture.md). For conductor references, regional context and imbalance, see [electrical design](electrical-design-decisions.md). For local files and conditional access, see [commercial design](commercial-design-decisions.md).

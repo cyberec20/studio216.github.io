@@ -14,7 +14,7 @@ Comprehensive code-based cable sizing is not established by the reviewed source.
 
 ## Can I reuse values across calculations?
 
-Related modules share context. The providers determine how edits propagate. Recheck values when switching modules. See [architecture](architecture.md).
+Related modules share context; their calculation providers determine how edits propagate. Recheck the values when switching modules. See [architecture](architecture.md).
 
 ## Can I save and resume work?
 
@@ -22,7 +22,7 @@ The source implements local persistence and conditional JSON project-file tools.
 
 ## Does the app support Spanish?
 
-It contains English and Spanish localization resources. This engineering wiki is English only.
+It contains English and Spanish localization resources. The wiki has its own language configuration, separate from the application.
 
 ## Are all tools free?
 
@@ -31,3 +31,11 @@ Some screens and modes have access conditions. The [access model](projects-and-a
 ## Are the results certified?
 
 No. See [professional responsibilities](trust-and-responsibilities.md).
+
+## Which voltage drop inputs do I need?
+
+Check voltage, current, one-way length, resistance, reactance and AC/DC or phase context. For AC, check the power factor assumption. See [voltage drop](voltage-drop.md).
+
+## Is the simplified short-circuit estimate a fault study at any point of an installation?
+
+No. It estimates source-terminal fault current using the source parameters in the model. A full installation study needs additional impedances and other applicable contributions. See [short circuit](short-circuit.md).

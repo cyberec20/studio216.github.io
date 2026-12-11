@@ -6,7 +6,7 @@ The correction module represents an initial and a corrected power triangle. Supp
 | --- | --- |
 | Active power | Reference electrical power between operating points |
 | Initial and target power factor | Define the two triangles |
-| Reactive power | Difference between initial and corrected requirements |
+| Initial and corrected reactive power | Their difference estimates the required reactive compensation |
 | Frequency and voltage | Inputs for optional capacitance estimates |
 | Connection | Single phase, three-phase star or delta in the calculation model |
 

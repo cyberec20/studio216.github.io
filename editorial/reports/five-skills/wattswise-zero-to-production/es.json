@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "article_id": "wattswise-zero-to-production",
+  "language": "es",
+  "profile": "thought-leadership",
+  "status": "reviewed_with_accepted_variances",
+  "content_digest": "b5d8ac9709bb1ea09685813db22ba805494f8ae2fe48e3aaa4180ad64e7853bd",
+  "original_candidate_sha256": "6a107b3a30073f4ab0149f9aeb483c290715b67072a3e4db32798a1e5dd76bde",
+  "source_review_receipt_sha256": "049894e283a6ca21c8f23a386b8f995fb63032a3747a0ece01eaa8042d184f99",
+  "source_review_report_sha256": "51750e71d99e44082caad3947d5e94e7edeb030b4b469be63539783b1dd7feee",
+  "skills": {
+    "hypnotic-copy": {
+      "skill_sha256": "05dacd166ebba8b583592eb9e5e36d94c3eaa3ea67e901b6e797ed4d065e81e8",
+      "scope": "contextual_bounded",
+      "contribution": "Opening, contrast, question and payoff; examples and evidence with reader autonomy, no sales-letter optimization."
+    },
+    "nlp-language-engineering": {
+      "skill_sha256": "0989a21ade830c00a8535eaf6f747c27035e23cafce7f34881ab9a3362aebf03",
+      "scope": "contextual_bounded",
+      "contribution": "Exact bounded semantic anchors and native wordcount/metrology, with prospective opportunity denominator. D/T/U figures report the scoped evidence, not an exhaustive count."
+    },
+    "professional-writing-engineering": {
+      "skill_sha256": "f54264db91489378576b0cfb5d6d0bc546ad856e84898e8f8ac4013f2c16c23e",
+      "scope": "contextual_bounded",
+      "contribution": "Contextual factual blogging profile, cohesion, selective concision and rhythm; objective failures zero. Contextual heuristic warnings retained, not native certification."
+    },
+    "revenue-marketing": {
+      "skill_sha256": "83d943d70a8eb3ee0ca8c67e49a81431a8a6ea2d586d1c1e38e6118b24b9b14b",
+      "scope": "contextual_bounded",
+      "contribution": "Audience hypothesis and Open–Middle–End, reader-oriented decision routes, original headings and product links preserved."
+    },
+    "seo-ai-discoverability": {
+      "skill_sha256": "f74c9454ff4357980b7425ebb96effbc6531c07cb783f19938299a75a933ffa7",
+      "scope": "technical_validated",
+      "contribution": "Version 0.8.2; static article metadata, reciprocal language links, crawl and agent export contracts; no claimed live indexing or ranking."
+    }
+  },
+  "metrology": {
+    "language": "es",
+    "phase": "candidate",
+    "words": 1436,
+    "applications": 56,
+    "distinct_rules": 23,
+    "D": 3.8997214484679668,
+    "T": [
+      68.75,
+      68.75
+    ],
+    "U_contextual": 100.0,
+    "materialized": 16,
+    "planned": 16,
+    "unresolved": [],
+    "qualification": "Bounded host-reviewed metrology; native arithmetic, not exhaustive native selection or independent semantic certification."
+  },
+  "intervention": "Opening based on owner-supplied real spreadsheet workflow; conditional Power-to-Voltage Drop example, human executor/auditor responsibilities, D04 Wiki link, review submission milestone and hypothetical scenario boundaries. Five headings and eight body links per language retained. Corrected artwork removes comparative savings claims.",
+  "checks": {
+    "seo_review": "passed",
+    "punctuation_review": "passed",
+    "redundancy_review": "passed",
+    "editorial_readthrough": "passed",
+    "idiomatic_spanish_review": "passed"
+  },
+  "limitations": [
+    "Original editorial campaigns had bounded source-reviewed semantic coverage; native selection, journals and run-all incomplete. PWE contextual warnings adjudicated; no independent semantic certification.",
+    "SEO technical and local scope, no live discoverability or measured ranking.",
+    "Editorial read-through by assistant is not a human read-aloud assessment. Final human publication approval remains pending."
+  ],
+  "owner_variance_acceptance": {
+    "date": "2026-12-11",
+    "authority": "STUDIOS216-EDITORIAL-BASELINE-RELEASE-01",
+    "decision": "Owner explicitly accepts documented DTU reference deviations and methodological limits without another general optimization campaign. This is not a claim of completed native certification or final publication approval."
+  }
+}

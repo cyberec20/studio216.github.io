@@ -31,3 +31,7 @@ When compatible previous information is available, retrieve it voluntarily, revi
 If an action is unavailable, check the selected clinic, permissions, applicable consent, record status and valid access period. Use the official product support channel for assistance.
 
 See [clinical care](clinical-care.md) and [clinic and account management](clinic-and-account.md).
+
+## Try a complete workflow before using real records
+
+If you are the clinic owner and demonstration data is available, use a fictional patient to open a visit, inspect the dental chart and review a prior encounter and its available documents. Check your selected clinic, role and access period first. Do not enter real patient information merely to explore the product. See [dental chart](dental-chart.md) and [documents and history](documents-and-history.md).

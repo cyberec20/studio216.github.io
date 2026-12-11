@@ -5,6 +5,11 @@
   const consent = config.consent || {};
   const providers = config.providers || {};
   const events = config.events || {};
+  // The educational assessment stores private responses in the DOM and browser.
+  // Session replay must never run on either assessment route (regardless of consent).
+  const pagePath = window.location.pathname.replace(/\/index\.html$/, "/").replace(/\/$/, "");
+  const privateAssessment = pagePath === "/es/herramientas/visualizacion-datos" ||
+    pagePath === "/tools/data-visualization/checklist";
   const storageKey = consent.storage_key || "studios216.analytics.consent.v1";
   const allowed = new Set([...(events.ga4 || []), ...(events.meta_pixel || []), ...(events.clarity || [])]);
   let providerLoadStarted = false;
@@ -30,6 +35,9 @@
       choices: "Preferencias de privacidad"
     }
   }[lang];
+  if (privateAssessment) copy.body = lang === "es"
+    ? "GA4 funciona en modo limitado sin cookies. La grabación de sesiones de Microsoft Clarity está desactivada en esta evaluación. Aceptar habilita almacenamiento analítico y Meta Pixel para medición comercial."
+    : "GA4 runs in limited cookieless mode. Microsoft Clarity session recording is disabled on this assessment. Accept to allow analytics storage and Meta Pixel for commercial measurement.";
 
   function readChoice() {
     try {
@@ -103,7 +111,7 @@
   }
 
   function applyClarityConsent(choice) {
-    if (typeof window.clarity !== "function") return;
+    if (privateAssessment || typeof window.clarity !== "function") return;
     window.clarity("consentv2", {
       ad_Storage: "denied",
       analytics_Storage: choice === "accepted" ? "granted" : "denied"
@@ -111,6 +119,7 @@
   }
 
   function loadClarity(choice) {
+    if (privateAssessment) return;
     const clarityConfig = providers.clarity || {};
     if (!clarityConfig.enabled || !clarityConfig.project_id || window.__studios216ClarityLoaded) {
       applyClarityConsent(choice);
@@ -171,7 +180,7 @@
     if ((events.meta_pixel || []).includes(name) && typeof window.fbq === "function") {
       window.fbq("trackCustom", name, payload);
     }
-    if ((events.clarity || []).includes(name) && typeof window.clarity === "function") {
+    if (!privateAssessment && (events.clarity || []).includes(name) && typeof window.clarity === "function") {
       window.clarity("event", name);
     }
     return true;

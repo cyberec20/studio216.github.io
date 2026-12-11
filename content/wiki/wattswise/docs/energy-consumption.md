@@ -9,6 +9,6 @@ The energy tool estimates the total energy of multiple equipment entries. It mul
 | Hours | Duration for the selected period |
 | Tariff | Cost per kWh in the user's currency context |
 
-Two 1.5 kW loads running four hours and one 0.5 kW load running two hours total 13 kWh. At a tariff of 0.15 per kWh, the estimate is 1.95 currency units.
+Two 1.5 kW loads running four hours consume an estimated 12 kWh (2 × 1.5 × 4); one 0.5 kW load running two hours adds 1 kWh. The total is 13 kWh. At a tariff of 0.15 per kWh, 13 × 0.15 gives an estimated cost of 1.95 currency units.
 
 The tool does not model every tariff structure or replace metering. Demand charges, variable rates, duty cycles and taxes may need separate treatment. The module is access-controlled. See [projects and access](projects-and-access.md).

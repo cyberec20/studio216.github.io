@@ -6,7 +6,7 @@
 
 **Alternatives and choice.** Instead of independent formula screens, the October 2025 plan chose interconnected calculations with persistent context to reduce repeated entry.
 
-**Trade-off and outcome.** Shared state reduces duplication but introduces consistency obligations. The reconciled implementation contains shared state and module providers; no measured task-time reduction is inferred. See [architecture](../docs/architecture.md) and [C01 ? From spreadsheets to connected calculation](../engineering/case-studies.md#c01-from-spreadsheets-to-connected-calculation).
+**Trade-off and outcome.** Shared state reduces duplication but introduces consistency obligations. The reconciled implementation contains shared state and module providers; no measured task-time reduction is inferred. See [architecture](../docs/architecture.md) and [C01 — From spreadsheets to connected calculation](../engineering/case-studies.md#c01-from-spreadsheets-to-connected-calculation).
 
 ## D02 — Prioritize recurring calculations over comprehensive design automation
 

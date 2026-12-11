@@ -18,3 +18,7 @@ A user edit reaches the module provider. The provider chooses an anchor, obtains
 Flutter presents screens, GoRouter defines navigation, and Hive provides local persistence. Providers still perform interaction-specific transformations, including efficiency and unit conversion, so the principal engine separation should not be interpreted as complete mathematical isolation.
 
 See [calculation architecture decisions](../decisions/calculation-architecture.md) and [verification](../engineering/verification-and-regression.md).
+
+## Follow a change between calculations
+
+Start with known voltage, current and power factor in Power. When you move to Voltage Drop, the shared values provide context, while distance and impedance are additional inputs. If you edit the load current, check which quantities are now recalculated and recheck the assumptions of the next tool. Shared context reduces repeated entry; it does not remove the need to verify inputs. See [power and current](power-and-current.md) and [voltage drop](voltage-drop.md).

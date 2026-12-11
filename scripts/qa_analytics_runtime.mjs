@@ -38,4 +38,18 @@ check("revoke: vendor command before reload, denied custom events",()=>{const f=
 check("return accepted/rejected and no duplicate script loads",()=>{for(const c of ["accepted","rejected"]){const f=fixture(c);assert.equal(f.scripts.length,c==="accepted"?3:2);assert.equal(f.saved(),c);f.click(f.cta);assert.equal(event(f.ga(),"product_cta_click").length,c==="accepted"?1:0);}});
 check("closed payload and URL minimization",()=>{const f=fixture("accepted","es","/dentitrace/es/");f.ctx.Studios216Analytics.track("product_cta_click",{product_id:"dentitrace",product_name:"DentiTrace",placement:"dentitrace_es_hero",destination:"https://dentitrace.studios216.com/?private=synthetic#abc",unexpected:"synthetic-private"});const p=event(f.ga(),"product_cta_click")[0][2];assert.equal(p.destination,"https://dentitrace.studios216.com/");assert.ok(!Object.hasOwn(p,"unexpected"));assert.equal(p.page_language,"es");assert.equal(p.page_path,"/dentitrace/es/");});
 check("immediate navigation: synchronous queue handoff, no preventDefault",()=>{const f=fixture("accepted");f.click(f.cta);assert.equal(event(f.ga(),"product_cta_click").length,1);assert.equal(meta(f.fb(),"product_cta_click").length,1);assert.equal(event(f.cl(),"product_cta_click").length,1);});
+check("assessment routes disable session replay for all consent states, preserve other providers",()=>{
+ const paths=["/es/herramientas/visualizacion-datos/","/tools/data-visualization/checklist/","/es/herramientas/visualizacion-datos/index.html","/tools/data-visualization/checklist/index.html","/tools/data-visualization/checklist"];
+ for(const p of paths)for(const c of [null,"accepted","rejected"]){
+  const f=fixture(c,p.startsWith("/es")?"es":"en",p);
+  assert(!f.scripts.some(x=>String(x.src).includes("clarity.ms")));
+  assert.equal(typeof f.ctx.clarity,"undefined");
+  assert(f.scripts.some(x=>String(x.src).includes("googletagmanager")));
+  f.accept();f.click(f.cta);
+  assert(!f.scripts.some(x=>String(x.src).includes("clarity.ms")));
+  assert.equal(f.cl().length,0);
+  assert.equal(event(f.ga(),"product_cta_click").length,1);
+  assert.equal(meta(f.fb(),"product_cta_click").length,1);
+ }
+});
 console.log(JSON.stringify({mode:"isolated node VM; no network; mock DOM/provider queues",rows,failures},null,2));process.exitCode=failures?1:0;

@@ -6,7 +6,7 @@ The original requirements are a record of intention, not a description of the fi
 
 **Design origin.** In August 2026, inspection of the existing UI and accessibility implementation revealed that planned tasks were already present. The owner redirected the plan toward the remaining work.
 
-In August 2026, the owner redirected the UI and accessibility work after inspection showed that several proposed tasks were already implemented. The plan was reduced to work that remained necessary. Evidence with uncertain attribution had to be reconciled before implementation or closure.
+The revised UI and accessibility plan retained only the work that remained necessary. Evidence with uncertain attribution had to be reconciled before implementation or closure.
 
 The decision is significant because the planning artifact was not treated as more authoritative than the actual repository. Rewriting a plan to reflect reality is different from rewriting acceptance criteria to make an incomplete implementation appear complete.
 

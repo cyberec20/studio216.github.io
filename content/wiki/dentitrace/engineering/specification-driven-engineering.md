@@ -34,3 +34,7 @@ When inspection shows an item already implemented, replan the work around the ac
 The purpose of the process is to reduce ambiguity between human direction and delegated execution, not to maximize the number of administrative records. The level of governance should match the risk and complexity of the change.
 
 See [decision evolution](../decisions/evolution-and-tradeoffs.md) and [verification](verification-and-regression.md).
+
+## A criterion needs a matching check
+
+For example, a historical record should retain its own tooth notation when a clinic later changes its preference. A check can compare the same fictional encounter before and after the preference change, then compare its displayed notation and document presentation. This illustrates the link from requirement to evidence; it does not establish the correctness of every historical document. See [verification and regression](verification-and-regression.md).

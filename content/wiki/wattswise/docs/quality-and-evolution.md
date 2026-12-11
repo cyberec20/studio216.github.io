@@ -12,6 +12,8 @@ The wiki is based on reconciled source version 1.0.5 build 7. Historical plans e
 
 ## Evidence limits
 
-The reviewed archive and local source agree across inspected application files. The original widget test is a basic smoke assertion, not a functional regression suite. The numerical examples are independent arithmetic illustrations, not device screenshots. In the December 2026 wiki review, twelve focused tests ran against copies of the original Dart engine, conductor reference and shared-state model in an isolated Flutter harness. All twelve passed: power and anchoring, voltage drop, power-factor triangles, short circuit, conduit fill, energy, insulation ratios, current imbalance in both modes, conductor mapping and selected JSON state restoration. These checks do not establish complete UI, access or device behavior.
+The reviewed archive and local source agree across inspected application files. The original widget test is a basic smoke assertion rather than a functional regression suite; the numerical examples are independent arithmetic illustrations, not device screenshots.
+
+In the December 2026 wiki review, twelve focused tests ran against copies of the original Dart engine, conductor reference and shared-state model in an isolated Flutter harness. All twelve passed: power and anchoring, voltage drop, power-factor triangles, short circuit, conduit fill, energy, insulation ratios, current imbalance in both modes, conductor mapping and selected JSON state restoration. These component checks do not establish complete UI, access or device behavior.
 
 Current store rollout, live purchases, all device interactions and exhaustive edge cases are not certified by this review. See [verification](../engineering/verification-and-regression.md) and [case studies](../engineering/case-studies.md).
