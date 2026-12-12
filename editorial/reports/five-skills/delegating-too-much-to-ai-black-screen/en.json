@@ -1,0 +1,428 @@
+{
+  "article_id": "delegating-too-much-to-ai-black-screen",
+  "language": "en",
+  "profile": "thought-leadership",
+  "status": "reviewed_with_accepted_variances",
+  "content_digest": "b1f8a9da2ebc1f4d211a15f868040b851e1a0b370d5a29aac5d726ef68fa5254",
+  "skills": {
+    "nlp-language-engineering": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "0989a21ade830c00a8535eaf6f747c27035e23cafce7f34881ab9a3362aebf03",
+      "contribution": "C28 blogging; fixed prospective inventory; exact, non-overlapping contextual anchors and native arithmetic; artifact provenance, safe execution, source-data comparison, validated version and non-regression; observed D below reference and T/U focal aligned. Point correction: Reanchor suitability criterion and related context; rerun same wordcount/metrology without extra occurrences."
+    },
+    "hypnotic-copy": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "05dacd166ebba8b583592eb9e5e36d94c3eaa3ea67e901b6e797ed4d065e81e8",
+      "contribution": "Scoped qualitative blogging scorecard; promise/payoff, contrast, rhythm, conversational authority, scan and full reading; no historical numerical certification. Point correction: Removes interruption; parallel comparative rhythm and logical payoff."
+    },
+    "professional-writing-engineering": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "f54264db91489378576b0cfb5d6d0bc546ad856e84898e8f8ac4013f2c16c23e",
+      "contribution": "Informative/prose, supportive role, selective concision, preserve rhythm, repetition, voice and narrative; native diagnostics and contextual adjudication. Point correction: Single sentence replacement; explicit condition, correct punctuation, natural ES/EN."
+    },
+    "revenue-marketing": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "83d943d70a8eb3ee0ca8c67e49a81431a8a6ea2d586d1c1e38e6118b24b9b14b",
+      "contribution": "Open-Middle-End; preserve original thesis, audience hypothesis and educational purpose; preserve eleven substantive headings, respectful audience framing, repeatable capability and operation/improvement distinction; no new links. Point correction: Retains middle-section argument and transitions directly to reusable validated procedure, no unrelated cost tangent."
+    },
+    "seo-ai-discoverability": {
+      "scope": "technical_validated",
+      "skill_sha256": "f74c9454ff4357980b7425ebb96effbc6531c07cb783f19938299a75a933ffa7",
+      "contribution": "Preserve canonical, reciprocal language alternates, titles, topics, author, provenance, hero, references and idiomatically corrected interrogative descriptions; review-only technical validation and contextual link. Point correction: Preserves topic, headings, entities, references, metadata, canonical and links; no keyword insertion."
+    }
+  },
+  "checks": {
+    "seo_review": "passed",
+    "punctuation_review": "passed",
+    "redundancy_review": "passed",
+    "editorial_readthrough": "passed"
+  },
+  "limitations": [
+    "Contextual D remains below reference; native end-to-end selection incomplete.",
+    "T and U are scoped contextual measures, not a global semantic certification.",
+    "Native selection/journals/run-all not completed in the four editorial skills; generic validators NOT_EVALUATED, not PASS.",
+    "Historical numerical Hypnotic Copy scorecard not used; contextual qualitative C28 review.",
+    "External references preserved, not revalidated live; no audience or conversion experiment.",
+    "PWE native REVIEW_REQUIRED retained; contextual findings adjudicated. Native question anchors PASS with semantic status REVIEW_REQUIRED, not automatic linguistic certification.",
+    "Draft-only review registry adapter in memory for generated HTML and agent Markdown; disk status remains draft and gate rejects.",
+    "Browser external resources blocked via DNS; local stylesheet and responsive fallback tested, not full external CDN appearance or real mobile hardware.",
+    "Owner authorized release with documented limitations; no full native certification or independent human read-aloud inferred."
+  ],
+  "owner_variance_acceptance": "Owner explicitly requested on 2026-12-12 the exact A05 sentence correction in ES/EN and publication of all currently open articles, without further confirmation; approval records this release authorization, not a separately performed human read-aloud or native semantic certification. Previously documented contextual DTU and incomplete native workflow limitations remain disclosed. For A01–A04 continuation acceptance was recorded separately; this instruction supersedes publication pending.",
+  "measurements": {
+    "before": {
+      "stage": "before",
+      "language": "en",
+      "words": 2464,
+      "applications": 62,
+      "distinct": 19,
+      "D_observed": 2.5162337662337664,
+      "T_reviewed": [
+        74.59677419354838,
+        74.59677419354838
+      ],
+      "functions_materialized": 14,
+      "functions_planned": 14,
+      "U_focused": 100.0,
+      "unmaterialized": [],
+      "excluded": [],
+      "scope": "Bounded source-grounded host annotations, native word count and metrology, not complete native readiness or global semantic coverage.",
+      "sha256": "264c7e522ae35545b168506164077e26862cdc0a08e83348878bfd308ee3868f"
+    },
+    "after": {
+      "stage": "after",
+      "language": "en",
+      "words": 2657,
+      "applications": 76,
+      "distinct": 19,
+      "D_observed": 2.8603688370342493,
+      "T_reviewed": [
+        71.38157894736842,
+        71.38157894736842
+      ],
+      "functions_materialized": 14,
+      "functions_planned": 14,
+      "U_focused": 100.0,
+      "unmaterialized": [],
+      "excluded": [],
+      "scope": "Bounded source-grounded host annotations, native word count and metrology, not complete native readiness or global semantic coverage.",
+      "sha256": "e4aa1c83393b8d053ce730c46f3ab1b2487ccd7e56e42c370c791df7fce56e9f"
+    }
+  },
+  "evidence": "External A05 dossier; not a public route.",
+  "technical_evidence": {
+    "validators": {
+      "validate_dentitrace_site": 0,
+      "validate_institutional_brand": 0,
+      "validate_analytics": 0,
+      "validate_seo": 0,
+      "validate_ai_discoverability": 0,
+      "native-site": 0,
+      "native-site_architecture": 0,
+      "native-indexnow": 0,
+      "native-baseline": 0,
+      "gate-tests": 0,
+      "draft-metadata": 0
+    },
+    "seo": {
+      "before": {
+        "PASS": 1535,
+        "INFO": 309,
+        "WARN": 32
+      },
+      "after": {
+        "PASS": 1535,
+        "INFO": 309,
+        "WARN": 32
+      },
+      "new_warnings": []
+    },
+    "browser": {
+      "passed": true,
+      "scenarios": 6,
+      "switch_navigation": 6
+    },
+    "question_evidence": {
+      "verified": 6,
+      "stale_negative": "FAIL expected",
+      "semantic_status": "REVIEW_REQUIRED"
+    },
+    "protected_tracked_files": 517,
+    "point_correction": {
+      "pwe_objective_failures": 0,
+      "question_anchors": 6,
+      "same_scope_metrology": true,
+      "exact_single_sentence_replacement": true
+    }
+  },
+  "storytelling_support": {
+    "skill_sha256": "e7fda42623c8d99b4829ddfe41f2593be5ff9e6cf070d1cded6e782eab13c559",
+    "status": "CONSIDERED_NOT_INVOKED",
+    "reason": "Hypothetical reader situation and existing thematic return; no autobiographical scene or independent story arc warranted."
+  },
+  "scorecard_evidence": {
+    "scope": "HC Rowse/Murray30 and NLP C28 scoped qualitative review",
+    "comparative_rows": [
+      {
+        "criterion": "opening",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "incluso cuando conocen perfectamente el trabajo que quieren realizar",
+          "en": "even when they know exactly what work they need to do"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Qualify perception without claiming professional task is easy; defer thesis to pivot."
+      },
+      {
+        "criterion": "promise",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "recibir un resultado",
+          "en": "receiving a result"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Preserve central result versus retained capability contrast."
+      },
+      {
+        "criterion": "agency",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "El problema no está en delegar",
+          "en": "The problem is not delegation"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Preserve positive value and reader autonomy."
+      },
+      {
+        "criterion": "artifacts",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Si no puedes recuperar los archivos originales, dímelo antes de reconstruirlos",
+          "en": "If you cannot recover the original files, tell me before rebuilding them"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Artifact provenance and availability boundary."
+      },
+      {
+        "criterion": "safety",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Un entorno virtual de Python separa paquetes",
+          "en": "A Python virtual environment separates packages"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Reviewed code, data copies, no unnecessary permissions, precise limitation; explicit interpreter and failure stop."
+      },
+      {
+        "criterion": "repeat",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "un caso cuyo resultado ya conocemos",
+          "en": "a case whose expected result is already known"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Known oracle, fresh input, negative input; repeatability and correctness distinct."
+      },
+      {
+        "criterion": "numbers",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "1.25",
+          "en": "1.25"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Preserve concrete hypothetical source error and propagation."
+      },
+      {
+        "criterion": "evidence",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Doce comprobaciones superadas no demuestran que se haya comprobado todo",
+          "en": "Twelve passing checks do not prove that everything was checked"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Actual rule, data and result traceability; compare original source."
+      },
+      {
+        "criterion": "domain",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "la autoridad sobre lo que el proceso",
+          "en": "authority over what the process"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Domain knowledge preserved and applied to missing field criterion."
+      },
+      {
+        "criterion": "structure",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "El `README.md` explica cómo utilizarlo",
+          "en": "The `README.md` explains how to use it"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Explain roles of documentation and tests, structure proportional to need."
+      },
+      {
+        "criterion": "version",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "memoria operativa",
+          "en": "operational memory"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Version 1.4 hypothetical and accepted behavior preserved."
+      },
+      {
+        "criterion": "operate",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "La nueva regla debe probarse junto con las que ya funcionaban",
+          "en": "Test the new rule alongside the ones that already worked"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Stop material exceptions and require non-regression before replacement."
+      },
+      {
+        "criterion": "cost",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Cuanto más estables sean las reglas y más frecuente sea su aplicación, mayor sentido tiene conservar el procedimiento como software reutilizable",
+          "en": "The more stable the rules and the more frequently they are applied, the more sense it makes to preserve the procedure as reusable software"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Conditional reuse criterion, stronger continuity, no invented savings."
+      },
+      {
+        "criterion": "literacy",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "alfabetización técnica, no una carrera de programación",
+          "en": "technical literacy, not a programming career"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Preserve thesis and explain log."
+      },
+      {
+        "criterion": "pdca",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "Plan-Do-Check-Act",
+          "en": "Plan-Do-Check-Act"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Preserve attributed iterative learning mechanism."
+      },
+      {
+        "criterion": "rhythm",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Una interfaz casi vacía puede parecer",
+          "en": "A nearly empty interface can feel"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Remove repeated opening thesis; separate structure and source link, exception paragraph; preserve beats."
+      },
+      {
+        "criterion": "links",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "Después de 8.901 comandos",
+          "en": "After 8,901 Commands"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "All four external source URLs and four thematic links preserved."
+      },
+      {
+        "criterion": "closure",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "no cerrar esa pantalla negra",
+          "en": "not closing that black screen"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Return to opening image; safer first step with test data."
+      },
+      {
+        "criterion": "metadata",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Aprende a conservar los procesos que funcionan",
+          "en": "Learn to keep the processes that work"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Natural complete statements and title question, no English duplicate closing stop."
+      },
+      {
+        "criterion": "historical-rubric",
+        "status": "NO_APLICA",
+        "quotes": {
+          "es": "NIST",
+          "en": "NIST"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Contextual qualitative HC/C28 scorecard; no weighted historical numerical score."
+      }
+    ]
+  },
+  "point_correction": {
+    "before_after": {
+      "es": [
+        "Mantener un programa también cuesta tiempo; el valor de conservarlo aumenta cuando las reglas son estables y el trabajo se repite.",
+        "Cuanto más estables sean las reglas y más frecuente sea su aplicación, mayor sentido tiene conservar el procedimiento como software reutilizable."
+      ],
+      "en": [
+        "Maintaining a program also takes time; keeping one becomes more valuable when the rules are stable and the work recurs.",
+        "The more stable the rules and the more frequently they are applied, the more sense it makes to preserve the procedure as reusable software."
+      ]
+    },
+    "five_skills": {
+      "revenue-marketing": "Retains middle-section argument and transitions directly to reusable validated procedure, no unrelated cost tangent.",
+      "hypnotic-copy": "Removes interruption; parallel comparative rhythm and logical payoff.",
+      "nlp-language-engineering": "Reanchor suitability criterion and related context; rerun same wordcount/metrology without extra occurrences.",
+      "professional-writing-engineering": "Single sentence replacement; explicit condition, correct punctuation, natural ES/EN.",
+      "seo-ai-discoverability": "Preserves topic, headings, entities, references, metadata, canonical and links; no keyword insertion."
+    },
+    "authorization": "2026-12-12 owner explicitly requested this point correction in both languages and publication of all open articles without further confirmation."
+  }
+}

@@ -21,10 +21,10 @@
     "es": {
       "slug": "de-una-idea-a-un-producto-funcional",
       "title": "De una idea a un producto funcional: lo que he aprendido construyendo software con IA",
-      "description": "La IA puede llevar una idea a una primera implementación muy rápido. Qué hace falta después para convertir esa velocidad en un producto confiable y mantenible.",
+      "description": "La IA puede llevar una idea a una primera implementación muy rápido. ¿Qué hace falta después para convertirla en un producto confiable y mantenible?",
       "source": "content/articles/es/de-una-idea-a-un-producto-funcional.md",
       "published": "2026-09-28",
-      "updated": "2026-09-28",
+      "updated": "2026-12-12",
       "hero": "/assets/articles/from-idea-to-functional-product/hero-es.webp",
       "hero_width": 760,
       "hero_height": 428,
@@ -46,18 +46,22 @@
       ],
       "editorial": {
         "profile": "thought-leadership",
-        "desire_driven_copy": {
-          "status": "passed",
-          "report": "editorial/reports/desire-driven-copy/from-idea-to-functional-product/es-editorial.md",
-          "full_report": "editorial/reports/desire-driven-copy/from-idea-to-functional-product/es-full.md",
-          "validated_at": "2026-09-28",
-          "raw_overall": 66.2,
-          "editorial_panel": 92.8
+        "method": "five-skills-v1",
+        "five_skills": {
+          "report": "editorial/reports/five-skills/from-idea-to-functional-product/es.json",
+          "report_sha256": "3931e93b5f956cf1c9b87ceff4138d2184c6d93a7fd3d81830774054cd0eedab"
         },
         "seo_review": "passed",
         "punctuation_review": "passed",
-        "human_read_aloud_review": "passed",
-        "human_approval": "approved"
+        "redundancy_review": "passed",
+        "editorial_readthrough": "passed",
+        "idiomatic_spanish_review": "passed",
+        "human_approval": {
+          "status": "approved",
+          "reviewed_by": "Franklin Rodriguez",
+          "approved_at": "2026-12-12",
+          "content_sha256": "5be577f035e3a311772b560df9c957a87fb917750ffb6680b2f666189c4ede05"
+        }
       },
       "promotions": [
         {
@@ -76,10 +80,10 @@
     "en": {
       "slug": "from-idea-to-functional-product",
       "title": "From an Idea to a Functional Product: What I Have Learned Building Software with AI",
-      "description": "AI can turn an idea into a first implementation remarkably fast. What still has to happen before that speed becomes a reliable, maintainable product.",
+      "description": "AI can turn an idea into a first implementation remarkably fast. What still needs to happen to make it a reliable, maintainable product?",
       "source": "content/articles/en/from-idea-to-functional-product.md",
       "published": "2026-09-28",
-      "updated": "2026-09-28",
+      "updated": "2026-12-12",
       "hero": "/assets/articles/from-idea-to-functional-product/hero-en.webp",
       "hero_width": 760,
       "hero_height": 428,
@@ -101,18 +105,21 @@
       ],
       "editorial": {
         "profile": "thought-leadership",
-        "desire_driven_copy": {
-          "status": "passed",
-          "report": "editorial/reports/desire-driven-copy/from-idea-to-functional-product/en-editorial.md",
-          "full_report": "editorial/reports/desire-driven-copy/from-idea-to-functional-product/en-full.md",
-          "validated_at": "2026-09-28",
-          "raw_overall": 70.8,
-          "editorial_panel": 91.8
+        "method": "five-skills-v1",
+        "five_skills": {
+          "report": "editorial/reports/five-skills/from-idea-to-functional-product/en.json",
+          "report_sha256": "0bbd18ca596192a0640023e35f53b384e1af0bc6c2edd80d46b98b95b9ec5351"
         },
         "seo_review": "passed",
         "punctuation_review": "passed",
-        "human_read_aloud_review": "passed",
-        "human_approval": "approved"
+        "redundancy_review": "passed",
+        "editorial_readthrough": "passed",
+        "human_approval": {
+          "status": "approved",
+          "reviewed_by": "Franklin Rodriguez",
+          "approved_at": "2026-12-12",
+          "content_sha256": "24e0fe17bcf9ccec8cf93c290b1bfe6351bd059234b5cd7231169224d238e9a3"
+        }
       },
       "promotions": [
         {

@@ -13,10 +13,10 @@
     "es": {
       "slug": "interactuando-con-la-ia",
       "title": "Cómo trabajar mejor con la IA: del «prompt perfecto» a una mejor colaboración",
-      "description": "Cómo pasar de perseguir el prompt perfecto a trabajar mejor con la IA: contexto, iteración, ejemplos, verificación y criterio humano.",
+      "description": "¿Cómo trabajar mejor con la IA sin perseguir el prompt perfecto? Aprende a aportar contexto, revisar respuestas y verificar lo que importa.",
       "source": "content/articles/es/interactuando-con-la-ia.md",
       "published": "2026-09-25",
-      "updated": "2026-09-25",
+      "updated": "2026-12-12",
       "hero": "/assets/articles/working-with-ai/hero-es.webp",
       "hero_width": 760,
       "hero_height": 428,
@@ -37,28 +37,33 @@
       ],
       "editorial": {
         "profile": "thought-leadership",
-        "desire_driven_copy": {
-          "status": "passed",
-          "report": "editorial/reports/desire-driven-copy/working-with-ai/es-editorial.md",
-          "full_report": "editorial/reports/desire-driven-copy/working-with-ai/es-full.md",
-          "validated_at": "2026-09-25",
-          "raw_overall": 69.7,
-          "editorial_panel": 90.1
+        "method": "five-skills-v1",
+        "five_skills": {
+          "report": "editorial/reports/five-skills/working-with-ai/es.json",
+          "report_sha256": "8ed8590d015b3f4a598e5f9e68cd201b7d5ab8c0cfec8413ad9d33feed3a8f33"
         },
         "seo_review": "passed",
         "punctuation_review": "passed",
-        "human_read_aloud_review": "passed",
-        "human_approval": "approved"
+        "redundancy_review": "passed",
+        "editorial_readthrough": "passed",
+        "idiomatic_spanish_review": "passed",
+        "human_approval": {
+          "status": "approved",
+          "reviewed_by": "Franklin Rodriguez",
+          "approved_at": "2026-12-12",
+          "content_sha256": "46d7e7902ae4db6b7438ee12e495ec8d8d73d6dca75d54474954a3544862acb6"
+        }
       },
-      "seo_title": "Cómo trabajar mejor con la IA: más allá del prompt"
+      "seo_title": "Cómo trabajar mejor con la IA: más allá del prompt",
+      "seo_description": "Trabaja mejor con la IA: define objetivos, aporta contexto y ejemplos, mejora tus instrucciones por etapas y verifica las respuestas importantes."
     },
     "en": {
       "slug": "working-with-ai",
       "title": "How to Work Better with AI: From Better Prompts to Better Collaboration",
-      "description": "A practical introduction to working better with AI through context, iteration, examples, verification and human judgment—not magic prompt formulas.",
+      "description": "How can you work better with AI without chasing the perfect prompt? Learn to provide context, review responses, and verify what matters.",
       "source": "content/articles/en/working-with-ai.md",
       "published": "2026-09-25",
-      "updated": "2026-09-25",
+      "updated": "2026-12-12",
       "hero": "/assets/articles/working-with-ai/hero-en.webp",
       "hero_width": 760,
       "hero_height": 428,
@@ -79,20 +84,24 @@
       ],
       "editorial": {
         "profile": "thought-leadership",
-        "desire_driven_copy": {
-          "status": "passed",
-          "report": "editorial/reports/desire-driven-copy/working-with-ai/en-editorial.md",
-          "full_report": "editorial/reports/desire-driven-copy/working-with-ai/en-full.md",
-          "validated_at": "2026-09-25",
-          "raw_overall": 75.5,
-          "editorial_panel": 90.5
+        "method": "five-skills-v1",
+        "five_skills": {
+          "report": "editorial/reports/five-skills/working-with-ai/en.json",
+          "report_sha256": "891a45ec7c2516ea9c0d25205766b20d3ae857d32c8dfae19a4c782c14b38578"
         },
         "seo_review": "passed",
         "punctuation_review": "passed",
-        "human_read_aloud_review": "passed",
-        "human_approval": "approved"
+        "redundancy_review": "passed",
+        "editorial_readthrough": "passed",
+        "human_approval": {
+          "status": "approved",
+          "reviewed_by": "Franklin Rodriguez",
+          "approved_at": "2026-12-12",
+          "content_sha256": "daf39cf97ab18b2a2f348e81c02097b46203d5ba7339fb700121b5d58bc56fcf"
+        }
       },
-      "seo_title": "How to Work Better with AI: Beyond the Perfect Prompt"
+      "seo_title": "How to Work Better with AI: Beyond the Perfect Prompt",
+      "seo_description": "Work better with AI: define goals, provide context and examples, refine your instructions in stages, and verify important answers."
     }
   }
 }

@@ -21,10 +21,10 @@
     "es": {
       "slug": "la-ia-no-elimina-la-ingenieria",
       "title": "La IA no elimina la ingeniería; la obliga a volverse más explícita",
-      "description": "La IA acelera la ejecución, pero no elimina la ingeniería. Por qué especificaciones, criterios de aceptación, auditoría y evidencia importan más que nunca.",
+      "description": "La IA acelera la ejecución, pero no elimina la ingeniería. ¿Por qué las especificaciones, los criterios de aceptación, la auditoría y la evidencia importan más que nunca?",
       "source": "content/articles/es/la-ia-no-elimina-la-ingenieria.md",
       "published": "2026-09-28",
-      "updated": "2026-09-28",
+      "updated": "2026-12-11",
       "hero": "/assets/articles/ai-does-not-eliminate-engineering/hero-es.webp",
       "hero_width": 760,
       "hero_height": 428,
@@ -46,18 +46,22 @@
       ],
       "editorial": {
         "profile": "thought-leadership",
-        "desire_driven_copy": {
-          "status": "passed",
-          "report": "editorial/reports/desire-driven-copy/ai-does-not-eliminate-engineering/es-editorial.md",
-          "full_report": "editorial/reports/desire-driven-copy/ai-does-not-eliminate-engineering/es-full.md",
-          "validated_at": "2026-09-28",
-          "raw_overall": 73.7,
-          "editorial_panel": 93.3
+        "method": "five-skills-v1",
+        "five_skills": {
+          "report": "editorial/reports/five-skills/ai-does-not-eliminate-engineering/es.json",
+          "report_sha256": "01797ac880227a8b6334be59bdb777931c35ae6bcb4569fcfc102ca35bbc62a9"
         },
         "seo_review": "passed",
         "punctuation_review": "passed",
-        "human_read_aloud_review": "passed",
-        "human_approval": "approved"
+        "redundancy_review": "passed",
+        "editorial_readthrough": "passed",
+        "idiomatic_spanish_review": "passed",
+        "human_approval": {
+          "status": "approved",
+          "reviewed_by": "Franklin Rodriguez",
+          "approved_at": "2026-12-12",
+          "content_sha256": "d6c18b9543578be81595113a80050a4467b91ce2a1a6fd3ddb4f5c29e651f875"
+        }
       },
       "promotions": [
         {
@@ -76,10 +80,10 @@
     "en": {
       "slug": "ai-does-not-eliminate-engineering",
       "title": "AI Does Not Eliminate Engineering; It Forces Engineering to Become More Explicit",
-      "description": "AI accelerates execution but does not eliminate engineering. Why specifications, acceptance criteria, audit, and evidence matter more than ever.",
+      "description": "AI accelerates execution but does not eliminate engineering. Why do specifications, acceptance criteria, auditing, and evidence matter more than ever?",
       "source": "content/articles/en/ai-does-not-eliminate-engineering.md",
       "published": "2026-09-28",
-      "updated": "2026-09-28",
+      "updated": "2026-12-11",
       "hero": "/assets/articles/ai-does-not-eliminate-engineering/hero-en.webp",
       "hero_width": 760,
       "hero_height": 428,
@@ -101,18 +105,21 @@
       ],
       "editorial": {
         "profile": "thought-leadership",
-        "desire_driven_copy": {
-          "status": "passed",
-          "report": "editorial/reports/desire-driven-copy/ai-does-not-eliminate-engineering/en-editorial.md",
-          "full_report": "editorial/reports/desire-driven-copy/ai-does-not-eliminate-engineering/en-full.md",
-          "validated_at": "2026-09-28",
-          "raw_overall": 76,
-          "editorial_panel": 92.7
+        "method": "five-skills-v1",
+        "five_skills": {
+          "report": "editorial/reports/five-skills/ai-does-not-eliminate-engineering/en.json",
+          "report_sha256": "085af4e3e33185f4d8ad90defad0c17effbe313a62cb7be109ffa1b9521b40b1"
         },
         "seo_review": "passed",
         "punctuation_review": "passed",
-        "human_read_aloud_review": "passed",
-        "human_approval": "approved"
+        "redundancy_review": "passed",
+        "editorial_readthrough": "passed",
+        "human_approval": {
+          "status": "approved",
+          "reviewed_by": "Franklin Rodriguez",
+          "approved_at": "2026-12-12",
+          "content_sha256": "9784b64b3d630561242a271bcd874e26fa343055f5f0f5a4b515a63aa9a3594d"
+        }
       },
       "promotions": [
         {

@@ -1,5 +1,245 @@
 [
   {
+    "id": "ai-said-done",
+    "translation_key": "ai-said-done",
+    "lang": "en",
+    "title": "AI Said “Done”. The Product Had a Different Opinion",
+    "description": "An agent can complete its plan and pass tests while a feature is still incomplete. What evidence justifies accepting the result?",
+    "url": "/articles/en/ai-said-done/",
+    "date": "2026-12-12",
+    "topics": [
+      "AI systems",
+      "Agents",
+      "Software engineering",
+      "QA and validation"
+    ],
+    "topic_ids": [
+      "ai-systems",
+      "agents",
+      "software-engineering",
+      "qa-validation"
+    ],
+    "cover": "/assets/articles/ai-said-done/reference-en.webp",
+    "cover_alt": "Infographic showing an AI validation cycle from implementation and testing through functional review, correction, and technical acceptance.",
+    "reading_time": "11 min read"
+  },
+  {
+    "id": "ai-said-done",
+    "translation_key": "ai-said-done",
+    "lang": "es",
+    "title": "La IA dijo «terminado». El producto tenía otra opinión",
+    "description": "Un agente puede cerrar su plan y superar las pruebas mientras la funcionalidad sigue incompleta. ¿Qué evidencia permite aceptar el resultado?",
+    "url": "/articles/es/la-ia-dijo-terminado/",
+    "date": "2026-12-12",
+    "topics": [
+      "Sistemas de IA",
+      "Agentes",
+      "Ingeniería de software",
+      "QA y validación"
+    ],
+    "topic_ids": [
+      "ai-systems",
+      "agents",
+      "software-engineering",
+      "qa-validation"
+    ],
+    "cover": "/assets/articles/ai-said-done/reference-es.webp",
+    "cover_alt": "Infografía sobre el ciclo de validación de trabajo generado por IA, desde implementación y pruebas hasta revisión funcional, corrección y aceptación.",
+    "reading_time": "10 min de lectura"
+  },
+  {
+    "id": "delegating-too-much-to-ai-black-screen",
+    "translation_key": "delegating-too-much-to-ai-black-screen",
+    "lang": "en",
+    "title": "Are You Delegating Too Much to AI… Just Because a Black Screen Intimidates You?",
+    "description": "A black screen can make delegating everything to AI feel easier. Learn to keep the processes that work and verify their results.",
+    "url": "/articles/en/delegating-too-much-to-ai-black-screen/",
+    "date": "2026-12-12",
+    "topics": [
+      "AI systems",
+      "Agents",
+      "AI literacy",
+      "Engineering governance"
+    ],
+    "topic_ids": [
+      "ai-systems",
+      "agents",
+      "ai-literacy",
+      "engineering-governance"
+    ],
+    "cover": "/assets/articles/delegating-too-much-to-ai-black-screen/reference-en.webp",
+    "cover_alt": "Three-stage infographic showing the transition from an intimidating terminal, through AI agents repeatedly rebuilding a process, to running a validated, reusable, versioned system.",
+    "reading_time": "13 min read"
+  },
+  {
+    "id": "delegating-too-much-to-ai-black-screen",
+    "translation_key": "delegating-too-much-to-ai-black-screen",
+    "lang": "es",
+    "title": "¿Le estás delegando demasiado a la IA… solo porque una pantalla negra te intimida?",
+    "description": "Una pantalla negra puede hacer que delegar todo a la IA parezca más fácil. Aprende a conservar los procesos que funcionan y a verificar sus resultados.",
+    "url": "/articles/es/delegando-demasiado-a-la-ia-pantalla-negra/",
+    "date": "2026-12-12",
+    "topics": [
+      "Sistemas de IA",
+      "Agentes",
+      "Alfabetización en IA",
+      "Gobernanza técnica"
+    ],
+    "topic_ids": [
+      "ai-systems",
+      "agents",
+      "ai-literacy",
+      "engineering-governance"
+    ],
+    "cover": "/assets/articles/delegating-too-much-to-ai-black-screen/reference-es.webp",
+    "cover_alt": "Infografía en tres etapas que muestra la transición desde la intimidación ante una terminal, pasando por agentes que reconstruyen un proceso, hasta ejecutar un sistema validado, reutilizable y versionado.",
+    "reading_time": "13 min de lectura"
+  },
+  {
+    "id": "from-idea-to-functional-product",
+    "translation_key": "from-idea-to-functional-product",
+    "lang": "en",
+    "title": "From an Idea to a Functional Product: What I Have Learned Building Software with AI",
+    "description": "AI can turn an idea into a first implementation remarkably fast. What still needs to happen to make it a reliable, maintainable product?",
+    "url": "/articles/en/from-idea-to-functional-product/",
+    "date": "2026-12-12",
+    "topics": [
+      "AI systems",
+      "Software development",
+      "Product development",
+      "Engineering governance"
+    ],
+    "topic_ids": [
+      "ai-systems",
+      "software-development",
+      "product-development",
+      "engineering-governance"
+    ],
+    "cover": "/assets/articles/from-idea-to-functional-product/reference-en.webp",
+    "cover_alt": "Infographic showing the path from an idea to a functional product through AI-assisted development, architecture, testing, validation, and deployment.",
+    "reading_time": "11 min read"
+  },
+  {
+    "id": "from-idea-to-functional-product",
+    "translation_key": "from-idea-to-functional-product",
+    "lang": "es",
+    "title": "De una idea a un producto funcional: lo que he aprendido construyendo software con IA",
+    "description": "La IA puede llevar una idea a una primera implementación muy rápido. ¿Qué hace falta después para convertirla en un producto confiable y mantenible?",
+    "url": "/articles/es/de-una-idea-a-un-producto-funcional/",
+    "date": "2026-12-12",
+    "topics": [
+      "Sistemas de IA",
+      "Desarrollo de software",
+      "Producto",
+      "Gobernanza técnica"
+    ],
+    "topic_ids": [
+      "ai-systems",
+      "software-development",
+      "product-development",
+      "engineering-governance"
+    ],
+    "cover": "/assets/articles/from-idea-to-functional-product/reference-es.webp",
+    "cover_alt": "Infografía sobre el recorrido desde una idea hasta un producto funcional mediante desarrollo asistido por IA, arquitectura, pruebas, validación y despliegue.",
+    "reading_time": "11 min de lectura"
+  },
+  {
+    "id": "working-with-ai",
+    "translation_key": "working-with-ai",
+    "lang": "en",
+    "title": "How to Work Better with AI: From Better Prompts to Better Collaboration",
+    "description": "How can you work better with AI without chasing the perfect prompt? Learn to provide context, review responses, and verify what matters.",
+    "url": "/articles/en/working-with-ai/",
+    "date": "2026-12-12",
+    "topics": [
+      "Generative AI",
+      "Prompting",
+      "Human-AI collaboration",
+      "AI literacy"
+    ],
+    "topic_ids": [
+      "generative-ai",
+      "prompting",
+      "human-ai-collaboration",
+      "ai-literacy"
+    ],
+    "cover": "/assets/articles/working-with-ai/hero-en.webp",
+    "cover_alt": "Infographic titled Anatomy of a Useful Prompt, connecting objective, context, audience, expected format, and constraints to a sample prompt.",
+    "reading_time": "10 min read"
+  },
+  {
+    "id": "working-with-ai",
+    "translation_key": "working-with-ai",
+    "lang": "es",
+    "title": "Cómo trabajar mejor con la IA: del «prompt perfecto» a una mejor colaboración",
+    "description": "¿Cómo trabajar mejor con la IA sin perseguir el prompt perfecto? Aprende a aportar contexto, revisar respuestas y verificar lo que importa.",
+    "url": "/articles/es/interactuando-con-la-ia/",
+    "date": "2026-12-12",
+    "topics": [
+      "IA generativa",
+      "Prompting",
+      "Colaboración humano-IA",
+      "Alfabetización en IA"
+    ],
+    "topic_ids": [
+      "generative-ai",
+      "prompting",
+      "human-ai-collaboration",
+      "ai-literacy"
+    ],
+    "cover": "/assets/articles/working-with-ai/hero-es.webp",
+    "cover_alt": "Infografía titulada Anatomía de un prompt útil, con objetivo, contexto, audiencia, formato esperado y restricciones conectados a un ejemplo de prompt.",
+    "reading_time": "10 min de lectura"
+  },
+  {
+    "id": "ai-does-not-eliminate-engineering",
+    "translation_key": "ai-does-not-eliminate-engineering",
+    "lang": "en",
+    "title": "AI Does Not Eliminate Engineering; It Forces Engineering to Become More Explicit",
+    "description": "AI accelerates execution but does not eliminate engineering. Why do specifications, acceptance criteria, auditing, and evidence matter more than ever?",
+    "url": "/articles/en/ai-does-not-eliminate-engineering/",
+    "date": "2026-12-11",
+    "topics": [
+      "AI systems",
+      "Engineering",
+      "Software engineering",
+      "Engineering governance"
+    ],
+    "topic_ids": [
+      "ai-systems",
+      "engineering",
+      "software-engineering",
+      "engineering-governance"
+    ],
+    "cover": "/assets/articles/ai-does-not-eliminate-engineering/reference-en.webp",
+    "cover_alt": "Infographic connecting traditional engineering with AI orchestration through planning, auditing, correction, and final human technical acceptance.",
+    "reading_time": "9 min read"
+  },
+  {
+    "id": "ai-does-not-eliminate-engineering",
+    "translation_key": "ai-does-not-eliminate-engineering",
+    "lang": "es",
+    "title": "La IA no elimina la ingeniería; la obliga a volverse más explícita",
+    "description": "La IA acelera la ejecución, pero no elimina la ingeniería. ¿Por qué las especificaciones, los criterios de aceptación, la auditoría y la evidencia importan más que nunca?",
+    "url": "/articles/es/la-ia-no-elimina-la-ingenieria/",
+    "date": "2026-12-11",
+    "topics": [
+      "Sistemas de IA",
+      "Ingeniería",
+      "Ingeniería de software",
+      "Gobernanza técnica"
+    ],
+    "topic_ids": [
+      "ai-systems",
+      "engineering",
+      "software-engineering",
+      "engineering-governance"
+    ],
+    "cover": "/assets/articles/ai-does-not-eliminate-engineering/reference-es.webp",
+    "cover_alt": "Infografía que relaciona el flujo de ingeniería tradicional con la orquestación de IA, destacando planificación, auditoría, corrección y aceptación técnica humana.",
+    "reading_time": "10 min de lectura"
+  },
+  {
     "id": "diffdocs-zero-to-production",
     "translation_key": "diffdocs-zero-to-production",
     "lang": "en",
@@ -248,54 +488,6 @@
     "reading_time": "10 min de lectura"
   },
   {
-    "id": "delegating-too-much-to-ai-black-screen",
-    "translation_key": "delegating-too-much-to-ai-black-screen",
-    "lang": "en",
-    "title": "Are You Delegating Too Much to AI… Just Because a Black Screen Intimidates You?",
-    "description": "A black screen can make delegating everything to AI feel easier. How to turn useful results into reproducible, verifiable capabilities you can keep.",
-    "url": "/articles/en/delegating-too-much-to-ai-black-screen/",
-    "date": "2026-09-29",
-    "topics": [
-      "AI systems",
-      "Agents",
-      "AI literacy",
-      "Engineering governance"
-    ],
-    "topic_ids": [
-      "ai-systems",
-      "agents",
-      "ai-literacy",
-      "engineering-governance"
-    ],
-    "cover": "/assets/articles/delegating-too-much-to-ai-black-screen/reference-en.webp",
-    "cover_alt": "Three-stage infographic showing the transition from an intimidating terminal, through AI agents repeatedly rebuilding a process, to running a validated, reusable, versioned system.",
-    "reading_time": "12 min read"
-  },
-  {
-    "id": "delegating-too-much-to-ai-black-screen",
-    "translation_key": "delegating-too-much-to-ai-black-screen",
-    "lang": "es",
-    "title": "¿Le estás delegando demasiado a la IA… solo porque una pantalla negra te intimida?",
-    "description": "Una pantalla negra puede hacer que delegar todo a la IA parezca más fácil. Cómo convertir resultados útiles en procesos reproducibles, verificables y propios.",
-    "url": "/articles/es/delegando-demasiado-a-la-ia-pantalla-negra/",
-    "date": "2026-09-29",
-    "topics": [
-      "Sistemas de IA",
-      "Agentes",
-      "Alfabetización en IA",
-      "Gobernanza técnica"
-    ],
-    "topic_ids": [
-      "ai-systems",
-      "agents",
-      "ai-literacy",
-      "engineering-governance"
-    ],
-    "cover": "/assets/articles/delegating-too-much-to-ai-black-screen/reference-es.webp",
-    "cover_alt": "Infografía en tres etapas que muestra la transición desde la intimidación ante una terminal, pasando por agentes que reconstruyen un proceso, hasta ejecutar un sistema validado, reutilizable y versionado.",
-    "reading_time": "12 min de lectura"
-  },
-  {
     "id": "more-agents-or-better-specifications",
     "translation_key": "more-agents-or-better-specifications",
     "lang": "en",
@@ -344,150 +536,6 @@
     "reading_time": "11 min de lectura"
   },
   {
-    "id": "ai-does-not-eliminate-engineering",
-    "translation_key": "ai-does-not-eliminate-engineering",
-    "lang": "en",
-    "title": "AI Does Not Eliminate Engineering; It Forces Engineering to Become More Explicit",
-    "description": "AI accelerates execution but does not eliminate engineering. Why specifications, acceptance criteria, audit, and evidence matter more than ever.",
-    "url": "/articles/en/ai-does-not-eliminate-engineering/",
-    "date": "2026-09-28",
-    "topics": [
-      "AI systems",
-      "Engineering",
-      "Software engineering",
-      "Engineering governance"
-    ],
-    "topic_ids": [
-      "ai-systems",
-      "engineering",
-      "software-engineering",
-      "engineering-governance"
-    ],
-    "cover": "/assets/articles/ai-does-not-eliminate-engineering/reference-en.webp",
-    "cover_alt": "Infographic connecting traditional engineering with AI orchestration through planning, auditing, correction, and final human technical acceptance.",
-    "reading_time": "9 min read"
-  },
-  {
-    "id": "ai-does-not-eliminate-engineering",
-    "translation_key": "ai-does-not-eliminate-engineering",
-    "lang": "es",
-    "title": "La IA no elimina la ingeniería; la obliga a volverse más explícita",
-    "description": "La IA acelera la ejecución, pero no elimina la ingeniería. Por qué especificaciones, criterios de aceptación, auditoría y evidencia importan más que nunca.",
-    "url": "/articles/es/la-ia-no-elimina-la-ingenieria/",
-    "date": "2026-09-28",
-    "topics": [
-      "Sistemas de IA",
-      "Ingeniería",
-      "Ingeniería de software",
-      "Gobernanza técnica"
-    ],
-    "topic_ids": [
-      "ai-systems",
-      "engineering",
-      "software-engineering",
-      "engineering-governance"
-    ],
-    "cover": "/assets/articles/ai-does-not-eliminate-engineering/reference-es.webp",
-    "cover_alt": "Infografía que relaciona el flujo de ingeniería tradicional con la orquestación de IA, destacando planificación, auditoría, corrección y aceptación técnica humana.",
-    "reading_time": "9 min de lectura"
-  },
-  {
-    "id": "ai-said-done",
-    "translation_key": "ai-said-done",
-    "lang": "en",
-    "title": "AI Said “Done”. The Product Had a Different Opinion",
-    "description": "An agent can complete its plan and pass tests while a feature is still incomplete. How to separate autonomy, validation, and evidence-based acceptance.",
-    "url": "/articles/en/ai-said-done/",
-    "date": "2026-09-28",
-    "topics": [
-      "AI systems",
-      "Agents",
-      "Software engineering",
-      "QA and validation"
-    ],
-    "topic_ids": [
-      "ai-systems",
-      "agents",
-      "software-engineering",
-      "qa-validation"
-    ],
-    "cover": "/assets/articles/ai-said-done/reference-en.webp",
-    "cover_alt": "Infographic showing an AI validation cycle from implementation and testing through functional review, correction, and technical acceptance.",
-    "reading_time": "11 min read"
-  },
-  {
-    "id": "ai-said-done",
-    "translation_key": "ai-said-done",
-    "lang": "es",
-    "title": "La IA dijo «terminado». El producto tenía otra opinión",
-    "description": "Un agente puede cerrar su plan y pasar pruebas mientras la funcionalidad sigue incompleta. Cómo separar autonomía, validación y aceptación basada en evidencia.",
-    "url": "/articles/es/la-ia-dijo-terminado/",
-    "date": "2026-09-28",
-    "topics": [
-      "Sistemas de IA",
-      "Agentes",
-      "Ingeniería de software",
-      "QA y validación"
-    ],
-    "topic_ids": [
-      "ai-systems",
-      "agents",
-      "software-engineering",
-      "qa-validation"
-    ],
-    "cover": "/assets/articles/ai-said-done/reference-es.webp",
-    "cover_alt": "Infografía sobre el ciclo de validación de trabajo generado por IA, desde implementación y pruebas hasta revisión funcional, corrección y aceptación.",
-    "reading_time": "11 min de lectura"
-  },
-  {
-    "id": "from-idea-to-functional-product",
-    "translation_key": "from-idea-to-functional-product",
-    "lang": "en",
-    "title": "From an Idea to a Functional Product: What I Have Learned Building Software with AI",
-    "description": "AI can turn an idea into a first implementation remarkably fast. What still has to happen before that speed becomes a reliable, maintainable product.",
-    "url": "/articles/en/from-idea-to-functional-product/",
-    "date": "2026-09-28",
-    "topics": [
-      "AI systems",
-      "Software development",
-      "Product development",
-      "Engineering governance"
-    ],
-    "topic_ids": [
-      "ai-systems",
-      "software-development",
-      "product-development",
-      "engineering-governance"
-    ],
-    "cover": "/assets/articles/from-idea-to-functional-product/reference-en.webp",
-    "cover_alt": "Infographic showing the path from an idea to a functional product through AI-assisted development, architecture, testing, validation, and deployment.",
-    "reading_time": "10 min read"
-  },
-  {
-    "id": "from-idea-to-functional-product",
-    "translation_key": "from-idea-to-functional-product",
-    "lang": "es",
-    "title": "De una idea a un producto funcional: lo que he aprendido construyendo software con IA",
-    "description": "La IA puede llevar una idea a una primera implementación muy rápido. Qué hace falta después para convertir esa velocidad en un producto confiable y mantenible.",
-    "url": "/articles/es/de-una-idea-a-un-producto-funcional/",
-    "date": "2026-09-28",
-    "topics": [
-      "Sistemas de IA",
-      "Desarrollo de software",
-      "Producto",
-      "Gobernanza técnica"
-    ],
-    "topic_ids": [
-      "ai-systems",
-      "software-development",
-      "product-development",
-      "engineering-governance"
-    ],
-    "cover": "/assets/articles/from-idea-to-functional-product/reference-es.webp",
-    "cover_alt": "Infografía sobre el recorrido desde una idea hasta un producto funcional mediante desarrollo asistido por IA, arquitectura, pruebas, validación y despliegue.",
-    "reading_time": "11 min de lectura"
-  },
-  {
     "id": "do-we-really-need-another-agent",
     "translation_key": "do-we-really-need-another-agent",
     "lang": "en",
@@ -529,54 +577,6 @@
     ],
     "cover": "/assets/articles/do-we-really-need-another-agent/reference-es.webp",
     "cover_alt": "Infografía antes y después: un flujo donde todo pasa por agentes frente a otro que usa reglas y software determinístico y reserva la IA para ambigüedad y excepciones.",
-    "reading_time": "9 min de lectura"
-  },
-  {
-    "id": "working-with-ai",
-    "translation_key": "working-with-ai",
-    "lang": "en",
-    "title": "How to Work Better with AI: From Better Prompts to Better Collaboration",
-    "description": "A practical introduction to working better with AI through context, iteration, examples, verification and human judgment—not magic prompt formulas.",
-    "url": "/articles/en/working-with-ai/",
-    "date": "2026-09-25",
-    "topics": [
-      "Generative AI",
-      "Prompting",
-      "Human-AI collaboration",
-      "AI literacy"
-    ],
-    "topic_ids": [
-      "generative-ai",
-      "prompting",
-      "human-ai-collaboration",
-      "ai-literacy"
-    ],
-    "cover": "/assets/articles/working-with-ai/hero-en.webp",
-    "cover_alt": "Infographic titled Anatomy of a Useful Prompt, connecting objective, context, audience, expected format, and constraints to a sample prompt.",
-    "reading_time": "9 min read"
-  },
-  {
-    "id": "working-with-ai",
-    "translation_key": "working-with-ai",
-    "lang": "es",
-    "title": "Cómo trabajar mejor con la IA: del «prompt perfecto» a una mejor colaboración",
-    "description": "Cómo pasar de perseguir el prompt perfecto a trabajar mejor con la IA: contexto, iteración, ejemplos, verificación y criterio humano.",
-    "url": "/articles/es/interactuando-con-la-ia/",
-    "date": "2026-09-25",
-    "topics": [
-      "IA generativa",
-      "Prompting",
-      "Colaboración humano-IA",
-      "Alfabetización en IA"
-    ],
-    "topic_ids": [
-      "generative-ai",
-      "prompting",
-      "human-ai-collaboration",
-      "ai-literacy"
-    ],
-    "cover": "/assets/articles/working-with-ai/hero-es.webp",
-    "cover_alt": "Infografía titulada Anatomía de un prompt útil, con objetivo, contexto, audiencia, formato esperado y restricciones conectados a un ejemplo de prompt.",
     "reading_time": "9 min de lectura"
   }
 ]

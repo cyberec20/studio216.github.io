@@ -1,6 +1,6 @@
 # Are You Delegating Too Much to AI… Just Because a Black Screen Intimidates You?
 
-There is a familiar scene for people who work with computers every day, understand complex professional processes, and have never had a reason to program. The problem is not that the task is difficult; it is that a nearly empty interface can feel like the entrance to somebody else's profession. On Windows, it appears when Command Prompt or PowerShell opens; on macOS or Linux, it is the Terminal. The result can already arrive through a chat before you touch the terminal; that convenience creates another problem. Receiving it is not, by itself, evidence that the process is reproducible, even when the answer is useful and well presented.
+There is a familiar scene for people who work with computers every day, understand complex professional processes, and have never had a reason to program. A nearly empty interface can feel like the entrance to somebody else's profession, even when they know exactly what work they need to do. On Windows, it appears when Command Prompt or PowerShell opens; on macOS or Linux, it is the terminal.
 
 To someone who has used a terminal for years, none of this is remarkable; to someone who has never worked there, the experience can still feel foreign. Then words such as Python, packages, `pip install`, scripts, and virtual environments appear, and the reaction is understandable: **“This is programming now. Better let the agent handle it.”**
 
@@ -14,28 +14,29 @@ You do not need to begin by saying, “Write me a Python program.” You may not
 
 > **“Did you use any scripts or programs to do this?”**
 
-If the answer is yes, the next request changes the nature of the conversation:
+If the answer is yes, and the files are still available, the next request changes the nature of the conversation:
 
-> **“Give me the files you used, package them in a ZIP, and explain how I can run them on my computer.”**
+> **“Give me the files you used, package them in a ZIP, and explain how I can run them on my computer. If you cannot recover the original files, tell me before rebuilding them.”**
 
-You are no longer trying to “learn programming” in the abstract; you are recovering what happened behind the scenes so the process can be repeated. The package may contain a `.py` file, a `requirements.txt`, some data folders, and a short set of instructions. It may also require dependencies or an isolated environment; the [Python Packaging User Guide](https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/) specifically recommends virtual environments when working with third-party packages so projects can keep their dependencies separate.
+You are no longer trying to “learn programming” in the abstract; you are recovering what happened behind the scenes so the process can be repeated. The package may contain a `.py` file, a `requirements.txt`, some data folders, and a short set of instructions. The requirements file identifies the packages the program needs. The [Python Packaging User Guide](https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/) recommends virtual environments when working with third-party packages so projects can keep their dependencies separate.
 
-On Windows, the path might be as small as this:
+Before running received code, review which files it reads, what it changes, and which dependencies it installs. Run the first test on copies of non-sensitive data, in an appropriate environment without unnecessary permissions. A Python virtual environment separates packages, but it does not by itself prevent a script from accessing other files.
 
-```powershell
+On Windows, if Python is already installed and you are in the reviewed project folder, the PowerShell sequence might be as simple as this:
+
+```{.powershell style="white-space:pre-wrap;overflow-wrap:anywhere;"}
 py -m venv .venv
-.venv\Scripts\activate
-py -m pip install -r requirements.txt
-py process_files.py
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe process_files.py
 ```
 
-You do not need to memorize those commands to benefit from them. What matters is understanding what they represent: prepare an environment, install what the program needs, and run a tool that already exists.
+You do not need to memorize those commands to benefit from them. The first prepares an environment; the second installs what the program needs; the third runs the tool with the same interpreter. If a step fails, stop and find out why before continuing.
 
 The black screen stops being “the place where programmers work” and becomes something more concrete: **an interface from which you can run, observe, and repeat a process**.
 
 ## A good result is not yet a reproducible capability
 
-This distinction becomes more important as the work grows. An agent may interpret an instruction correctly today and choose a different strategy tomorrow; it may use another tool, reorder steps, or handle an exception through a different line of reasoning. That does not necessarily mean the system is failing—it means we are using a system capable of making dynamic decisions.
+An agent may interpret an instruction correctly today and choose a different strategy tomorrow; it may use another tool, reorder steps, or handle an exception through a different line of reasoning. That does not necessarily mean the system is failing—it means we are using a system capable of making dynamic decisions.
 
 That reasoning is valuable when the problem actually requires exploration; not every part of a workflow, however, needs to be rediscovered on every run. If the same type of file arrives every Monday and the same fifteen checks always apply, the better question may no longer be “Can the agent do it?” but this:
 
@@ -47,27 +48,27 @@ It is the same boundary that appears when work is “done” from the agent's po
 
 Suppose an original value was `1.25`, but somewhere during extraction it became `12.5`. From that point onward, everything else may be executed correctly: the sums may be accurate, the percentages flawless, the chart polished, and the analysis perfectly coherent.
 
-The problem is that everything rests on the wrong number.
+The problem is that everything rests on the wrong number. Even a correct total can hide it if every calculation uses the same incorrectly extracted value. Detecting that error requires comparing the data with the original document or an independent reference.
 
 NIST uses the term **confabulation** for cases in which a generative system produces and confidently presents erroneous or false content. Its [Generative AI Profile](https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence) also warns that confident presentation can lead people to place inappropriate trust in an output. In numerical or consequential workflows, fluent explanation therefore cannot replace objective checks.
 
 If an invoice must satisfy:
 
-```text
+```{.text style="white-space:pre-wrap;overflow-wrap:anywhere;"}
 subtotal + taxes - discounts = total
 ```
 
 the program can verify it. If exactly 187 records should exist, the count can be checked. If debits and credits must balance, execution can stop until they do; if a value must never be negative, a validation can block the process as soon as one appears.
 
-There is a meaningful difference between “the data looks consistent” and “twelve validations were executed, and all twelve passed.” The first is an assessment; **the second provides evidence**. The [NIST AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) likewise emphasizes repeatable, traceable, and documented testing, evaluation, verification, and validation processes—TEVV.
+There is a meaningful difference between “the data looks consistent” and “twelve validations were executed, and all twelve passed.” But the second statement only provides evidence if we can check which rules ran, on which data, and what results they produced. Twelve passing checks do not prove that everything was checked. The [NIST AI RMF Core](https://airc.nist.gov/airmf-resources/airmf/5-sec-core/) emphasizes repeatable, traceable, and documented testing, evaluation, verification, and validation processes—TEVV.
 
 In a numerical system, convincing should never be treated as synonymous with correct.
 
 ## Domain knowledge is exactly what should not be surrendered
 
-Someone who has operated a process for ten years usually knows things an outside developer could take months to discover. They know which field often arrives incorrectly, which supplier uses unusual naming, and when a deviation is normal. They also know when the workflow should stop, which column must never be empty, or which apparent error is valid under a particular condition.
+Someone who has operated a process for years may know things an outside developer would need time to discover. They know which field often arrives incorrectly, which supplier uses unusual naming, and when a deviation is normal. They also know when the workflow should stop, which column must never be empty, or which apparent error is valid under a particular condition.
 
-That knowledge may not be written in Python, but it can be expressed as criteria: “if this happens, stop”; “that combination is valid only in this case”; “before accepting the result, check this other condition.”
+That knowledge may not be written in Python, but it can be expressed as criteria: “if this happens, stop”; “that combination is valid only in this case”; “before accepting the result, check this other condition.” If a required column is empty, for example, the program should identify the affected record rather than invent a value so it can finish.
 
 This creates a much more useful division of labor. The agent can translate rules into code, propose structures, write tests, and explain failures; authority over what the process **should** do remains with the person who understands the domain.
 
@@ -75,19 +76,19 @@ You do not need to compete with the agent as a programmer. You need to avoid del
 
 ## Asking for the files may be enough to begin
 
-For someone who has never programmed, asking for the artifacts behind a successful result can be a more natural entry point than starting with a full programming course. First, obtain the result; then ask what happened behind the scenes, preserve the code, run it, and verify whether it reproduces the outcome with another input.
+For someone who has never programmed, asking for the files behind a successful result can be a more natural entry point than starting with a full programming course. First, obtain the result; then ask what happened behind the scenes, preserve the code, and verify it against a case whose expected result is already known. If it matches, try another input and check what happens with invalid data as well. This distinguishes repeating an execution from checking that its result is correct.
 
 At that point, the task begins to exist outside the conversation.
 
 The first version may be nothing more than:
 
-```text
+```{.text style="white-space:pre-wrap;overflow-wrap:anywhere;"}
 process_files.py
 ```
 
 That can be enough. If the workflow grows—document reading, validations, calculations, reports, configuration, error handling—the structure should mature with it:
 
-```text
+```{.text style="white-space:pre-wrap;overflow-wrap:anywhere;"}
 my_system/
 │
 ├── main.py
@@ -101,7 +102,9 @@ my_system/
 └── README.md
 ```
 
-Now the request is no longer “give me a script”; it is becoming a small software system. In [“From an Idea to a Functional Product”](/articles/en/from-idea-to-functional-product/), I argued that AI can accelerate the first implementation without eliminating architecture, tests, documentation, or validation. The same principle applies at this smaller scale: **the convenience of delegating the first execution should not prevent the result from becoming a maintainable capability**.
+Now the request is no longer for an isolated script; it is becoming a small software system. The `README.md` explains how to use it, and the `tests/` folder can retain checks for future versions. Not every process needs this many pieces.
+
+In [“From an Idea to a Functional Product”](/articles/en/from-idea-to-functional-product/), I argued that AI can accelerate the first implementation without eliminating architecture, tests, documentation, or validation. The same principle applies at this smaller scale: **the convenience of delegating the first execution should not prevent the result from becoming a maintainable capability**.
 
 ## A validated version changes the relationship with the agent
 
@@ -119,7 +122,7 @@ The current version becomes a form of **operational memory**. Not because it rem
 
 The difference becomes practical when two jobs that are often blended together are separated:
 
-```text
+```{.text style="white-space:pre-wrap;overflow-wrap:anywhere;"}
 OPERATE
 use the current version
 → process
@@ -129,7 +132,7 @@ use the current version
 
 versus:
 
-```text
+```{.text style="white-space:pre-wrap;overflow-wrap:anywhere;"}
 IMPROVE
 encounter an exception
 → analyze it
@@ -139,13 +142,15 @@ encounter an exception
 → create a new version
 ```
 
-If a report is needed today, the system should probably produce the report; it does not necessarily need to redesign three rules in the middle of execution because it found an approach it considers better. First operate. If something new appears, record it; then decide whether it deserves to become part of the next version.
+If a report is needed today, the system should probably produce the report rather than redesign three rules in the middle of execution because it found an approach it considers better. First operate.
 
-This is where an agent can be especially useful: analyze an exception the system does not know, compare possibilities, and help turn the learning into a verifiable rule. Once that rule is understood and validated, it can become part of the software.
+If an exception appears, record it and, if it prevents a reliable result, stop the process. Then decide whether it deserves to become part of the next version.
+
+This is where an agent can be especially useful: analyze an exception the system does not know, compare possibilities, and help turn the learning into a verifiable rule. Test the new rule alongside the ones that already worked before replacing the accepted version.
 
 The cycle starts to look like this:
 
-```text
+```{.text style="white-space:pre-wrap;overflow-wrap:anywhere;"}
 known case
 → software
 
@@ -164,15 +169,15 @@ AI does not disappear; it moves toward what still requires reasoning.
 
 When an agent receives the same task without a reusable foundation, it may analyze the problem again, select tools, create helper code, execute intermediate steps, and verify the output. From the outside, that looks like intelligent activity—and it is—but it also consumes time, context, reasoning, and coordination.
 
-If every Monday one agent, or even a collection of agents, rebuilds essentially the same path to produce essentially the same result, perhaps the next question is not how to make the swarm collaborate even better. Perhaps the question is why the path is still being rebuilt.
+If every Monday one agent, or even a collection of agents, rebuilds essentially the same path to produce essentially the same result, perhaps the better question is why the path is still being rebuilt. The more stable the rules and the more frequently they are applied, the more sense it makes to preserve the procedure as reusable software.
 
-There is a simple difference between **solving a procedure again** and **executing one that has already been validated**. When the answer is understood well enough, turning it into software frees the agent to work on the new frontier. That is also the architectural question behind [“Do We Really Need Another AI Agent—or Should the System Know This Already?”](/articles/en/do-we-really-need-another-agent/).
+There is a simple difference between **solving a procedure again** and **executing one that has already been validated**. When the answer is understood well enough, turning it into software frees the agent to work on the new frontier. That is also the architectural question behind [“Do We Really Need Another AI Agent—or Should the System Know This Already?”](/articles/en/do-we-really-need-another-agent/)
 
 ## This is technical literacy, not a programming career
 
 For years, building software seemed inseparable from knowing how to write every line of code. AI introduces another possibility: professionals in other disciplines can develop enough technical literacy to govern software built with agents without becoming traditional developers.
 
-That literacy does not require memorizing libraries or commands. It requires understanding a handful of useful ideas: what goes in and what comes out; what a failed validation means; why logs exist; what tests protect; and why versions matter. It also requires knowing which dependencies a system needs, which behavior is approved, and which behavior remains under discussion.
+That literacy does not require memorizing libraries or commands. It requires understanding a handful of useful ideas: what goes in and what comes out; what a failed validation means; why execution logs exist; what tests protect; and why versions matter. It also requires knowing which dependencies a system needs, which behavior is approved, and which behavior remains under discussion.
 
 Gradually, the language of delegation changes as well. “Make it work” becomes “if this field is missing, stop”; “do not change this rule”; “add a test for this case”; and “record what happened.” Later come more precise criteria: “do not invent a value when the data is missing”; “before generating the report, verify that the totals match.”
 
@@ -188,11 +193,11 @@ That changes the relationship with AI. The agent stops being only something we c
 
 ## The next time the black screen appears
 
-PowerShell may still feel unpleasant. You may never want to memorize its commands, and you may continue asking an agent what to type when an error appears. That is fine: the goal is not to fall in love with a terminal; it is to reduce the distance between domain knowledge and the ability to turn part of that knowledge into something reproducible.
+PowerShell may still feel unpleasant. You may never want to memorize its commands, and you may continue asking an agent what to type when an error appears. The goal is not to fall in love with a terminal; it is to reduce the distance between domain knowledge and the ability to turn part of that knowledge into something reproducible.
 
 The first step does not have to be “I am going to learn Python.” It can be much smaller:
 
-> **“What did you use to do this? Give me the files and show me how to run them.”**
+> **“What did you use to do this? Give me the files and show me how to run them with test data.”**
 
 And once a validated version exists:
 

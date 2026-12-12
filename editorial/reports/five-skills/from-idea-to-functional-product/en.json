@@ -1,0 +1,334 @@
+{
+  "article_id": "from-idea-to-functional-product",
+  "language": "en",
+  "profile": "thought-leadership",
+  "status": "reviewed_with_accepted_variances",
+  "content_digest": "9414ab8d6b592551c7db81d261df3acc19eff49e2f20665b7ad2fd89b4bc5fa2",
+  "skills": {
+    "nlp-language-engineering": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "0989a21ade830c00a8535eaf6f747c27035e23cafce7f34881ab9a3362aebf03",
+      "contribution": "C28 blogging; fixed prospective inventory; exact, non-overlapping contextual anchors and native arithmetic; private-project example, observed question anchors and functional development; density below reference."
+    },
+    "hypnotic-copy": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "05dacd166ebba8b583592eb9e5e36d94c3eaa3ea67e901b6e797ed4d065e81e8",
+      "contribution": "Scoped qualitative blogging scorecard; promise/payoff, contrast, rhythm, conversational authority, scan and full reading; no historical numerical certification."
+    },
+    "professional-writing-engineering": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "f54264db91489378576b0cfb5d6d0bc546ad856e84898e8f8ac4013f2c16c23e",
+      "contribution": "Informative/prose, supportive role, selective concision, preserve rhythm, repetition, voice and narrative; native diagnostics and contextual adjudication."
+    },
+    "revenue-marketing": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "83d943d70a8eb3ee0ca8c67e49a81431a8a6ea2d586d1c1e38e6118b24b9b14b",
+      "contribution": "Open-Middle-End; preserve original thesis, audience hypothesis and educational purpose; preserve ten substantive headings, group the twelve lifecycle stages, add one factual WattsWise link per language."
+    },
+    "seo-ai-discoverability": {
+      "scope": "technical_validated",
+      "skill_sha256": "f74c9454ff4357980b7425ebb96effbc6531c07cb783f19938299a75a933ffa7",
+      "contribution": "Preserve canonical, reciprocal language alternates, titles, topics, author, provenance, hero, references and idiomatically corrected interrogative descriptions; review-only technical validation and contextual link."
+    }
+  },
+  "checks": {
+    "seo_review": "passed",
+    "punctuation_review": "passed",
+    "redundancy_review": "passed",
+    "editorial_readthrough": "passed"
+  },
+  "limitations": [
+    "D below 3.8 reference in both languages; no artificial inflation.",
+    "T and U are scoped contextual measures, not a global semantic certification.",
+    "Native selection/journals/run-all not completed in the four editorial skills; generic validators NOT_EVALUATED, not PASS.",
+    "Historical numerical Hypnotic Copy scorecard not used; contextual qualitative C28 review.",
+    "External references preserved, not revalidated live; no audience or conversion experiment.",
+    "PWE native REVIEW_REQUIRED retained; contextual findings adjudicated. Native question anchors PASS with semantic status REVIEW_REQUIRED, not automatic linguistic certification.",
+    "Draft-only review registry adapter in memory for generated HTML and agent Markdown; disk status remains draft and gate rejects.",
+    "Browser external resources blocked via DNS; local stylesheet and responsive fallback tested, not full external CDN appearance or real mobile hardware.",
+    "Owner authorized release with documented limitations; no full native certification or independent human read-aloud inferred."
+  ],
+  "owner_variance_acceptance": "Owner explicitly requested on 2026-12-12 the exact A05 sentence correction in ES/EN and publication of all currently open articles, without further confirmation; approval records this release authorization, not a separately performed human read-aloud or native semantic certification. Previously documented contextual DTU and incomplete native workflow limitations remain disclosed. For A01–A04 continuation acceptance was recorded separately; this instruction supersedes publication pending.",
+  "measurements": {
+    "before": {
+      "stage": "before",
+      "language": "en",
+      "words": 2202,
+      "applications": 56,
+      "distinct": 23,
+      "D_observed": 2.5431425976385102,
+      "T_reviewed": [
+        65.625,
+        65.625
+      ],
+      "functions_materialized": 12,
+      "functions_planned": 13,
+      "U_focused": 92.3076923076923,
+      "unmaterialized": [
+        "metadata"
+      ],
+      "excluded": [],
+      "scope": "Bounded source-grounded host annotations, native word count and metrology, not complete native readiness or global semantic coverage.",
+      "sha256": "320e1a38351e9032f25dc5f4616162dad702738de174402fbeff63ad9d8d47b0"
+    },
+    "after": {
+      "stage": "after",
+      "language": "en",
+      "words": 2260,
+      "applications": 76,
+      "distinct": 29,
+      "D_observed": 3.3628318584070795,
+      "T_reviewed": [
+        69.73684210526316,
+        69.73684210526316
+      ],
+      "functions_materialized": 13,
+      "functions_planned": 13,
+      "U_focused": 100.0,
+      "unmaterialized": [],
+      "excluded": [],
+      "scope": "Bounded source-grounded host annotations, native word count and metrology, not complete native readiness or global semantic coverage.",
+      "sha256": "cdb695168976f10ada03b9a4692e15d5f01f3ebc5f3ee9fdd704cb518b005ca0"
+    }
+  },
+  "evidence": "External A02 dossier; not a public route.",
+  "technical_evidence": {
+    "validators": {
+      "validate_dentitrace_site": 0,
+      "validate_institutional_brand": 0,
+      "validate_analytics": 0,
+      "validate_seo": 0,
+      "validate_ai_discoverability": 0,
+      "native-site": 0,
+      "native-site_architecture": 0,
+      "native-indexnow": 0,
+      "native-baseline": 0,
+      "gate-tests": 0,
+      "draft-metadata": 0
+    },
+    "seo": {
+      "before": {
+        "PASS": 1535,
+        "INFO": 309,
+        "WARN": 32
+      },
+      "after": {
+        "PASS": 1535,
+        "INFO": 309,
+        "WARN": 32
+      },
+      "new_warnings": []
+    },
+    "browser": {
+      "passed": true,
+      "scenarios": 6,
+      "switch_navigation": 6
+    },
+    "question_evidence": {
+      "verified": 13,
+      "stale_negative": "FAIL expected",
+      "semantic_status": "REVIEW_REQUIRED"
+    },
+    "protected_tracked_files": 517
+  },
+  "scorecard_evidence": {
+    "scope": "HC Rowse/Murray30 and NLP C28 scoped qualitative review",
+    "comparative_rows": [
+      {
+        "criterion": "intro",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "En mis propios proyectos, esa velocidad me ha enseñado algo",
+          "en": "In my own projects, that speed has taught me something"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Tres párrafos de apertura, sin cuarta repetición; conserva la imagen y la tesis."
+      },
+      {
+        "criterion": "promise",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "que una aplicación aparezca rápido no significa que ya exista un producto",
+          "en": "seeing an application appear quickly does not mean you already have a product"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Tesis intacta y desarrollada mediante responsabilidades de uso."
+      },
+      {
+        "criterion": "reader-value",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Ocultar un botón no equivale a impedir el acceso",
+          "en": "Hiding a button is not the same as preventing access"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Hipótesis concreta, requisito, prueba positiva/negativa, error y observación posteriores."
+      },
+      {
+        "criterion": "personality",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "En mis propios proyectos",
+          "en": "In my own projects"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Voz auténtica, no se inventa historia; se incorpora hito verificable de otro artículo."
+      },
+      {
+        "criterion": "honesty",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "DORA sugiere que el efecto depende del sistema que rodea a la IA, no que mejore cualquier proyecto",
+          "en": "DORA suggests that the effect depends on the system surrounding AI, not that AI improves every project"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Conserva cautela y atribución histórica."
+      },
+      {
+        "criterion": "rhythm",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "De pronto, hay algo que puedes abrir en el navegador",
+          "en": "Suddenly there is something you can open in a browser"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Se conservan pausas intencionales y se separan temas de recuperación y control; se corrigen reiteraciones."
+      },
+      {
+        "criterion": "contrast",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "a mayor velocidad de generación, mayor capacidad de inspección y reversión",
+          "en": "the higher the generation speed, the stronger the inspection and rollback capability should be"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Regla original desarrollada con distinción entre código y datos."
+      },
+      {
+        "criterion": "metaphor",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "interfaz entre intención y ejecución",
+          "en": "interface between intent and execution"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "El requisito y la evidencia ilustran la metáfora sin sobrecargar."
+      },
+      {
+        "criterion": "terminology",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Un producto mínimo viable (MVP)",
+          "en": "A minimum viable product (MVP)"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "MVP, guardrails, QA, punch list explicados; registros, comentarios y aprobación explícita en español."
+      },
+      {
+        "criterion": "scan",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "1. Idea → problema → criterios.",
+          "en": "1. Idea → problem → criteria."
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Cuatro grupos de lista semántica contienen las doce etapas; conserva siete preguntas al final."
+      },
+      {
+        "criterion": "heading",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "Más velocidad exige mejores mecanismos para inspeccionar y volver atrás",
+          "en": "More speed requires stronger ways to inspect and reverse change"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Once encabezados y orden preservados; incluye referencias."
+      },
+      {
+        "criterion": "closure",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "estas siete preguntas me ayudan",
+          "en": "these seven questions help me"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Cierre aplicable con una pregunta directa que retoma el propósito."
+      },
+      {
+        "criterion": "links",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "/articles/es/de-excel-a-wattswise-en-216-horas/",
+          "en": "/articles/en/from-spreadsheets-to-wattswise-in-216-hours/"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Vínculo factual con hito 216 horas hasta envío a revisión, no publicación; conserva todos los demás destinos."
+      },
+      {
+        "criterion": "metadata",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "¿Qué hace falta después para convertirla en un producto confiable y mantenible?",
+          "en": "What still needs to happen to make it a reliable, maintainable product?"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Interrogaciones directas correctas y equivalentes; 13 preguntas por idioma revisadas."
+      },
+      {
+        "criterion": "historical-rubric",
+        "status": "NO_APLICA",
+        "quotes": {
+          "es": "DORA 2025",
+          "en": "DORA 2025"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Evaluación cualitativa contextual C28, no total histórico de 64 criterios."
+      }
+    ]
+  }
+}

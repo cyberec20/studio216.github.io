@@ -20,10 +20,10 @@
     "es": {
       "slug": "delegando-demasiado-a-la-ia-pantalla-negra",
       "title": "¿Le estás delegando demasiado a la IA… solo porque una pantalla negra te intimida?",
-      "description": "Una pantalla negra puede hacer que delegar todo a la IA parezca más fácil. Cómo convertir resultados útiles en procesos reproducibles, verificables y propios.",
+      "description": "Una pantalla negra puede hacer que delegar todo a la IA parezca más fácil. Aprende a conservar los procesos que funcionan y a verificar sus resultados.",
       "source": "content/articles/es/delegando-demasiado-a-la-ia-pantalla-negra.md",
       "published": "2026-09-29",
-      "updated": "2026-09-29",
+      "updated": "2026-12-12",
       "hero": "/assets/articles/delegating-too-much-to-ai-black-screen/hero-es.webp",
       "hero_width": 760,
       "hero_height": 428,
@@ -45,20 +45,22 @@
       ],
       "editorial": {
         "profile": "thought-leadership",
-        "desire_driven_copy": {
-          "status": "passed",
-          "report": "editorial/reports/desire-driven-copy/delegating-too-much-to-ai-black-screen/es-editorial.md",
-          "full_report": "editorial/reports/desire-driven-copy/delegating-too-much-to-ai-black-screen/es-full.md",
-          "validated_at": "2026-09-29",
-          "raw_overall": 70.1,
-          "editorial_panel": 90.9
+        "method": "five-skills-v1",
+        "five_skills": {
+          "report": "editorial/reports/five-skills/delegating-too-much-to-ai-black-screen/es.json",
+          "report_sha256": "89ec07bea7ec06833c91801e9eeb66a48a6325c0e5b7e985555680d136baaf8b"
         },
         "seo_review": "passed",
         "punctuation_review": "passed",
         "redundancy_review": "passed",
+        "editorial_readthrough": "passed",
         "idiomatic_spanish_review": "passed",
-        "human_read_aloud_review": "passed",
-        "human_approval": "approved"
+        "human_approval": {
+          "status": "approved",
+          "reviewed_by": "Franklin Rodriguez",
+          "approved_at": "2026-12-12",
+          "content_sha256": "e3f8388db53495355cc7a4e80c30fb3faf7d5abc4a7724f5e8f4af98299f535f"
+        }
       },
       "promotions": [
         {
@@ -68,15 +70,15 @@
         }
       ],
       "seo_title": "Delegar a la IA sin perder control del proceso",
-      "seo_description": "Cómo pasar de la intimidación ante la terminal a procesos reproducibles, verificables y propios, sin delegar el criterio profesional a la IA."
+      "seo_description": "Convierte resultados de la IA en procesos reproducibles y verificables, conserva las versiones validadas y mantén tu criterio profesional."
     },
     "en": {
       "slug": "delegating-too-much-to-ai-black-screen",
       "title": "Are You Delegating Too Much to AI… Just Because a Black Screen Intimidates You?",
-      "description": "A black screen can make delegating everything to AI feel easier. How to turn useful results into reproducible, verifiable capabilities you can keep.",
+      "description": "A black screen can make delegating everything to AI feel easier. Learn to keep the processes that work and verify their results.",
       "source": "content/articles/en/delegating-too-much-to-ai-black-screen.md",
       "published": "2026-09-29",
-      "updated": "2026-09-29",
+      "updated": "2026-12-12",
       "hero": "/assets/articles/delegating-too-much-to-ai-black-screen/hero-en.webp",
       "hero_width": 760,
       "hero_height": 428,
@@ -98,19 +100,21 @@
       ],
       "editorial": {
         "profile": "thought-leadership",
-        "desire_driven_copy": {
-          "status": "passed",
-          "report": "editorial/reports/desire-driven-copy/delegating-too-much-to-ai-black-screen/en-editorial.md",
-          "full_report": "editorial/reports/desire-driven-copy/delegating-too-much-to-ai-black-screen/en-full.md",
-          "validated_at": "2026-09-29",
-          "raw_overall": 76.3,
-          "editorial_panel": 91.8
+        "method": "five-skills-v1",
+        "five_skills": {
+          "report": "editorial/reports/five-skills/delegating-too-much-to-ai-black-screen/en.json",
+          "report_sha256": "4f9e3d94b029a57ce5b32e51b46a3830daddbbab313f0f3a755db3ba706b7cdd"
         },
         "seo_review": "passed",
         "punctuation_review": "passed",
         "redundancy_review": "passed",
-        "human_read_aloud_review": "passed",
-        "human_approval": "approved"
+        "editorial_readthrough": "passed",
+        "human_approval": {
+          "status": "approved",
+          "reviewed_by": "Franklin Rodriguez",
+          "approved_at": "2026-12-12",
+          "content_sha256": "91d3a0f3f1827a447cd2ae47a0c2bcf8b8537360ecd939112f5dff1265b95eb7"
+        }
       },
       "promotions": [
         {
@@ -120,7 +124,7 @@
         }
       ],
       "seo_title": "Delegating to AI Without Losing Control of the Process",
-      "seo_description": "Move beyond terminal intimidation: turn useful AI outputs into reproducible, verifiable processes without surrendering domain expertise."
+      "seo_description": "Turn AI outputs into reproducible, verifiable processes, retain validated versions, and keep your professional judgment."
     }
   }
 }

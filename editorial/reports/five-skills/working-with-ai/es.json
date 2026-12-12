@@ -1,0 +1,351 @@
+{
+  "article_id": "working-with-ai",
+  "language": "es",
+  "profile": "thought-leadership",
+  "status": "reviewed_with_accepted_variances",
+  "content_digest": "866832065b0bfed344335f3c3c7b89e8b31c5ff9108cc6351c5f42af02f978e5",
+  "skills": {
+    "nlp-language-engineering": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "0989a21ade830c00a8535eaf6f747c27035e23cafce7f34881ab9a3362aebf03",
+      "contribution": "C28 blogging; fixed prospective inventory; exact, non-overlapping contextual anchors and native arithmetic; presentation feedback, clarification, criteria, independent verification; observed D below reference and T/U focal aligned."
+    },
+    "hypnotic-copy": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "05dacd166ebba8b583592eb9e5e36d94c3eaa3ea67e901b6e797ed4d065e81e8",
+      "contribution": "Scoped qualitative blogging scorecard; promise/payoff, contrast, rhythm, conversational authority, scan and full reading; no historical numerical certification."
+    },
+    "professional-writing-engineering": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "f54264db91489378576b0cfb5d6d0bc546ad856e84898e8f8ac4013f2c16c23e",
+      "contribution": "Informative/prose, supportive role, selective concision, preserve rhythm, repetition, voice and narrative; native diagnostics and contextual adjudication."
+    },
+    "revenue-marketing": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "83d943d70a8eb3ee0ca8c67e49a81431a8a6ea2d586d1c1e38e6118b24b9b14b",
+      "contribution": "Open-Middle-End; preserve original thesis, audience hypothesis and educational purpose; preserve eight substantive headings, factual 2023 reflection, five questions and practical progression; no new links."
+    },
+    "seo-ai-discoverability": {
+      "scope": "technical_validated",
+      "skill_sha256": "f74c9454ff4357980b7425ebb96effbc6531c07cb783f19938299a75a933ffa7",
+      "contribution": "Preserve canonical, reciprocal language alternates, titles, topics, author, provenance, hero, references and idiomatically corrected interrogative descriptions; review-only technical validation and contextual link."
+    }
+  },
+  "checks": {
+    "seo_review": "passed",
+    "punctuation_review": "passed",
+    "redundancy_review": "passed",
+    "editorial_readthrough": "passed",
+    "idiomatic_spanish_review": "passed"
+  },
+  "limitations": [
+    "Contextual D remains below reference; native end-to-end selection incomplete.",
+    "T and U are scoped contextual measures, not a global semantic certification.",
+    "Native selection/journals/run-all not completed in the four editorial skills; generic validators NOT_EVALUATED, not PASS.",
+    "Historical numerical Hypnotic Copy scorecard not used; contextual qualitative C28 review.",
+    "External references preserved, not revalidated live; no audience or conversion experiment.",
+    "PWE native REVIEW_REQUIRED retained; contextual findings adjudicated. Native question anchors PASS with semantic status REVIEW_REQUIRED, not automatic linguistic certification.",
+    "Draft-only review registry adapter in memory for generated HTML and agent Markdown; disk status remains draft and gate rejects.",
+    "Browser external resources blocked via DNS; local stylesheet and responsive fallback tested, not full external CDN appearance or real mobile hardware.",
+    "Owner authorized release with documented limitations; no full native certification or independent human read-aloud inferred."
+  ],
+  "owner_variance_acceptance": "Owner explicitly requested on 2026-12-12 the exact A05 sentence correction in ES/EN and publication of all currently open articles, without further confirmation; approval records this release authorization, not a separately performed human read-aloud or native semantic certification. Previously documented contextual DTU and incomplete native workflow limitations remain disclosed. For A01–A04 continuation acceptance was recorded separately; this instruction supersedes publication pending.",
+  "measurements": {
+    "before": {
+      "stage": "before",
+      "language": "es",
+      "words": 1913,
+      "applications": 49,
+      "distinct": 21,
+      "D_observed": 2.561421850496602,
+      "T_reviewed": [
+        71.42857142857143,
+        71.42857142857143
+      ],
+      "functions_materialized": 12,
+      "functions_planned": 12,
+      "U_focused": 100.0,
+      "unmaterialized": [],
+      "excluded": [],
+      "scope": "Bounded source-grounded host annotations, native word count and metrology, not complete native readiness or global semantic coverage.",
+      "sha256": "148b09912dbe3dde443bc64b30947c7fa8d90988ca45fec50aae2b3478c16fc5"
+    },
+    "after": {
+      "stage": "after",
+      "language": "es",
+      "words": 2121,
+      "applications": 61,
+      "distinct": 22,
+      "D_observed": 2.876001885902876,
+      "T_reviewed": [
+        71.31147540983606,
+        71.31147540983606
+      ],
+      "functions_materialized": 12,
+      "functions_planned": 12,
+      "U_focused": 100.0,
+      "unmaterialized": [],
+      "excluded": [],
+      "scope": "Bounded source-grounded host annotations, native word count and metrology, not complete native readiness or global semantic coverage.",
+      "sha256": "c27231d26849bd3ccf59d4d4eb76b3ce79aa8c191b0bbdd253b3c4c4317912a0"
+    }
+  },
+  "evidence": "External A04 dossier; not a public route.",
+  "technical_evidence": {
+    "validators": {
+      "validate_dentitrace_site": 0,
+      "validate_institutional_brand": 0,
+      "validate_analytics": 0,
+      "validate_seo": 0,
+      "validate_ai_discoverability": 0,
+      "native-site": 0,
+      "native-site_architecture": 0,
+      "native-indexnow": 0,
+      "native-baseline": 0,
+      "gate-tests": 0,
+      "draft-metadata": 0
+    },
+    "seo": {
+      "before": {
+        "PASS": 1535,
+        "INFO": 309,
+        "WARN": 32
+      },
+      "after": {
+        "PASS": 1535,
+        "INFO": 309,
+        "WARN": 32
+      },
+      "new_warnings": []
+    },
+    "browser": {
+      "passed": true,
+      "scenarios": 6,
+      "switch_navigation": 6
+    },
+    "question_evidence": {
+      "verified": 13,
+      "stale_negative": "FAIL expected",
+      "semantic_status": "REVIEW_REQUIRED"
+    },
+    "protected_tracked_files": 517
+  },
+  "storytelling_support": {
+    "skill_sha256": "e7fda42623c8d99b4829ddfe41f2593be5ff9e6cf070d1cded6e782eab13c559",
+    "status": "CONSIDERED_NOT_INVOKED",
+    "reason": "Documented chronological reflection already sufficient; no independent story arc required."
+  },
+  "scorecard_evidence": {
+    "scope": "HC Rowse/Murray30 and NLP C28 scoped qualitative review",
+    "comparative_rows": [
+      {
+        "criterion": "opening",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "¿Necesitas cambiar las palabras de tu petición o explicarle mejor qué quieres conseguir?",
+          "en": "Do you need to change the words in your request or explain more clearly what you want to achieve?"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Shared recognizable hypothetical and concrete reader question, answered immediately."
+      },
+      {
+        "criterion": "history",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "En diciembre de 2023 publiqué un artículo",
+          "en": "In December 2023, I published"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Preserve author provenance, historical names and chronology."
+      },
+      {
+        "criterion": "promise",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "aprender a trabajar con la IA como un proceso de comunicación, revisión y mejora",
+          "en": "working with AI as a process of communication, review, and refinement"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Core thesis and learning orientation retained."
+      },
+      {
+        "criterion": "role",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "el público orienta el lenguaje; los diez minutos y las seis diapositivas delimitan la extensión",
+          "en": "the audience guides the language; ten minutes and six slides limit the scope"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Explain actual dependencies in existing contrast rather than repeat general warning."
+      },
+      {
+        "criterion": "goal",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "conviene distinguir cinco preguntas",
+          "en": "it helps to distinguish five questions"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Five scannable questions with distinct concise answers in both languages."
+      },
+      {
+        "criterion": "examples",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "puedes comprobar si recoge la conversación previa, si describe tu experiencia con fidelidad",
+          "en": "you can check whether it reflects the earlier conversation, describes your experience accurately"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Make existing email example actionable with criteria for evaluation."
+      },
+      {
+        "criterion": "clarify",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Pídele que se concentre en las preguntas que puedan cambiar de manera importante el resultado",
+          "en": "Ask it to focus on questions that could materially change the result"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Clarification proportional to uncertainty, explicit minor reversible assumptions."
+      },
+      {
+        "criterion": "iterate",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Conserva las seis diapositivas y los próximos pasos",
+          "en": "Keep the six slides and the next steps"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Existing presentation example reused as conditional feedback, preserve useful result."
+      },
+      {
+        "criterion": "materials",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Comparte solo el material pertinente y que tengas permiso de compartir",
+          "en": "Share only relevant material that you have permission to share"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Preserve capability caveat, add data minimization and permission boundary."
+      },
+      {
+        "criterion": "verify",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "pídele que indique en qué pasaje del documento se apoya una conclusión y comprueba ese pasaje",
+          "en": "ask it to identify the passage supporting a conclusion, then check that passage"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Concrete independent verification and citation interpretation limit."
+      },
+      {
+        "criterion": "template",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "Quiero **[resultado]**",
+          "en": "I want **[result]**"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Preserve reusable prompt and technical report example."
+      },
+      {
+        "criterion": "rhythm",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "La segunda petición deja menos decisiones importantes al azar",
+          "en": "The second request leaves fewer important decisions to guesswork"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Use concrete explanation rather than duplicate incantation criticism; preserve original short beats."
+      },
+      {
+        "criterion": "closure",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "Haz visible tu intención, mejora el contexto y conserva tu criterio",
+          "en": "Make your intention visible, improve the context, and keep your judgment in the loop"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Retain closing and add small real task as next action."
+      },
+      {
+        "criterion": "links",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "[OpenAI][openai-prompting]",
+          "en": "[OpenAI][openai-prompting]"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Original citations, provenance and existing thematic links preserved; no artificial links."
+      },
+      {
+        "criterion": "metadata",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "¿Cómo trabajar mejor con la IA sin perseguir el prompt perfecto?",
+          "en": "How can you work better with AI without chasing the perfect prompt?"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Direct question with proper signs, separate declarative SEO description."
+      },
+      {
+        "criterion": "historical-rubric",
+        "status": "NO_APLICA",
+        "quotes": {
+          "es": "NIST",
+          "en": "NIST"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Use contextual bilingual HC/C28 scorecard, not historical total."
+      }
+    ]
+  }
+}

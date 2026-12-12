@@ -1,0 +1,352 @@
+{
+  "article_id": "ai-said-done",
+  "language": "es",
+  "profile": "thought-leadership",
+  "status": "reviewed_with_accepted_variances",
+  "content_digest": "956d91ef30ad8c38910649f80289400e1533a873f7a86539e9e380d267e351f0",
+  "skills": {
+    "nlp-language-engineering": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "0989a21ade830c00a8535eaf6f747c27035e23cafce7f34881ab9a3362aebf03",
+      "contribution": "C28 blogging; fixed prospective inventory; exact, non-overlapping contextual anchors and native arithmetic; conditional export example, observed question anchors and functional development; contextual D/T/U within requested reference."
+    },
+    "hypnotic-copy": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "05dacd166ebba8b583592eb9e5e36d94c3eaa3ea67e901b6e797ed4d065e81e8",
+      "contribution": "Scoped qualitative blogging scorecard; promise/payoff, contrast, rhythm, conversational authority, scan and full reading; no historical numerical certification."
+    },
+    "professional-writing-engineering": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "f54264db91489378576b0cfb5d6d0bc546ad856e84898e8f8ac4013f2c16c23e",
+      "contribution": "Informative/prose, supportive role, selective concision, preserve rhythm, repetition, voice and narrative; native diagnostics and contextual adjudication."
+    },
+    "revenue-marketing": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "83d943d70a8eb3ee0ca8c67e49a81431a8a6ea2d586d1c1e38e6118b24b9b14b",
+      "contribution": "Open-Middle-End; preserve original thesis, audience hypothesis and educational purpose; preserve ten substantive headings, nine checkpoint stages grouped for scanning, factual narrative opening and seven questions; no new links."
+    },
+    "seo-ai-discoverability": {
+      "scope": "technical_validated",
+      "skill_sha256": "f74c9454ff4357980b7425ebb96effbc6531c07cb783f19938299a75a933ffa7",
+      "contribution": "Preserve canonical, reciprocal language alternates, titles, topics, author, provenance, hero, references and idiomatically corrected interrogative descriptions; review-only technical validation and contextual link."
+    }
+  },
+  "checks": {
+    "seo_review": "passed",
+    "punctuation_review": "passed",
+    "redundancy_review": "passed",
+    "editorial_readthrough": "passed",
+    "idiomatic_spanish_review": "passed"
+  },
+  "limitations": [
+    "Contextual DTU meets references; native end-to-end selection incomplete.",
+    "T and U are scoped contextual measures, not a global semantic certification.",
+    "Native selection/journals/run-all not completed in the four editorial skills; generic validators NOT_EVALUATED, not PASS.",
+    "Historical numerical Hypnotic Copy scorecard not used; contextual qualitative C28 review.",
+    "External references preserved, not revalidated live; no audience or conversion experiment.",
+    "PWE native REVIEW_REQUIRED retained; contextual findings adjudicated. Native question anchors PASS with semantic status REVIEW_REQUIRED, not automatic linguistic certification.",
+    "Draft-only review registry adapter in memory for generated HTML and agent Markdown; disk status remains draft and gate rejects.",
+    "Browser external resources blocked via DNS; local stylesheet and responsive fallback tested, not full external CDN appearance or real mobile hardware.",
+    "Owner authorized release with documented limitations; no full native certification or independent human read-aloud inferred."
+  ],
+  "owner_variance_acceptance": "Owner explicitly requested on 2026-12-12 the exact A05 sentence correction in ES/EN and publication of all currently open articles, without further confirmation; approval records this release authorization, not a separately performed human read-aloud or native semantic certification. Previously documented contextual DTU and incomplete native workflow limitations remain disclosed. For A01–A04 continuation acceptance was recorded separately; this instruction supersedes publication pending.",
+  "measurements": {
+    "before": {
+      "stage": "before",
+      "language": "es",
+      "words": 2283,
+      "applications": 80,
+      "distinct": 25,
+      "D_observed": 3.504161191414805,
+      "T_reviewed": [
+        70.3125,
+        70.3125
+      ],
+      "functions_materialized": 13,
+      "functions_planned": 13,
+      "U_focused": 100.0,
+      "unmaterialized": [],
+      "excluded": [],
+      "scope": "Bounded source-grounded host annotations, native word count and metrology, not complete native readiness or global semantic coverage.",
+      "sha256": "22831c872db73b9110dd66489cfa7b1bbea237a3f2f10ef4bd91b1b1b88ba795"
+    },
+    "after": {
+      "stage": "after",
+      "language": "es",
+      "words": 2233,
+      "applications": 86,
+      "distinct": 27,
+      "D_observed": 3.851321092700403,
+      "T_reviewed": [
+        71.51162790697674,
+        71.51162790697674
+      ],
+      "functions_materialized": 13,
+      "functions_planned": 13,
+      "U_focused": 100.0,
+      "unmaterialized": [],
+      "excluded": [],
+      "scope": "Bounded source-grounded host annotations, native word count and metrology, not complete native readiness or global semantic coverage.",
+      "sha256": "75227075371d8f4a7c7e8c06e9f9061377d4d0bf3c2444a4fe57485ab2ba7246"
+    }
+  },
+  "evidence": "External A03 dossier; not a public route.",
+  "technical_evidence": {
+    "validators": {
+      "validate_dentitrace_site": 0,
+      "validate_institutional_brand": 0,
+      "validate_analytics": 0,
+      "validate_seo": 0,
+      "validate_ai_discoverability": 0,
+      "native-site": 0,
+      "native-site_architecture": 0,
+      "native-indexnow": 0,
+      "native-baseline": 0,
+      "gate-tests": 0,
+      "draft-metadata": 0
+    },
+    "seo": {
+      "before": {
+        "PASS": 1535,
+        "INFO": 309,
+        "WARN": 32
+      },
+      "after": {
+        "PASS": 1535,
+        "INFO": 309,
+        "WARN": 32
+      },
+      "new_warnings": []
+    },
+    "browser": {
+      "passed": true,
+      "scenarios": 6,
+      "switch_navigation": 6
+    },
+    "question_evidence": {
+      "verified": 19,
+      "stale_negative": "FAIL expected",
+      "semantic_status": "REVIEW_REQUIRED"
+    },
+    "protected_tracked_files": 517
+  },
+  "storytelling_support": {
+    "skill_sha256": "e7fda42623c8d99b4829ddfe41f2593be5ff9e6cf070d1cded6e782eab13c559",
+    "status": "USABLE_WITH_REVIEW",
+    "negative": "BLOCKED",
+    "semantic_certification": "NOT_CERTIFIED"
+  },
+  "scorecard_evidence": {
+    "scope": "HC Rowse/Murray30 and NLP C28 scoped qualitative review",
+    "comparative_rows": [
+      {
+        "criterion": "opening",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Podía apartarme un rato y, al volver, encontraba varios archivos modificados",
+          "en": "I could step away and return to find several files changed"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Factual first-person chronology; remove premature abstract conclusion and unclear viewpoint."
+      },
+      {
+        "criterion": "pivot",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "El problema aparecía al abrir la aplicación",
+          "en": "The problem appeared when I opened the application"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Preserve short actual pivot and separate contrast paragraph."
+      },
+      {
+        "criterion": "promise",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "la tarea está terminada",
+          "en": "the task is done"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Central distinction and learning preserved."
+      },
+      {
+        "criterion": "reader-value",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Imagina una función para exportar un documento revisado",
+          "en": "Imagine a feature that exports a reviewed document"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Conditional download and annotation example traced from apparent pass to observed gap, expected behavior and revalidation."
+      },
+      {
+        "criterion": "personality",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "Era difícil no sentir que estaba viendo el futuro",
+          "en": "It was difficult not to feel that I was watching the future"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Preserve documented author reaction and later decision."
+      },
+      {
+        "criterion": "honesty",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Un flujo que casi funciona puede sobrevivir varios ciclos",
+          "en": "A flow that almost works can survive several cycles"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Remove illustrative 80% with no measured denominator; preserve distinction."
+      },
+      {
+        "criterion": "rhythm",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Fue separar mejor dos cosas",
+          "en": "It was to separate two things more clearly"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Split actual narrative pivot, vary cadence and remove redundant defense; preserve intentional short beats."
+      },
+      {
+        "criterion": "contrast",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "autonomía para implementar",
+          "en": "autonomy to implement"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Keep distinct responsibilities and explain checkpoint."
+      },
+      {
+        "criterion": "metaphor",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "deuda de alineación",
+          "en": "alignment debt"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Explicit author-local concept, preserve contrast to technical debt."
+      },
+      {
+        "criterion": "terminology",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "documento de requisitos del producto (PRD)",
+          "en": "product requirements document (PRD)"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Define PRD, CI, checkpoint and punch list, clearer Spanish technical terms."
+      },
+      {
+        "criterion": "scan",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "1. Intención → criterios de aceptación.",
+          "en": "1. Intent → acceptance criteria."
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Nine stages in four semantic wrapping rows; preserve seven questions."
+      },
+      {
+        "criterion": "heading",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "La aceptación necesita evidencia, no una frase final",
+          "en": "Acceptance needs evidence, not a final sentence"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "All ten substantive headings and references retained."
+      },
+      {
+        "criterion": "closure",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "aceptado es una conclusión respaldada por evidencia",
+          "en": "accepted is a conclusion backed by evidence"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Return to opening contrast, retain professional insight."
+      },
+      {
+        "criterion": "links",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "NASA separa verificación y validación",
+          "en": "NASA separates verification from validation"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "All original source references and existing article links unchanged; no forced new links."
+      },
+      {
+        "criterion": "metadata",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "¿Qué evidencia permite aceptar el resultado?",
+          "en": "What evidence justifies accepting the result?"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Visible direct question, separate declarative SEO description, 19 questions per language; remove duplicate full stop after linked question."
+      },
+      {
+        "criterion": "historical-rubric",
+        "status": "NO_APLICA",
+        "quotes": {
+          "es": "NASA",
+          "en": "NASA"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Contextual HC/NLP C28 adaptation, no historical numerical total."
+      }
+    ]
+  }
+}

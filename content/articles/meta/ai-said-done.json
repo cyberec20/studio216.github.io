@@ -21,10 +21,10 @@
     "es": {
       "slug": "la-ia-dijo-terminado",
       "title": "La IA dijo «terminado». El producto tenía otra opinión",
-      "description": "Un agente puede cerrar su plan y pasar pruebas mientras la funcionalidad sigue incompleta. Cómo separar autonomía, validación y aceptación basada en evidencia.",
+      "description": "Un agente puede cerrar su plan y superar las pruebas mientras la funcionalidad sigue incompleta. ¿Qué evidencia permite aceptar el resultado?",
       "source": "content/articles/es/la-ia-dijo-terminado.md",
       "published": "2026-09-28",
-      "updated": "2026-09-28",
+      "updated": "2026-12-12",
       "hero": "/assets/articles/ai-said-done/hero-es.webp",
       "hero_width": 760,
       "hero_height": 428,
@@ -46,31 +46,33 @@
       ],
       "editorial": {
         "profile": "thought-leadership",
-        "desire_driven_copy": {
-          "status": "passed",
-          "report": "editorial/reports/desire-driven-copy/ai-said-done/es-editorial.md",
-          "full_report": "editorial/reports/desire-driven-copy/ai-said-done/es-full.md",
-          "validated_at": "2026-09-28",
-          "raw_overall": 60.9,
-          "editorial_panel": 90.6
+        "method": "five-skills-v1",
+        "five_skills": {
+          "report": "editorial/reports/five-skills/ai-said-done/es.json",
+          "report_sha256": "7fba2efd21dec318ede0b574a7c642e350cd0ba939ee4324c78e91fb78cfac1b"
         },
         "seo_review": "passed",
         "punctuation_review": "passed",
         "redundancy_review": "passed",
+        "editorial_readthrough": "passed",
         "idiomatic_spanish_review": "passed",
-        "human_read_aloud_review": "passed",
-        "human_approval": "approved"
+        "human_approval": {
+          "status": "approved",
+          "reviewed_by": "Franklin Rodriguez",
+          "approved_at": "2026-12-12",
+          "content_sha256": "441b1d364966f716be52bf7adca4ac823c398d1d92c25e2410c1e75e21953465"
+        }
       },
       "seo_title": "La IA dijo terminado: cómo validar el trabajo de agentes",
-      "seo_description": "Cómo validar el trabajo de agentes de código cuando las pruebas pasan, pero el producto sigue incompleto: autonomía, evidencia y aceptación técnica."
+      "seo_description": "Validar el trabajo de agentes de código exige distinguir las pruebas satisfactorias de la aceptación técnica del producto mediante evidencia."
     },
     "en": {
       "slug": "ai-said-done",
       "title": "AI Said “Done”. The Product Had a Different Opinion",
-      "description": "An agent can complete its plan and pass tests while a feature is still incomplete. How to separate autonomy, validation, and evidence-based acceptance.",
+      "description": "An agent can complete its plan and pass tests while a feature is still incomplete. What evidence justifies accepting the result?",
       "source": "content/articles/en/ai-said-done.md",
       "published": "2026-09-28",
-      "updated": "2026-09-28",
+      "updated": "2026-12-12",
       "hero": "/assets/articles/ai-said-done/hero-en.webp",
       "hero_width": 760,
       "hero_height": 428,
@@ -92,22 +94,24 @@
       ],
       "editorial": {
         "profile": "thought-leadership",
-        "desire_driven_copy": {
-          "status": "passed",
-          "report": "editorial/reports/desire-driven-copy/ai-said-done/en-editorial.md",
-          "full_report": "editorial/reports/desire-driven-copy/ai-said-done/en-full.md",
-          "validated_at": "2026-09-28",
-          "raw_overall": 62.1,
-          "editorial_panel": 91.3
+        "method": "five-skills-v1",
+        "five_skills": {
+          "report": "editorial/reports/five-skills/ai-said-done/en.json",
+          "report_sha256": "d01f0e35dadfff7762586b71ba6b8fc557ad78e13866f00376e3b7f9c289b06d"
         },
         "seo_review": "passed",
         "punctuation_review": "passed",
         "redundancy_review": "passed",
-        "human_read_aloud_review": "passed",
-        "human_approval": "approved"
+        "editorial_readthrough": "passed",
+        "human_approval": {
+          "status": "approved",
+          "reviewed_by": "Franklin Rodriguez",
+          "approved_at": "2026-12-12",
+          "content_sha256": "ccf07030a16a8bac8374c5ada1dcdd627f76a123c87a015d3f569224aac57e78"
+        }
       },
       "seo_title": "AI Said Done: How to Validate Coding Agent Work",
-      "seo_description": "How to validate coding agent work when tests pass but a feature is incomplete: autonomy, evidence and technical acceptance."
+      "seo_description": "Validating coding agent work requires distinguishing passing tests from evidence-based technical acceptance of the product."
     }
   }
 }

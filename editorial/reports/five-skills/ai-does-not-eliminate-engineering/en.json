@@ -1,0 +1,444 @@
+{
+  "article_id": "ai-does-not-eliminate-engineering",
+  "language": "en",
+  "profile": "thought-leadership",
+  "status": "reviewed_with_accepted_variances",
+  "content_digest": "ebb21206ce5f5e57a3faa2e8d04c8c648cc8c7afc3d2840b06bfa6c9e4a3b125",
+  "skills": {
+    "nlp-language-engineering": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "0989a21ade830c00a8535eaf6f747c27035e23cafce7f34881ab9a3362aebf03",
+      "contribution": "C28 blogging; fixed prospective inventory; exact, non-overlapping contextual anchors and native arithmetic; conditional example and functional development; density below reference."
+    },
+    "hypnotic-copy": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "05dacd166ebba8b583592eb9e5e36d94c3eaa3ea67e901b6e797ed4d065e81e8",
+      "contribution": "Scoped qualitative blogging scorecard; promise/payoff, contrast, rhythm, conversational authority, scan and full reading; no historical numerical certification."
+    },
+    "professional-writing-engineering": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "f54264db91489378576b0cfb5d6d0bc546ad856e84898e8f8ac4013f2c16c23e",
+      "contribution": "Informative/prose, supportive role, selective concision, preserve rhythm, repetition, voice and narrative; native diagnostics and contextual adjudication."
+    },
+    "revenue-marketing": {
+      "scope": "contextual_bounded",
+      "skill_sha256": "83d943d70a8eb3ee0ca8c67e49a81431a8a6ea2d586d1c1e38e6118b24b9b14b",
+      "contribution": "Open-Middle-End; preserve original thesis, audience hypothesis and educational purpose; simplify redundant lists and add one topical article link per language."
+    },
+    "seo-ai-discoverability": {
+      "scope": "technical_validated",
+      "skill_sha256": "f74c9454ff4357980b7425ebb96effbc6531c07cb783f19938299a75a933ffa7",
+      "contribution": "Preserve canonical, reciprocal language alternates, titles, topics, author, provenance, hero, references and metadata; review-only technical validation and contextual link."
+    }
+  },
+  "checks": {
+    "seo_review": "passed",
+    "punctuation_review": "passed",
+    "redundancy_review": "passed",
+    "editorial_readthrough": "passed"
+  },
+  "limitations": [
+    "D below 3.8 reference in both languages; no artificial inflation.",
+    "T and U are scoped contextual measures, not a global semantic certification.",
+    "Native selection/journals/run-all not completed in the four editorial skills; generic validators NOT_EVALUATED, not PASS.",
+    "Historical numerical Hypnotic Copy scorecard not used; contextual qualitative C28 review.",
+    "External references preserved, not revalidated live; no audience or conversion experiment.",
+    "PWE automated REVIEW_REQUIRED remains: structural numbered/list rhythm and English syntactic false positives adjudicated, zero objective failures.",
+    "Draft-only review registry adapter used in memory for generated HTML/Markdown and native boundary validator; on-disk status draft, strict gate rejects.",
+    "Owner authorized release with documented limitations; no full native certification or independent human read-aloud inferred."
+  ],
+  "owner_variance_acceptance": "Owner explicitly requested on 2026-12-12 the exact A05 sentence correction in ES/EN and publication of all currently open articles, without further confirmation; approval records this release authorization, not a separately performed human read-aloud or native semantic certification. Previously documented contextual DTU and incomplete native workflow limitations remain disclosed. For A01–A04 continuation acceptance was recorded separately; this instruction supersedes publication pending.",
+  "measurements": {
+    "before": {
+      "stage": "before",
+      "language": "en",
+      "words": 1812,
+      "applications": 45,
+      "distinct": 20,
+      "D_observed": 2.4834437086092715,
+      "T_reviewed": [
+        64.44444444444444,
+        64.44444444444444
+      ],
+      "functions_materialized": 16,
+      "functions_planned": 16,
+      "U_focused": 100.0,
+      "unmaterialized": [],
+      "excluded": [
+        {
+          "line": 27,
+          "reason": "Already credited as development of finding lifecycle.",
+          "quote": "re-audit checks that we did not merely change things, but actually closed what was pending"
+        },
+        {
+          "line": 29,
+          "reason": "Integrated in reviewer contrast.",
+          "quote": "One model can implement; another can audit"
+        },
+        {
+          "line": 32,
+          "reason": "Continuation of authority shift, not independent distinction.",
+          "quote": "That frees time, but it also exposes another kind of responsibility"
+        },
+        {
+          "line": 36,
+          "reason": "Develops TEVV criterion; no extra count.",
+          "quote": "technical acceptance, however, needs a reference point that exists outside the model’s own answer"
+        },
+        {
+          "line": 40,
+          "reason": "Development of preceding chunk-down.",
+          "quote": "knowledge stops depending exclusively on one person’s memory or one conversation"
+        },
+        {
+          "line": 44,
+          "reason": "Single question not a sequence; following contrast already counted.",
+          "quote": "What result do we want?"
+        },
+        {
+          "line": 49,
+          "reason": "One half of the contrast is not a realized contrast.",
+          "quote": "Can you do this?"
+        }
+      ],
+      "scope": "Bounded source-grounded host annotations, native word count and metrology, not complete native readiness or global semantic coverage.",
+      "sha256": "c7a922ce1b8f97c6df016b31410b3eff9916d59945f5ef7aebd5c0799998ec9e"
+    },
+    "after": {
+      "stage": "after",
+      "language": "en",
+      "words": 1972,
+      "applications": 61,
+      "distinct": 25,
+      "D_observed": 3.0933062880324544,
+      "T_reviewed": [
+        67.21311475409836,
+        67.21311475409836
+      ],
+      "functions_materialized": 16,
+      "functions_planned": 16,
+      "U_focused": 100.0,
+      "unmaterialized": [],
+      "excluded": [
+        {
+          "line": 27,
+          "reason": "Same independently adjudicated redundant or insufficient operation as baseline.",
+          "quote": "After correcting it, we repeat that test and the relevant regression checks."
+        },
+        {
+          "line": 29,
+          "reason": "Same independently adjudicated redundant or insufficient operation as baseline.",
+          "quote": "One model can implement; another can audit"
+        },
+        {
+          "line": 32,
+          "reason": "Same independently adjudicated redundant or insufficient operation as baseline.",
+          "quote": "That frees time, but it also exposes another kind of responsibility"
+        },
+        {
+          "line": 36,
+          "reason": "Same independently adjudicated redundant or insufficient operation as baseline.",
+          "quote": "Technical acceptance needs a reference point outside the model’s own answer."
+        },
+        {
+          "line": 40,
+          "reason": "Same independently adjudicated redundant or insufficient operation as baseline.",
+          "quote": "knowledge stops depending exclusively on one person’s memory or one conversation"
+        },
+        {
+          "line": 44,
+          "reason": "Same independently adjudicated redundant or insufficient operation as baseline.",
+          "quote": "What result do we want?"
+        },
+        {
+          "line": 49,
+          "reason": "Same independently adjudicated redundant or insufficient operation as baseline.",
+          "quote": "Can you do this?"
+        }
+      ],
+      "scope": "Bounded source-grounded host annotations, native word count and metrology, not complete native readiness or global semantic coverage.",
+      "sha256": "6f42be1c3c39795f4efd56ad1ee11439d54bfbe47c184eadd801feed521c0fac"
+    }
+  },
+  "evidence": "External A01 dossier; not a public route.",
+  "technical_evidence": {
+    "validators": {
+      "validate_dentitrace_site": 0,
+      "validate_institutional_brand": 0,
+      "validate_analytics": 0,
+      "validate_seo": 0,
+      "validate_ai_discoverability": 0,
+      "native-site": 0,
+      "native-site_architecture": 0,
+      "native-indexnow": 0,
+      "native-baseline": 0,
+      "gate-tests": 0,
+      "draft-metadata": 0
+    },
+    "seo": {
+      "before": {
+        "PASS": 1535,
+        "INFO": 309,
+        "WARN": 32
+      },
+      "after": {
+        "PASS": 1535,
+        "INFO": 309,
+        "WARN": 32
+      },
+      "new_warnings": []
+    },
+    "browser": {
+      "passed": true,
+      "scenarios": 6,
+      "scope": "Headless Edge responsive CSS viewport at requested 1440/390/320 px, actual viewport narrower by 15 px scrollbar; language switch destinations validated, not interactive click-through. Mobile emulation/navigation controller hung; isolated responsive tests completed. One ES320 image load race resolved by decode wait; first failure preserved."
+    },
+    "protected_tracked_files": 517
+  },
+  "scorecard_evidence": {
+    "scope": "Contextual HC/NLP C28 qualitative scorecards; not the historical weighted 64-item rubric, no numeric score.",
+    "comparative_rows": [
+      {
+        "criterion": "opening",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "dile lo que quieres y te lo construye",
+          "en": "tell it what you want, and it will build it"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Promesa reconocible y contraste inmediato con la aceptación."
+      },
+      {
+        "criterion": "length",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Necesitamos delimitar los riesgos, las restricciones, las desviaciones admisibles y la evidencia que nos permitirá aceptar el cambio.",
+          "en": "We need to identify the risks, constraints, acceptable deviations and evidence that will let us accept the change."
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Menos reiteración en listas intermedias; extensión total mayor por el ejemplo concreto, no objetivo de brevedad absoluta."
+      },
+      {
+        "criterion": "reader-payoff",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Si las pruebas solo comprueban que devuelve una lista",
+          "en": "If the tests only check that it returns a list"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "La hipótesis del filtro articula tres secciones y las comprobaciones correspondientes."
+      },
+      {
+        "criterion": "personality-story",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "Esta fue una de las primeras ideas que trasladé de la ingeniería tradicional al trabajo con IA.",
+          "en": "This was one of the first lessons I carried from traditional engineering into AI-assisted software work."
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Analogía personal preservada; caso del filtro identificado como imaginado."
+      },
+      {
+        "criterion": "authority-honesty",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "Son resultados de una encuesta, no una medición universal de productividad.",
+          "en": "Those are survey results, not a universal measure of productivity."
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Preserva límites de DORA, cifras históricas y atribución."
+      },
+      {
+        "criterion": "technical-access",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "lista de pendientes (*punch list*)",
+          "en": "Those findings enter a punch list."
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Aclara el término en español y conserva la práctica de verificación."
+      },
+      {
+        "criterion": "rhythm",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "La planificación hace explícito lo esperado; después, la implementación produce el cambio que la auditoría compara con la intención.",
+          "en": "Planning makes the expected result explicit; implementation then produces the change that audit compares with intent."
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "El flujo de etapas conserva su sentido y varía la construcción sintáctica."
+      },
+      {
+        "criterion": "voice-register",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Si el objetivo está claro, esa misma velocidad ayuda a avanzar; si no, acelera también el retrabajo.",
+          "en": "When the objective is clear, that same speed helps us move forward; when it isn't, it can accelerate rework, too."
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Explica la ambigüedad con una consecuencia concreta; conserva la repetición deliberada previa."
+      },
+      {
+        "criterion": "contrast",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "la IA abarata parte de la ejecución, pero encarece la ambigüedad",
+          "en": "AI can make execution cheaper while making ambiguity more expensive"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "La antítesis sigue siendo el punto de giro."
+      },
+      {
+        "criterion": "metaphor",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "interfaz entre intención y ejecución",
+          "en": "interface between intent and execution"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Se preserva y explica mediante implementación, pruebas y auditoría."
+      },
+      {
+        "criterion": "headings-scan",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "La primera entrega no es la aceptación",
+          "en": "A first delivery is not technical acceptance"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Se conservan todos los encabezados y su orden."
+      },
+      {
+        "criterion": "lists",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "El objetivo y el alcance: qué debe cambiar y qué queda fuera.",
+          "en": "The objective and scope: what must change and what is out of scope."
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Ocho entradas agrupadas funcionalmente en cuatro sin omitir requisitos; cinco preguntas finales intactas."
+      },
+      {
+        "criterion": "closure-action",
+        "status": "CONSERVADA",
+        "quotes": {
+          "es": "esto es lo que significa hacerlo bien",
+          "en": "This is what doing it well means"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Cierre con uso práctico, sin nuevo CTA de compra."
+      },
+      {
+        "criterion": "links",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "/articles/es/la-ia-dijo-terminado/",
+          "en": "/articles/en/ai-said-done/"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Nuevo vínculo tópico entre cerrar tarea y aceptar producto; conserva anteriores."
+      },
+      {
+        "criterion": "language",
+        "status": "MEJORADA",
+        "quotes": {
+          "es": "Si ya trabajas con IA para construir software",
+          "en": "If you build software with AI"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "Inicio directo y revisión idiomática contextual; sin pretender revisión humana independiente."
+      },
+      {
+        "criterion": "historical-seo",
+        "status": "NO_APLICA",
+        "quotes": {
+          "es": "DORA 2025",
+          "en": "2025 DORA report"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "No se usa fórmula histórica ponderada ni límite mecánico de palabras clave; revisión técnica actual separada."
+      },
+      {
+        "criterion": "english-error-categories",
+        "status": "NO_APLICA",
+        "quotes": {
+          "es": "La IA no elimina la ingeniería",
+          "en": "AI does not eliminate engineering"
+        },
+        "anchors_verified": {
+          "es": true,
+          "en": true
+        },
+        "judgment": "No se extrapolan penalizaciones inglesas al español; avisos PWE ingleses se adjudican por contexto."
+      }
+    ]
+  },
+  "metadata_punctuation_revision": {
+    "finding": "Direct interrogative in description was inherited and omitted from previous prose-only review. User requested direct question; no punctuation prohibition found.",
+    "evidence": {
+      "before": "AI accelerates execution but does not eliminate engineering. Why specifications, acceptance criteria, audit, and evidence matter more than ever.",
+      "after": "AI accelerates execution but does not eliminate engineering. Why do specifications, acceptance criteria, auditing, and evidence matter more than ever?",
+      "length_before": 144,
+      "length_after": 150,
+      "before_native": {
+        "status": "PASS",
+        "objective_failures": 0,
+        "contextual_reviews": 0
+      },
+      "after_native": {
+        "status": "PASS",
+        "objective_failures": 0,
+        "contextual_reviews": 0
+      }
+    },
+    "body_unchanged": true
+  }
+}
